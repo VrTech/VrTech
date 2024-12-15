@@ -1,69 +1,97 @@
 import { cn } from "@/lib/utils";
 import {
-  IconAdjustmentsBolt,
-  IconCloud,
-  IconCurrencyDollar,
+  IconPalette,
   IconEaseInOut,
-  IconHeart,
-  IconHelp,
-  IconRouteAltLeft,
-  IconTerminal2,
+  IconCube,
+  IconBrandReact,
+  IconServerBolt,
+  IconCloud,
+  IconBrandHtml5,
+  IconCodeCircle,
 } from "@tabler/icons-react";
 
 export function FeaturesSection() {
-  const features = [
-    {
-      title: "Built for developers",
-      description:
-        "Built for engineers, developers, dreamers, thinkers and doers.",
-      icon: <IconTerminal2 />,
-    },
-    {
-      title: "Ease of use",
-      description:
-        "It's as easy as using an Apple, and as expensive as buying one.",
-      icon: <IconEaseInOut />,
-    },
-    {
-      title: "Pricing like no other",
-      description:
-        "Our prices are best in the market. No cap, no lock, no credit card required.",
-      icon: <IconCurrencyDollar />,
-    },
-    {
-      title: "100% Uptime guarantee",
-      description: "We just cannot be taken down by anyone.",
-      icon: <IconCloud />,
-    },
-    {
-      title: "Multi-tenant Architecture",
-      description: "You can simply share passwords instead of buying new seats",
-      icon: <IconRouteAltLeft />,
-    },
-    {
-      title: "24/7 Customer Support",
-      description:
-        "We are available a 100% of the time. Atleast our AI Agents are.",
-      icon: <IconHelp />,
-    },
-    {
-      title: "Money back guarantee",
-      description:
-        "If you donot like EveryAI, we will convince you to like us.",
-      icon: <IconAdjustmentsBolt />,
-    },
-    {
-      title: "And everything else",
-      description: "I just ran out of copy ideas. Accept my sincere apologies",
-      icon: <IconHeart />,
-    },
-  ];
+
+    const features = [
+      {
+        title: "Modern Frontend Development",
+        description: "Typescript, React, Redux, Zustand",
+        icon: <IconBrandReact />, 
+      },
+      {
+        title: "Backend & Full-stack Development",
+        description: "Nodejs, Javascript, Python, NextJs",
+        icon: <IconServerBolt />,
+      },
+      {
+        title: "Cloud Computing & DevOps",
+        description: "Amazon Web Services, Docker",
+        icon: <IconCloud />,
+      },
+      {
+        title: "Programming Languages",
+        description: "C, C++, C#",
+        icon: <IconCodeCircle />,
+      },
+      {
+        title: "Core Web Technologies",
+        description: "HTML5, CSS, jQuery",
+        icon: <IconBrandHtml5 />,
+      },
+      {
+        title: "3D Design & Interaction",
+        description: "3D Visualization, Web-based 3D Frameworks, Interactive Modeling",
+        icon: <IconCube />, 
+      },
+      {
+        title: "UI & Responsive Design",
+        description: "User Interface Optimization, Adaptive Design Techniques",
+        icon: <IconPalette />, 
+      },
+      {
+        title: "Motion Graphics & Tools",
+        description: "Advanced Animation, Professional Adobe Design Suites",
+        icon: <IconEaseInOut />, 
+      },
+    ];
+
+    const mobileFeatures = [
+      {
+        title: "Full-stack & Cloud Development",
+        description: "Frontend, Backend, Cloud Computing, and Programming Languages. Includes Typescript, React, Redux, Zustand, NextJs, Nodejs, Javascript, Python, AWS, Docker, and more.",
+        icon: <IconServerBolt />,
+      },
+      {
+        title: "Design, 3D, & Motion Graphics",
+        description: "UI/UX Design, Responsive Design, Interactive Experiences, 3D Visualization, Web-based 3D Frameworks, Advanced Animation, and Professional Design Tools.",
+        icon: <IconPalette />,
+      },
+    ];
+    
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4  relative z-10 py-10 max-w-7xl mx-auto">
-      {features.map((feature, index) => (
-        <Feature key={feature.title} {...feature} index={index} />
-      ))}
-    </div>
+    <>
+      <div className="max-w-7xl mx-auto py-10 px-4 md:px-8 lg:px-10">
+        <h2 className="text-lg md:text-4xl mb-4 text-black dark:text-white max-w-4xl">
+          Abilities & Technical Skills
+        </h2>
+        <p className="text-neutral-600 dark:text-neutral-400 max-w-lg">
+          As a principal product engineer & Interaction Design Lead, I bring a
+          diverse skill set to the table, combining my expertise in UI/UX design,
+          frontend and backend development.
+        </p>
+      </div>
+     <div className="hidden sm:grid sm:grid-cols-2 md:grid-cols-4 relative z-10 py-10 max-w-7xl mx-auto">
+        {features.map((feature, index) => (
+          <Feature key={feature.title} {...feature} index={index} />
+        ))}
+      </div>
+      <div className="sm:hidden grid grid-cols-1 relative z-10 py-10 max-w-7xl mx-auto">
+        {mobileFeatures.map((feature, index) => (
+          <Feature key={feature.title} {...feature} index={index} />
+        ))}
+      </div>
+    </>
   );
 }
 

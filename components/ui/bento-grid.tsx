@@ -27,6 +27,7 @@ export const BentoGridItem = ({
   header,
   icon,
   highlight,
+  shineColor = ["#A07CFE", "#FE8FB5", "#FFBE7B"],
 }: {
   className?: string;
   title?: string | React.ReactNode;
@@ -34,53 +35,54 @@ export const BentoGridItem = ({
   header?: React.ReactNode;
   icon?: React.ReactNode;
   highlight?: boolean;
+  shineColor?: string | string[];
 }) => {
+
+  // using Cols "md:col-span-1", "md:col-span-2", "md:col-span-3", "md:col-span-4"
+  const baseClasses = cn(
+    `row-span-1 rounded-xl group/bento 
+    hover:shadow-xl transition duration-200 
+    shadow-input dark:shadow-none p-4
+    dark:bg-black dark:border-white/[0.2]
+    bg-white border border-transparent justify-between
+    flex flex-col space-y-4`,
+    className
+  );
+
+  const highlightClasses = cn(
+    baseClasses,
+    "hover:shadow-xl transition duration-200 shadow-input dark:shadow-none"
+  );
+
+  const renderContent = () => (
+    <>
+      {header}
+      <div className="group-hover/bento:translate-x-2 transition duration-200">
+        {icon}
+        <div className="font-sans font-bold text-neutral-600 dark:text-neutral-200 mb-2 mt-2">
+          {title}
+        </div>
+        <div className="font-sans font-normal text-neutral-600 text-xs dark:text-neutral-300">
+          {description}
+        </div>
+      </div>
+    </>
+  );
+
   if (highlight) {
     return (
       <ShineBorder
-        color={["#A07CFE", "#FE8FB5", "#FFBE7B"]}
-        className={cn(
-          `row-span-1 rounded-xl group/bento w-full
-   hover:shadow-xl transition duration-200 p-4 items-start
-   justify-evenly flex flex-col space-y-4`,
-          className
-        )}
+        color={shineColor}
+        className={highlightClasses}
       >
-        {header}
-        <div className="group-hover/bento:translate-x-2 transition duration-200">
-          {icon}
-          <div className="font-sans font-bold text-neutral-600 dark:text-neutral-200 mb-2 mt-2">
-            {title}
-          </div>
-          <div className="font-sans font-normal text-neutral-600 text-xs dark:text-neutral-300">
-            {description}
-          </div>
-        </div>
+        {renderContent()}
       </ShineBorder>
     );
-  } else
-    return (
-      <div
-        className={cn(
-          `row-span-1 rounded-xl group/bento 
-        hover:shadow-xl transition duration-200 
-        shadow-input dark:shadow-none p-4
-         dark:bg-black dark:border-white/[0.2]
-          bg-white border border-transparent justify-between
-           flex flex-col space-y-4`,
-          className
-        )}
-      >
-        {header}
-        <div className="group-hover/bento:translate-x-2 transition duration-200">
-          {icon}
-          <div className="font-sans font-bold text-neutral-600 dark:text-neutral-200 mb-2 mt-2">
-            {title}
-          </div>
-          <div className="font-sans font-normal text-neutral-600 text-xs dark:text-neutral-300">
-            {description}
-          </div>
-        </div>
-      </div>
-    );
+  }
+
+  return (
+    <div className={baseClasses}>
+      {renderContent()}
+    </div>
+  );
 };
