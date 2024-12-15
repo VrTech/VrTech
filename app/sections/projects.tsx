@@ -32,6 +32,7 @@ export default function ProjectsSection() {
             description={item.description}
             header={item.header}
             highlight={item.highlight}
+            isVideo={item.isVideo}
             className={`col-span-1 md:col-span-${item.span ?? 1}`}
             icon={item.icon}
           />
@@ -42,7 +43,29 @@ export default function ProjectsSection() {
 }
 
 const Skeleton = () => (
-  <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl  dark:bg-dot-white/[0.2] bg-dot-black/[0.2] [mask-image:radial-gradient(ellipse_at_center,white,transparent)]  border border-transparent dark:border-white/[0.2] bg-neutral-100 dark:bg-black"></div>
+  <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl   dark:bg-dot-white/[0.2] bg-dot-black/[0.2] [mask-image:radial-gradient(ellipse_at_center,white,transparent)]  border border-transparent dark:border-white/[0.2] bg-neutral-100 dark:bg-black"></div>
+);
+
+const Video = ({ src }: { src: string }) => (
+  <video
+    autoPlay
+    muted
+    playsInline
+    loop
+    width="100%"
+    height="100%"
+    preload="none"
+    className="rounded-t-xl"
+  >
+    <source src={src} type="video/mp4" />
+    <track
+      src="/path/to/captions.vtt"
+      kind="subtitles"
+      srcLang="en"
+      label="English"
+    />
+    Your browser does not support the video tag.
+  </video>
 );
 
 const items = [
@@ -59,7 +82,8 @@ const items = [
       "Motion design, Three dimensional design, and creative visual solutions. Future-Proof Design with ThreeJs, React Three Fiber",
     span: 2,
     highlight: true,
-    header: <Skeleton />,
+    isVideo: true,
+    header: <Video src={"/Test.mp4"} />,
     icon: <IconFileBroken className="h-4 w-4 text-neutral-500" />,
   },
   {
