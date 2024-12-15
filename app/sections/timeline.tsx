@@ -12,21 +12,29 @@ export function TimelineSection() {
             {`Principal Product Experience Engineer`}
           </p>
           <p className="text-neutral-800 dark:text-neutral-400 text-xs md:text-md mb-8 whitespace-prewrap font-sans">
-          Rocket Innovation., Bangkok, Thailand
+            Rocket Innovation., Bangkok, Thailand
           </p>
           <div className=" md:text-sm my-4 max-w-prose">
             <ul className="list-disc pl-6">
               <li className="my-2">
-                Successfully handled 100k concurrent users and maintained the robust booking system, implementing advanced bot prevention and DDoS attack protections, capable of handling over 1 million requests, ensuring stability and scalability.
+                Successfully handled 100k concurrent users and maintained the
+                robust booking system, implementing advanced bot prevention and
+                DDoS attack protections, capable of handling over 1 million
+                requests, ensuring stability and scalability.
               </li>
               <li className="my-2">
-                Drive user-centric design practices through research, testing, and persona development to enhance user satisfaction.
+                Drive user-centric design practices through research, testing,
+                and persona development to enhance user satisfaction.
               </li>
               <li className="my-2">
-                Collaborate cross-functionally with product management, engineering, marketing, and sales teams to translate strategic objectives into tangible product features.
+                Collaborate cross-functionally with product management,
+                engineering, marketing, and sales teams to translate strategic
+                objectives into tangible product features.
               </li>
               <li className="my-2">
-                Provide technical leadership and guidance, advocating for best practices in software architecture and performance optimization while fostering a culture of innovation and experimentation.
+                Provide technical leadership and guidance, advocating for best
+                practices in software architecture and performance optimization
+                while fostering a culture of innovation and experimentation.
               </li>
             </ul>
           </div>
@@ -46,13 +54,17 @@ export function TimelineSection() {
           <div className=" md:text-sm my-4 max-w-prose ">
             <ul className="list-disc pl-6">
               <li className="my-2">
-                Engineer full 3D-integrated social network platform by structuring from a user perspective for perfect user experience.
+                Engineer full 3D-integrated social network platform by
+                structuring from a user perspective for perfect user experience.
               </li>
               <li className="my-2">
-                All devices are optimally supported by polygons and mesh chunking compression system serving from the backend.
+                All devices are optimally supported by polygons and mesh
+                chunking compression system serving from the backend.
               </li>
               <li className="my-2">
-                Media streaming system for education courses. The player supports continue watching from the last session, speed adjusting.
+                Media streaming system for education courses. The player
+                supports continue watching from the last session, speed
+                adjusting.
               </li>
             </ul>
           </div>
@@ -72,10 +84,12 @@ export function TimelineSection() {
           <div className=" md:text-sm my-4 max-w-prose ">
             <ul className="list-disc pl-6">
               <li className="my-2">
-                Present a comprehensive portrayal of the project's visual representation that aligns harmoniously with its core identity.
+                Present a comprehensive portrayal of the project's visual
+                representation that aligns harmoniously with its core identity.
               </li>
               <li className="my-2">
-                Construct the rendering pipeline to facilitate seamless compatibility across devices, ensuring optimal user experience.
+                Construct the rendering pipeline to facilitate seamless
+                compatibility across devices, ensuring optimal user experience.
               </li>
             </ul>
           </div>
@@ -96,19 +110,27 @@ export function TimelineSection() {
             <p className="font-semibold mb-2">As an engineer</p>
             <ul className="list-disc pl-6">
               <li className="my-2">
-                Creating delicate webpages to match Apple's high standard, as well as maintain responsive design across all devices and OS.
+                Creating delicate webpages to match Apple's high standard, as
+                well as maintain responsive design across all devices and OS.
               </li>
               <li className="my-2">
-                Align and design content to match each geolocation on Southeast Asia.
+                Align and design content to match each geolocation on Southeast
+                Asia.
               </li>
             </ul>
-            <p className="font-semibold mt-4 mb-2">As a Content Production Studio Artist</p>
+            <p className="font-semibold mt-4 mb-2">
+              As a Content Production Studio Artist
+            </p>
             <ul className="list-disc pl-6">
               <li className="my-2">
-                Localizing international standard contents for Southeast Asia including Thailand, Singapore, Malaysia, Indonesia, Philippines, and Vietnam via Hogarth Worldwide Inc.
+                Localizing international standard contents for Southeast Asia
+                including Thailand, Singapore, Malaysia, Indonesia, Philippines,
+                and Vietnam via Hogarth Worldwide Inc.
               </li>
               <li className="my-2">
-                Rearranged typographic aesthetic and designed inclusive content delicately, at the level of a pixel by pixel, for the specific localization.
+                Rearranged typographic aesthetic and designed inclusive content
+                delicately, at the level of a pixel by pixel, for the specific
+                localization.
               </li>
             </ul>
           </div>
@@ -128,10 +150,12 @@ export function TimelineSection() {
           <div className=" md:text-sm my-4 max-w-prose ">
             <ul className="list-disc pl-6">
               <li className="my-2">
-                Leading a workshop of an introduction to Virtual Reality with Unity3D, mobile VR headsets, and Google Cardboard.
+                Leading a workshop of an introduction to Virtual Reality with
+                Unity3D, mobile VR headsets, and Google Cardboard.
               </li>
               <li className="my-2">
-                Efficiently developing rapid prototypes, quick and dirty development and iterative design process with students.
+                Efficiently developing rapid prototypes, quick and dirty
+                development and iterative design process with students.
               </li>
             </ul>
           </div>
@@ -151,13 +175,20 @@ export function TimelineSection() {
           <div className=" md:text-sm my-4 max-w-prose ">
             <ul className="list-disc pl-6">
               <li className="my-2">
-                Designed a graphic user interface for a proprietary package design platform by combining morphological matrix and storyboarding concepts.
+                Designed a graphic user interface for a proprietary package
+                design platform by combining morphological matrix and
+                storyboarding concepts.
               </li>
               <li className="my-2">
-                Developed CUBIC, an innovative iOS and Android platform, enabling novice users to create professional package designs in three months, drastically improving product development speed and user experience.
+                Developed CUBIC, an innovative iOS and Android platform,
+                enabling novice users to create professional package designs in
+                three months, drastically improving product development speed
+                and user experience.
               </li>
               <li className="my-2">
-                Refactored code to prevent memory leaks and enhance platform stability while optimizing 3D object loading, reducing memory usage by 80% and loading time by 30%.
+                Refactored code to prevent memory leaks and enhance platform
+                stability while optimizing 3D object loading, reducing memory
+                usage by 80% and loading time by 30%.
               </li>
             </ul>
           </div>
@@ -177,10 +208,13 @@ export function TimelineSection() {
           <div className=" md:text-sm my-4 max-w-prose ">
             <ul className="list-disc pl-6">
               <li className="my-2">
-                By using digital video advertising, which offers positive viewpoints, it represents all beneficial factors of the product obviously.
+                By using digital video advertising, which offers positive
+                viewpoints, it represents all beneficial factors of the product
+                obviously.
               </li>
               <li className="my-2">
-                Advertising by narration using words, catchphrases to make people recognize more often.
+                Advertising by narration using words, catchphrases to make
+                people recognize more often.
               </li>
             </ul>
           </div>
@@ -290,9 +324,5 @@ export function TimelineSection() {
     //   ),
     // },
   ];
-  return (
-    <div className="w-full">
-      <Timeline data={data} />
-    </div>
-  );
+  return <Timeline data={data} />;
 }

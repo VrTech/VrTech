@@ -20,7 +20,7 @@ export const TextRevealByWord: FC<TextRevealByWordProps> = ({
 
   const { scrollYProgress } = useScroll({
     target: scrollRef || targetRef,
-    offset: ["start start", "end end"]
+    offset: ["start start", "end end"],
   });
   const words = text.split(" ");
 

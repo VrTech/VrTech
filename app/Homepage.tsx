@@ -8,21 +8,23 @@ import { BackgroundBeams } from "@/components/ui/background-beams";
 import { FeaturesSection } from "./sections/features";
 import ProjectsSection from "./sections/projects";
 import { AuroraBackground } from "@/components/ui/aurora-background";
+import { useBreakpoint } from "@/hooks/tailwind";
 
-export default function HomePage({theme}: any) {
+export default function HomePage({ theme }: any) {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [ready, setReady] = useState(false);
+  const isDesktop = useBreakpoint("sm");
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDarkMode);
-    setReady(true)
+    setReady(true);
   }, [isDarkMode]);
 
   const toggleDarkMode = () => {
     setIsDarkMode(!isDarkMode);
   };
 
-  if(!ready) return <></>
+  if (!ready) return <></>;
 
   return (
     <>
@@ -37,15 +39,19 @@ export default function HomePage({theme}: any) {
         <TextRevealByWord
           text={`Hi there! Principal product engineer & Interaction Design Lead is here.`}
         />
-      </div>
-      <AuroraBackground>
-        <ProjectsSection />
-      </AuroraBackground>
-
-      <div className="max-w-7xl mx-auto px-10 py-5">
+        {isDesktop && (
+          <AuroraBackground>
+            <ProjectsSection />
+          </AuroraBackground>
+        )}
+        {!isDesktop && <ProjectsSection />}
         <TimelineSection />
         <FeaturesSection />
       </div>
+      {/* 
+      <div className="max-w-7xl mx-auto px-10 py-5">
+       
+      </div> */}
     </>
   );
 }
