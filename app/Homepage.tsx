@@ -29,6 +29,16 @@ export default function HomePage({ theme }: any) {
   return (
     <>
       <div className="max-w-7xl mx-auto px-10 py-5">
+        <AuroraBackground
+          style={{
+            position: "fixed",
+            width: "100%",
+            height: "100%",
+            zIndex: -1,
+          }}
+        >
+          ""
+        </AuroraBackground>
         {/* <button
         onClick={toggleDarkMode}
         className="p-2 bg-primary text-primary-foreground rounded"
@@ -39,18 +49,16 @@ export default function HomePage({ theme }: any) {
         <TextRevealByWord
           text={`Hi there! Principal product engineer & Interaction Design Lead is here.`}
         />
-        {isDesktop && (
-          <AuroraBackground>
-            <ProjectsSection />
-          </AuroraBackground>
-        )}
+
+        <ProjectsSection />
+
         {!isDesktop && <ProjectsSection />}
         <TimelineSection />
         <FeaturesSection />
       </div>
       {/* 
       <div className="max-w-7xl mx-auto px-10 py-5">
-       
+      
       </div> */}
     </>
   );
