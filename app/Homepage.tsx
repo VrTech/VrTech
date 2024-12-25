@@ -10,6 +10,7 @@ import { FeaturesSection } from "./sections/features";
 import { TimelineSection } from "./sections/timeline";
 import { EducationTimelineSection } from "./sections/educationTimeline";
 import ProfileSection from "./sections/profile";
+import R3f from "./sections/r3f";
 
 export default function HomePage({ theme }: any) {
   const [isDarkMode, setIsDarkMode] = useState(true);
@@ -44,6 +45,7 @@ export default function HomePage({ theme }: any) {
 
   return (
     <>
+      <R3f />
       <div
         className={`
           fixed w-full h-full z-[-1] transition-opacity duration-700 
@@ -52,7 +54,7 @@ export default function HomePage({ theme }: any) {
       >
         <AuroraBackground
           style={{
-            position: "absolute",
+            position: "fixed",
             minWidth: "1440px",
             width: "100%",
             height: "100%",
@@ -61,7 +63,9 @@ export default function HomePage({ theme }: any) {
             transform: "translate(-50%, -50%)",
             zIndex: -1,
           }}
-        >""</AuroraBackground>  
+        >
+          <></>
+        </AuroraBackground>
       </div>
       <div className="max-w-7xl mx-auto px-10 py-5">
         <BackgroundBeams />
@@ -72,7 +76,7 @@ export default function HomePage({ theme }: any) {
         <TimelineSection />
         <FeaturesSection />
         <EducationTimelineSection />
-        <ProfileSection/>
+        <ProfileSection />
       </div>
     </>
   );

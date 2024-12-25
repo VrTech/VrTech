@@ -10,6 +10,9 @@
   },
   "dependencies": {
     "@kodingdotninja/use-tailwind-breakpoint": "^1.0.0",
+    "@nodetoy/react-nodetoy": "^0.1.24",
+    "@react-three/drei": "^9.120.4",
+    "@react-three/fiber": "9.0.0-rc.1",
     "@tabler/icons-react": "^3.24.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -20,7 +23,8 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwind-merge": "^2.5.5",
-    "tailwindcss-animate": "^1.0.7"
+    "tailwindcss-animate": "^1.0.7",
+    "three": "^0.171.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

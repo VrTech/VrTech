@@ -2,9 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-
+  transpilePackages: ["three"],
   images: {
-    domains: ["assets.aceternity.com","media.licdn.com"],
+    domains: ["assets.aceternity.com", "media.licdn.com"],
   },
 };
 
