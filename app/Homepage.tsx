@@ -9,6 +9,7 @@ import TextRevealByWord from "@/components/ui/text-reveal";
 import { FeaturesSection } from "./sections/features";
 import { TimelineSection } from "./sections/timeline";
 import { EducationTimelineSection } from "./sections/educationTimeline";
+import ProfileSection from "./sections/profile";
 
 export default function HomePage({ theme }: any) {
   const [isDarkMode, setIsDarkMode] = useState(true);
@@ -71,6 +72,7 @@ export default function HomePage({ theme }: any) {
         <TimelineSection />
         <FeaturesSection />
         <EducationTimelineSection />
+        <ProfileSection/>
       </div>
     </>
   );

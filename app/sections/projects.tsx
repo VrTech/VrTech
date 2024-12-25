@@ -1,14 +1,6 @@
-import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
+import { BentoGridItem } from "@/components/ui/bento-grid";
 import { cn } from "@/lib/utils";
-import {
-  IconArrowWaveRightUp,
-  IconBoxAlignRightFilled,
-  IconBoxAlignTopLeft,
-  IconClipboardCopy,
-  IconFileBroken,
-  IconSignature,
-  IconTableColumn,
-} from "@tabler/icons-react";
+import Link from "next/link";
 import { useState, useRef, ReactNode, forwardRef } from "react";
 
 type ProjectItem = {
@@ -61,7 +53,6 @@ export default forwardRef<HTMLDivElement, any>(function ProjectsSection(
               isVideo={n.isVideo}
               className={`col-span-1 md:col-span-${n.span ?? 1}`}
               icon={n.icon}
-              link={n.link}
             />
           </div>
         ))}
@@ -75,62 +66,32 @@ const Skeleton = () => (
 );
 
 const Video = ({ src, className }: { src: string; className?: string }) => {
-  const [progress, setProgress] = useState(0);
+  // const [progress, setProgress] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
-
   const handleTimeUpdate = () => {
     if (videoRef.current) {
-      const progressPercentage =
-        (videoRef.current.currentTime / videoRef.current.duration) * 100;
-      setProgress(progressPercentage);
+      console.log(src, videoRef.current.currentTime);
+      // videoRef.current.play();
+      // const progressPercentage =
+      //   (videoRef.current.currentTime / videoRef.current.duration) * 100;
+      // setProgress(progressPercentage);
     }
   };
 
   return (
-    <>
-      <video
-        ref={videoRef}
-        muted
-        autoPlay
-        playsInline
-        loop
-        width="100%"
-        height="100%"
-        preload="metadata"
-        className={cn("rounded-xl max-h-[360px]", className)}
-        onTimeUpdate={handleTimeUpdate}
-        // onLoadedMetadata={(e) => {
-        //   e.currentTarget.currentTime = 0;
-        // }}
-        // onTouchStart={(e) => e.currentTarget.play()}
-        // onTouchEnd={(e) => {
-        //   e.currentTarget.pause();
-        //   // e.currentTarget.currentTime = 0;
-        // }}
-        // onMouseEnter={(e) => e.currentTarget.play()}
-        // onMouseLeave={(e) => {
-        //   e.currentTarget.pause();
-        //   // e.currentTarget.currentTime = 0;
-        // }}
-        // onMouseOut={(e) => {
-        //   e.currentTarget.pause();
-        //   // e.currentTarget.currentTime = 0;
-        // }}
-      >
-        <source src={src} type="video/mp4" />
-        <track
-          src="/path/to/captions.vtt"
-          kind="subtitles"
-          srcLang="en"
-          label="English"
-        />
-        Your browser does not support the video tag.
-      </video>
-      {/* <div
-        className="relative bottom-0 left-0 h-1 bg-green-300 bg-opacity-80 transition-all duration-500 ease-in-out"
-        style={{ width: `${progress}%` }}
-      /> */}
-    </>
+    <video
+      ref={videoRef}
+      muted
+      autoPlay
+      playsInline
+      loop
+      width="100%"
+      height="100%"
+      className={cn("rounded-xl max-h-[360px]", className)}
+    >
+      <source src={src} type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
   );
 };
 
@@ -140,21 +101,21 @@ const items: ProjectItem[] = [
     description: (
       <>
         "Design and develop an interactive, responsive and user-friendly{" "}
-        <a
+        <Link
           href="https://web.archive.org/web/20191028150539/https://www.apple.com/iphone-11-pro/"
           target="_blank"
           rel="noopener noreferrer"
         >
           <u>iPhone 11 series</u>
-        </a>{" "}
+        </Link>{" "}
         (Pro, and Pro Max) and{" "}
-        <a
+        <Link
           href="https://web.archive.org/web/20191028151157/https://www.apple.com/ipad-10.2/"
           target="_blank"
           rel="noopener noreferrer"
         >
           <u>iPad 10.2</u>
-        </a>{" "}
+        </Link>{" "}
         product pages for users to explore and interact with the latest cutting
         edge technology."
       </>
@@ -164,17 +125,15 @@ const items: ProjectItem[] = [
     isVideo: true,
     // header: <img className="rounded-t-lg" src="/Zepths.png" />,
     header: (
-      <div
+      <Link
         className="w-full cursor-pointer"
-        onClick={() =>
-          window.open(
-            "https://web.archive.org/web/20191028150539/https://www.apple.com/iphone-11-pro/",
-            "_blank"
-          )
+        href={
+          "https://web.archive.org/web/20191028150539/https://www.apple.com/iphone-11-pro/"
         }
+        target="_blank"
       >
-        <Video className="object-top" src={"/Apple.mp4"} />
-      </div>
+        <Video className="object-top object-cover" src={"/Apple.mp4"} />
+      </Link>
     ),
     // icon: <IconFileBroken className="h-4 w-4 text-neutral-500" />,
   },
@@ -198,12 +157,13 @@ const items: ProjectItem[] = [
     // icon: <IconSignature className="h-4 w-4 text-neutral-500" />,
     isVideo: true,
     header: (
-      <div
+      <Link
+        href="https://nookstore.vercel.app/"
+        target="_blank"
         className="w-full cursor-pointer"
-        onClick={() => window.open("https://nookstore.vercel.app/", "_blank")}
       >
         <Video src={"/Nook.mp4"} />
-      </div>
+      </Link>
     ),
     // header: <img className="rounded-t-lg" src="/NookStore.png" />,
   },
@@ -211,7 +171,17 @@ const items: ProjectItem[] = [
     title: "Zepths, The future proof platform",
     description:
       "Interact with the third dimension. A 3D platform with endless possibilities.",
-    header: <Video className="h-60" src={"/Zlogo.mp4"} />,
+    header: (
+      <div className="w-full flex items-center justify-center">
+        <Link
+          href="https://zepths.com"
+          target="_blank"
+          className="cursor-pointer rounded-xl"
+        >
+          <Video className="h-60" src={"/Zlogo.mp4"} />
+        </Link>
+      </div>
+    ),
 
     // highlight: true,
     // isVideo: true,
@@ -225,19 +195,15 @@ const items: ProjectItem[] = [
     // highlight: true,
     // isVideo: true,
     // header: <img className="rounded-t-lg" src="/Zepths.png" />,
-    header: <Video src={"/Zepths.mp4"} />,
+    header: (
+      <Link
+        href="https://zepths.com"
+        target="_blank"
+        className="cursor-pointer"
+      >
+        <Video src={"/Zepths.mp4"} />
+      </Link>
+    ),
     // icon: <IconFileBroken className="h-4 w-4 text-neutral-500" />,
   },
-  // {
-  //   title: "State Management & Architecture",
-  //   description: "Redux, Zustand, and advanced state management techniques",
-  //   icon: <IconTableColumn className="h-4 w-4 text-neutral-500" />,
-  // },
-
-  // {
-  //   title: "Design Tools & Workflows",
-  //   description:
-  //     "Proficient in Adobe Suite, responsive design, and creative workflows",
-  //   icon: <IconBoxAlignRightFilled className="h-4 w-4 text-neutral-500" />,
-  // },
 ];

@@ -10,7 +10,8 @@ import TPIIcon from "@/public/logos/companies/tpi.png";
 import iPadWeb from "@/public/ipad.png";
 import iPadWeb2 from "@/public/ipad2.png";
 import VrWeb from "@/public/images/projects/vr_upscaled.jpeg";
-import Image from "next/image";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 export function TimelineSection() {
   const data = [
@@ -72,14 +73,14 @@ export function TimelineSection() {
           </div>
           <div className="flex  w-full gap-4">
             <div className="max-w-full">
-              <Image
+              <img
                 className="rounded-xl"
                 src="https://media.licdn.com/dms/image/v2/D562DAQGgmVJZDMVICg/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1702552425173?e=1735506000&v=beta&t=o3JsVvL7IzA0qU7SVHsNHQTei7dg3ZeFR7dtvApH8aw"
                 alt="zepths"
               />
             </div>
             <div className="max-w-full">
-              <Image
+              <img
                 className="rounded-xl"
                 src="https://media.licdn.com/dms/image/v2/D562DAQFkcCYNVumxlg/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1702552110583?e=1735506000&v=beta&t=37GizxFooFmbiQumqAvJKsdlNNF95IIrhnedtWaPz3g"
                 alt="zepths"
@@ -148,14 +149,14 @@ export function TimelineSection() {
           </div>
           <div className="flex  w-full gap-4">
             <div className="max-w-full">
-              <Image
+              <img
                 className="rounded-xl object-cover h-full"
                 src={iPadWeb2.src}
                 alt="apple"
               />
             </div>
             <div className="max-w-full">
-              <Image
+              <img
                 className="rounded-xl object-cover h-full"
                 src={iPadWeb.src}
                 alt="apple"
@@ -185,7 +186,7 @@ export function TimelineSection() {
             </ul>
           </div>
           <div>
-            <Image
+            <img
               className="rounded-xl object-cover h-full"
               src={VrWeb.src}
               alt="parsons"
@@ -223,14 +224,14 @@ export function TimelineSection() {
           </div>
           <div className="flex w-full gap-4">
             <div className="max-w-full">
-              <Image
+              <img
                 className="rounded-xl object-cover h-full"
                 src="https://media.licdn.com/dms/image/v2/C562DAQHbSmK59xmVVA/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1597913105482?e=1735506000&v=beta&t=AoGbftm_G7y2loocWjdC1_qpaEV3odjG1S9OynkuZrA"
                 alt="tpi"
               />
             </div>
             <div className="max-w-full">
-              <Image
+              <img
                 className="rounded-xl object-cover h-full"
                 src="https://media.licdn.com/dms/image/v2/C562DAQH0EtHPind8wA/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1602157895896?e=1735506000&v=beta&t=8A0RplRtxqMWK6DYz_BxIVlHP8c32bb6Uat7v2kDaqw"
                 alt="tpi"
@@ -279,28 +280,31 @@ export function TimelineSection() {
     //         not. Here are some more example of beautiful designs I built.
     //       </p>
     //       <div className="grid grid-cols-2 gap-4">
-    //         <Image
+    //         <img
+
     //           src="https://assets.aceternity.com/pro/hero-sections.png"
     //           alt="hero template"
     //           width={500}
     //           height={500}
     //           className="rounded-lg object-cover h-20 md:h-44 lg:h-60 w-full shadow-[0_0_24px_rgba(34,_42,_53,_0.06),_0_1px_1px_rgba(0,_0,_0,_0.05),_0_0_0_1px_rgba(34,_42,_53,_0.04),_0_0_4px_rgba(34,_42,_53,_0.08),_0_16px_68px_rgba(47,_48,_55,_0.05),_0_1px_0_rgba(255,_255,_255,_0.1)_inset]"
     //         />
-    //         <Image
+    //         <img
+
     //           src="https://assets.aceternity.com/features-section.png"
     //           alt="feature template"
     //           width={500}
     //           height={500}
     //           className="rounded-lg object-cover h-20 md:h-44 lg:h-60 w-full shadow-[0_0_24px_rgba(34,_42,_53,_0.06),_0_1px_1px_rgba(0,_0,_0,_0.05),_0_0_0_1px_rgba(34,_42,_53,_0.04),_0_0_4px_rgba(34,_42,_53,_0.08),_0_16px_68px_rgba(47,_48,_55,_0.05),_0_1px_0_rgba(255,_255,_255,_0.1)_inset]"
     //         />
-    //         <Image
+    //         <img
+
     //           src="https://assets.aceternity.com/pro/bento-grids.png"
     //           alt="bento template"
     //           width={500}
     //           height={500}
     //           className="rounded-lg object-cover h-20 md:h-44 lg:h-60 w-full shadow-[0_0_24px_rgba(34,_42,_53,_0.06),_0_1px_1px_rgba(0,_0,_0,_0.05),_0_0_0_1px_rgba(34,_42,_53,_0.04),_0_0_4px_rgba(34,_42,_53,_0.08),_0_16px_68px_rgba(47,_48,_55,_0.05),_0_1px_0_rgba(255,_255,_255,_0.1)_inset]"
     //         />
-    //         <Image
+    //         <img
     //           src="https://assets.aceternity.com/cards.png"
     //           alt="cards template"
     //           width={500}
@@ -336,28 +340,32 @@ export function TimelineSection() {
     //         </div>
     //       </div>
     //       <div className="grid grid-cols-2 gap-4">
-    //         <Image
+    //         <img
+
     //           src="https://assets.aceternity.com/pro/hero-sections.png"
     //           alt="hero template"
     //           width={500}
     //           height={500}
     //           className="rounded-lg object-cover h-20 md:h-44 lg:h-60 w-full shadow-[0_0_24px_rgba(34,_42,_53,_0.06),_0_1px_1px_rgba(0,_0,_0,_0.05),_0_0_0_1px_rgba(34,_42,_53,_0.04),_0_0_4px_rgba(34,_42,_53,_0.08),_0_16px_68px_rgba(47,_48,_55,_0.05),_0_1px_0_rgba(255,_255,_255,_0.1)_inset]"
     //         />
-    //         <Image
+    //         <img
+
     //           src="https://assets.aceternity.com/features-section.png"
     //           alt="feature template"
     //           width={500}
     //           height={500}
     //           className="rounded-lg object-cover h-20 md:h-44 lg:h-60 w-full shadow-[0_0_24px_rgba(34,_42,_53,_0.06),_0_1px_1px_rgba(0,_0,_0,_0.05),_0_0_0_1px_rgba(34,_42,_53,_0.04),_0_0_4px_rgba(34,_42,_53,_0.08),_0_16px_68px_rgba(47,_48,_55,_0.05),_0_1px_0_rgba(255,_255,_255,_0.1)_inset]"
     //         />
-    //         <Image
+    //         <img
+
     //           src="https://assets.aceternity.com/pro/bento-grids.png"
     //           alt="bento template"
     //           width={500}
     //           height={500}
     //           className="rounded-lg object-cover h-20 md:h-44 lg:h-60 w-full shadow-[0_0_24px_rgba(34,_42,_53,_0.06),_0_1px_1px_rgba(0,_0,_0,_0.05),_0_0_0_1px_rgba(34,_42,_53,_0.04),_0_0_4px_rgba(34,_42,_53,_0.08),_0_16px_68px_rgba(47,_48,_55,_0.05),_0_1px_0_rgba(255,_255,_255,_0.1)_inset]"
     //         />
-    //         <Image
+    //         <img
+
     //           src="https://assets.aceternity.com/cards.png"
     //           alt="cards template"
     //           width={500}
@@ -371,15 +379,34 @@ export function TimelineSection() {
   ];
 
   const header = (
-    <div className="max-w-7xl mx-auto py-10">
-      <h2 className="text-4lg md:text-4xl mb-4 text-black dark:text-white max-w-4xl">
-        Experiences from my journey
-      </h2>
-      <p className="text-neutral-700 dark:text-neutral-300 text-sm md:text-base max-w-sm">
-        From crafting interactive interfaces to leading complex technical
-        projects, my career reflects a continuous exploration of how design
-        thinking can drive transformative technological solutions.
-      </p>
+    <div className="max-w-7xl mx-auto py-10 flex items-start justify-between">
+      <div>
+        <h2 className="text-4lg md:text-4xl mb-4 text-black dark:text-white max-w-4xl">
+          Experiences from my journey
+        </h2>
+        <p className="text-neutral-700 dark:text-neutral-300 text-sm md:text-base max-w-sm">
+          From crafting interactive interfaces to leading complex technical
+          projects, my career reflects a continuous exploration of how design
+          thinking can drive transformative technological solutions.
+        </p>
+
+        <Link href="/Resume2024.pdf">
+        <div className="mt-4 max-w-[50%] relative overflow-hidden rounded-full dark:bg-zinc-900 bg-white shadow border dark:border-zinc-800 group border-zinc-400 p-0.5 dark:text-zinc-200 text-zinc-800">
+          <span className="absolute inset-[-1000%] animate-[spin_5s_linear_infinite_reverse] dark:bg-[conic-gradient(from_90deg_at_50%_50%,#fff_0%,#09090B_7%)] bg-[conic-gradient(from_90deg_at_50%_50%,#000_0%,#fff_5%)] group-hover:opacity-0 group-hover:bg-red group-hover:transition-opacity group-hover:transition-color duration-1500" />
+          <div
+            className={cn(
+              "flex items-center justify-center h-10 px-8 w-full rounded-full font-semibold transition-colors duration-1500 group-hover:bg-white group-hover:text-black",
+              "dark:bg-zinc-900 bg-zinc-50 backdrop-blur-xl"
+            )}
+          >
+          
+              View Resume
+          
+          </div>
+        </div>
+      </Link>
+      </div>
+      
     </div>
   );
 

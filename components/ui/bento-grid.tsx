@@ -28,7 +28,6 @@ export const BentoGridItem = ({
   icon,
   highlight,
   isVideo,
-  link,
   shineColor = ["#A07CFE", "#FE8FB5", "#FFBE7B"],
 }: {
   className?: string;
@@ -38,7 +37,6 @@ export const BentoGridItem = ({
   icon?: React.ReactNode;
   highlight?: boolean;
   isVideo?: boolean;
-  link?: string;
   shineColor?: string | string[];
 }) => {
   // using Cols "md:col-span-1", "md:col-span-2", "md:col-span-3", "md:col-span-4"

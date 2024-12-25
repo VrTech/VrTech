@@ -96,12 +96,12 @@ export const Timeline = ({
               </div>
 
               <div className="relative px-0 md:pl-4 md:pr-4">
-                <h3 className="md:hidden block text-2xl mb-4 text-left font-bold text-neutral-500 dark:text-neutral-500">
+                <h3 className="md:hidden block text-2xl mb-4 text-left font-bold text-neutral-500 dark:text-neutral-50">
                   {item.title}
                 </h3>
                 <div className="flex items-center justify-start  gap-2 mb-8">
                   {item.logo && (
-                    <Image alt="logo" src={item.logo} className="rounded-md w-12 h-12" />
+                    <img alt="logo" src={item.logo} className="rounded-md w-12 h-12" />
                   )}
                   <div className="">
                     <p className="text-neutral-800 dark:text-neutral-200 text-md md:text-lg  whitespace-prewrap font-bold font-sans text-xs">

@@ -14,28 +14,31 @@ export function EducationTimelineSection() {
       logo: ParsonsIcon.src,
       content: (
         <div className=" md:text-sm my-4 max-w-prose">
-          {/* <ul className="list-disc pl-6">
-            <li className="my-2">
-              Successfully handled 100k concurrent users and maintained the
-              robust booking system, implementing advanced bot prevention and
-              DDoS attack protections, capable of handling over 1 million
-              requests, ensuring stability and scalability.
-            </li>
-            <li className="my-2">
-              Drive user-centric design practices through research, testing, and
-              persona development to enhance user satisfaction.
-            </li>
-            <li className="my-2">
-              Collaborate cross-functionally with product management,
-              engineering, marketing, and sales teams to translate strategic
-              objectives into tangible product features.
-            </li>
-            <li className="my-2">
-              Provide technical leadership and guidance, advocating for best
-              practices in software architecture and performance optimization
-              while fostering a culture of innovation and experimentation.
-            </li>
-          </ul> */}
+     
+            <ul className="list-disc pl-6">
+              <li className="my-2">
+              AR fortune telling card system
+              </li>
+              <li className="my-2"> Redesign NETFLEX website for better UX/UI for latter generations
+              </li>
+            </ul>
+       
+       <div className="flex  w-full gap-4">
+            <div className="max-w-full ">
+              <img
+                className="rounded-xl min-h-48 object-cover"
+                src="https://media.licdn.com/dms/image/v2/C562DAQEe3Ua0SWnWfA/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1597598463415?e=1735732800&v=beta&t=-uRhzg7SsEyIrljhEWKphaGS6lk0KtDXca82BkoIRbs"
+                alt="zepths"
+              />
+            </div>
+            <div className="max-w-full">
+              <img
+                className="rounded-xl min-h-48 object-cover"
+                src="https://media.licdn.com/dms/image/v2/C562DAQHq_YwNP_coYg/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1597999364020?e=1735732800&v=beta&t=4v3SLL_33VBDN7NWL-sW8jjEnROqG7z4uOtv_-OO8FQ"
+                alt="zepths"
+              />
+            </div>
+          </div>
         </div>
       ),
     },
@@ -46,39 +49,32 @@ export function EducationTimelineSection() {
       logo: HalIcon.src,
       content: (
         <div>
-          {/* <div className=" md:text-sm my-4 max-w-prose ">
-            <ul className="list-disc pl-6">
-              <li className="my-2">
-                Engineer full 3D-integrated social network platform by
-                structuring from a user perspective for perfect user experience.
-              </li>
-              <li className="my-2">
-                All devices are optimally supported by polygons and mesh
-                chunking compression system serving from the backend.
-              </li>
-              <li className="my-2">
-                Media streaming system for education courses. The player
-                supports continue watching from the last session, speed
-                adjusting.
-              </li>
-            </ul>
+        <div className=" md:text-sm my-4 max-w-prose ">
+          <ul className="list-disc pl-6">
+            <li className="my-2">
+              Clairvoyance: An innovative project exploring predictive design technologies
+            </li>
+            <li className="my-2">
+              After Life: A groundbreaking design exploration of digital afterlife experiences
+            </li>
+          </ul>
+        </div>
+        <div className="flex w-full gap-4">
+          <div className="max-w-full">
+            <img
+              className="rounded-xl min-h-48 object-cover"
+              src="https://media.licdn.com/dms/image/v2/C562DAQGGim4rLeIymw/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1602510623278?e=1735732800&v=beta&t=ok-yxKmXNUVukBqmyWs2Mx0oMkNJzaMVcIk8fMQ4XFw"
+              alt="Clairvoyance"
+            />
           </div>
-          <div className="flex  w-full gap-4">
-            <div className="max-w-full">
-              <img
-                className="rounded-xl"
-                src="https://media.licdn.com/dms/image/v2/D562DAQGgmVJZDMVICg/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1702552425173?e=1735506000&v=beta&t=o3JsVvL7IzA0qU7SVHsNHQTei7dg3ZeFR7dtvApH8aw"
-                alt="zepths"
-              />
-            </div>
-            <div className="max-w-full">
-              <img
-                className="rounded-xl"
-                src="https://media.licdn.com/dms/image/v2/D562DAQFkcCYNVumxlg/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1702552110583?e=1735506000&v=beta&t=37GizxFooFmbiQumqAvJKsdlNNF95IIrhnedtWaPz3g"
-                alt="zepths"
-              />
-            </div>
-          </div> */}
+          <div className="max-w-full">
+            <img
+              className="rounded-xl min-h-48 object-cover"
+              src="https://media.licdn.com/dms/image/v2/C562DAQGsjFuZ9XD6yQ/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1598673910372?e=1735732800&v=beta&t=F5lNLTEzEuOf607t5zxe9CWILSbsmQrLnGh3XxQuwDY"
+              alt="After Life"
+            />
+          </div>
+        </div>
         </div>
       ),
     },
@@ -89,39 +85,16 @@ export function EducationTimelineSection() {
       logo: ChulaIcon.src,
       content: (
         <div>
-          {/* <div className=" md:text-sm my-4 max-w-prose ">
+          <div className=" md:text-sm my-4 max-w-prose ">
             <ul className="list-disc pl-6">
               <li className="my-2">
-                Engineer full 3D-integrated social network platform by
-                structuring from a user perspective for perfect user experience.
+               Project Lead Designer
               </li>
-              <li className="my-2">
-                All devices are optimally supported by polygons and mesh
-                chunking compression system serving from the backend.
-              </li>
-              <li className="my-2">
-                Media streaming system for education courses. The player
-                supports continue watching from the last session, speed
-                adjusting.
+              <li className="my-2"> Illustrator, Poster, Typography, Infographic, Handcraft, Motion Graphic, Commercial Movie
               </li>
             </ul>
           </div>
-          <div className="flex  w-full gap-4">
-            <div className="max-w-full">
-              <img
-                className="rounded-xl"
-                src="https://media.licdn.com/dms/image/v2/D562DAQGgmVJZDMVICg/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1702552425173?e=1735506000&v=beta&t=o3JsVvL7IzA0qU7SVHsNHQTei7dg3ZeFR7dtvApH8aw"
-                alt="zepths"
-              />
-            </div>
-            <div className="max-w-full">
-              <img
-                className="rounded-xl"
-                src="https://media.licdn.com/dms/image/v2/D562DAQFkcCYNVumxlg/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1702552110583?e=1735506000&v=beta&t=37GizxFooFmbiQumqAvJKsdlNNF95IIrhnedtWaPz3g"
-                alt="zepths"
-              />
-            </div>
-          </div> */}
+         
         </div>
       ),
     },
@@ -132,39 +105,16 @@ export function EducationTimelineSection() {
       logo: BCCIcon.src,
       content: (
         <div>
-          {/* <div className=" md:text-sm my-4 max-w-prose ">
+          <div className=" md:text-sm my-4 max-w-prose ">
             <ul className="list-disc pl-6">
               <li className="my-2">
-                Engineer full 3D-integrated social network platform by
-                structuring from a user perspective for perfect user experience.
+              Video Editor for Jaturamid Harmony Soccer League promotional video
               </li>
               <li className="my-2">
-                All devices are optimally supported by polygons and mesh
-                chunking compression system serving from the backend.
-              </li>
-              <li className="my-2">
-                Media streaming system for education courses. The player
-                supports continue watching from the last session, speed
-                adjusting.
+              Science-Mathematics Curriculum
               </li>
             </ul>
           </div>
-          <div className="flex  w-full gap-4">
-            <div className="max-w-full">
-              <img
-                className="rounded-xl"
-                src="https://media.licdn.com/dms/image/v2/D562DAQGgmVJZDMVICg/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1702552425173?e=1735506000&v=beta&t=o3JsVvL7IzA0qU7SVHsNHQTei7dg3ZeFR7dtvApH8aw"
-                alt="zepths"
-              />
-            </div>
-            <div className="max-w-full">
-              <img
-                className="rounded-xl"
-                src="https://media.licdn.com/dms/image/v2/D562DAQFkcCYNVumxlg/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1702552110583?e=1735506000&v=beta&t=37GizxFooFmbiQumqAvJKsdlNNF95IIrhnedtWaPz3g"
-                alt="zepths"
-              />
-            </div>
-          </div> */}
         </div>
       ),
     },
