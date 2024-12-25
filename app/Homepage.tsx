@@ -50,7 +50,6 @@ export default function HomePage({ theme }: any) {
         `}
       >
         <AuroraBackground
-          children={""}
           style={{
             position: "absolute",
             minWidth: "1440px",
@@ -61,7 +60,7 @@ export default function HomePage({ theme }: any) {
             transform: "translate(-50%, -50%)",
             zIndex: -1,
           }}
-        />
+        >""</AuroraBackground>  
       </div>
       <div className="max-w-7xl mx-auto px-10 py-5">
         <BackgroundBeams />

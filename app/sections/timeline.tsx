@@ -10,6 +10,7 @@ import TPIIcon from "@/public/logos/companies/tpi.png";
 import iPadWeb from "@/public/ipad.png";
 import iPadWeb2 from "@/public/ipad2.png";
 import VrWeb from "@/public/images/projects/vr_upscaled.jpeg";
+import Image from "next/image";
 
 export function TimelineSection() {
   const data = [
@@ -71,14 +72,14 @@ export function TimelineSection() {
           </div>
           <div className="flex  w-full gap-4">
             <div className="max-w-full">
-              <img
+              <Image
                 className="rounded-xl"
                 src="https://media.licdn.com/dms/image/v2/D562DAQGgmVJZDMVICg/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1702552425173?e=1735506000&v=beta&t=o3JsVvL7IzA0qU7SVHsNHQTei7dg3ZeFR7dtvApH8aw"
                 alt="zepths"
               />
             </div>
             <div className="max-w-full">
-              <img
+              <Image
                 className="rounded-xl"
                 src="https://media.licdn.com/dms/image/v2/D562DAQFkcCYNVumxlg/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1702552110583?e=1735506000&v=beta&t=37GizxFooFmbiQumqAvJKsdlNNF95IIrhnedtWaPz3g"
                 alt="zepths"
@@ -147,14 +148,14 @@ export function TimelineSection() {
           </div>
           <div className="flex  w-full gap-4">
             <div className="max-w-full">
-              <img
+              <Image
                 className="rounded-xl object-cover h-full"
                 src={iPadWeb2.src}
                 alt="apple"
               />
             </div>
             <div className="max-w-full">
-              <img
+              <Image
                 className="rounded-xl object-cover h-full"
                 src={iPadWeb.src}
                 alt="apple"
@@ -184,7 +185,7 @@ export function TimelineSection() {
             </ul>
           </div>
           <div>
-            <img
+            <Image
               className="rounded-xl object-cover h-full"
               src={VrWeb.src}
               alt="parsons"
@@ -222,14 +223,14 @@ export function TimelineSection() {
           </div>
           <div className="flex w-full gap-4">
             <div className="max-w-full">
-              <img
+              <Image
                 className="rounded-xl object-cover h-full"
                 src="https://media.licdn.com/dms/image/v2/C562DAQHbSmK59xmVVA/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1597913105482?e=1735506000&v=beta&t=AoGbftm_G7y2loocWjdC1_qpaEV3odjG1S9OynkuZrA"
                 alt="tpi"
               />
             </div>
             <div className="max-w-full">
-              <img
+              <Image
                 className="rounded-xl object-cover h-full"
                 src="https://media.licdn.com/dms/image/v2/C562DAQH0EtHPind8wA/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1602157895896?e=1735506000&v=beta&t=8A0RplRtxqMWK6DYz_BxIVlHP8c32bb6Uat7v2kDaqw"
                 alt="tpi"

@@ -5,6 +5,7 @@ import {
   useTransform,
   motion,
 } from "framer-motion";
+import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 
 interface TimelineEntry {
@@ -100,7 +101,7 @@ export const Timeline = ({
                 </h3>
                 <div className="flex items-center justify-start  gap-2 mb-8">
                   {item.logo && (
-                    <img src={item.logo} className="rounded-md w-12 h-12" />
+                    <Image alt="logo" src={item.logo} className="rounded-md w-12 h-12" />
                   )}
                   <div className="">
                     <p className="text-neutral-800 dark:text-neutral-200 text-md md:text-lg  whitespace-prewrap font-bold font-sans text-xs">
