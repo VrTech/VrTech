@@ -4,70 +4,161 @@ import {
   IconEaseInOut,
   IconCube,
   IconBrandReact,
+  IconBrandReactNative,
   IconServerBolt,
   IconCloud,
   IconBrandHtml5,
-  IconCodeCircle,
+  IconBrandRedux,
+  IconBrandNextjs,
+  IconBrandPython,
+  IconBrandJavascript,
+  IconBrandDocker,
+  IconBrandNodejs,
+  IconBrandAws,
+  IconBrandTypescript,
+  IconBrandCpp,
+  IconBrandCSharp,
+  IconBrandTailwind,
+  IconFileTypeCss,
+  IconBrandAdobeAfterEffect,
+  IconBrandAdobePremier,
+  IconBrandAdobePhotoshop,
+  IconBrandAdobeIllustrator,
+  IconBrandAdobeXd,
+  IconDeviceMobileCheck,
+  IconDeviceTabletCheck,
+  IconDeviceDesktopCheck,
+  IconBrandBlender,
+  IconBrandThreejs,
+  IconBrandUnity,
+  IconServerSpark,
+  IconBrandAdobe,
 } from "@tabler/icons-react";
 
 export function FeaturesSection() {
+  const features = [
+    {
+      title: "Frontend Frameworks",
+      description: "NextJs, React, React Native, Redux, Zustand",
+      icon: (
+        <div className="flex gap-2">
+          <IconBrandNextjs />
+          <IconBrandReact />
+          <IconBrandReactNative />
+          <IconBrandRedux />
+        </div>
+      ),
+    },
+    {
+      title: "Cloud Computing & DevOps",
+      description: "Amazon Web Services, Docker",
+      icon: (
+        <div className="flex gap-2">
+          <IconCloud />
+          <IconBrandAws />
+          <IconBrandDocker />
+        </div>
+      ),
+    },
+    {
+      title: "Programming Languages",
+      description: "Javascript, Typescript, Python, C, C++, C#",
+      icon: (
+        <div className="flex gap-2">
+          <IconBrandJavascript />
+          <IconBrandTypescript />
+          <IconBrandPython />
+          <IconBrandCpp />
+          <IconBrandCSharp />
+        </div>
+      ),
+    },
+    {
+      title: "Backend & Full-stack Development",
+      description: "Nodejs, NestJs, ExpressJs",
+      icon: (
+        <div className="flex gap-2">
+          <IconBrandNodejs />
+          <IconServerSpark />
+        </div>
+      ),
+    },
+    {
+      title: "Core Web Technologies",
+      description: "HTML5, CSS, jQuery, Styled Components, Tailwind CSS",
+      icon: (
+        <div className="flex gap-2">
+          <IconBrandHtml5 />
+          <IconFileTypeCss />
+          <IconBrandTailwind />
+        </div>
+      ),
+    },
+    {
+      title: "3D Design & Interaction",
+      description:
+        "Interactive experiences with Unity, 3D Frameworks with ThreeJs, 3D Visualization with Blender",
+      icon: (
+        <div className="flex gap-2">
+          <IconBrandUnity />
+          <IconBrandThreejs />
+          <IconBrandBlender />
+        </div>
+      ),
+    },
+    {
+      title: "UI & Responsive Design",
+      description: "User Interface Optimization, Adaptive Design Techniques",
+      icon: (
+        <div className="flex gap-2">
+          <IconDeviceMobileCheck />
+          <IconDeviceTabletCheck />
+          <IconDeviceDesktopCheck />
+        </div>
+      ),
+    },
+    {
+      title: "Motion Graphics & Tools",
+      description: "Advanced Animation, Professional Adobe Design Suites",
+      icon: (
+        <div className="flex gap-2">
+          <IconBrandAdobeAfterEffect />
+          <IconBrandAdobePremier />
+          <IconBrandAdobePhotoshop />
+          <IconBrandAdobeIllustrator />
+          <IconBrandAdobeXd />
+        </div>
+      ),
+    },
+  ];
 
-    const features = [
-      {
-        title: "Modern Frontend Development",
-        description: "Typescript, React, Redux, Zustand",
-        icon: <IconBrandReact />, 
-      },
-      {
-        title: "Backend & Full-stack Development",
-        description: "Nodejs, Javascript, Python, NextJs",
-        icon: <IconServerBolt />,
-      },
-      {
-        title: "Cloud Computing & DevOps",
-        description: "Amazon Web Services, Docker",
-        icon: <IconCloud />,
-      },
-      {
-        title: "Programming Languages",
-        description: "C, C++, C#",
-        icon: <IconCodeCircle />,
-      },
-      {
-        title: "Core Web Technologies",
-        description: "HTML5, CSS, jQuery",
-        icon: <IconBrandHtml5 />,
-      },
-      {
-        title: "3D Design & Interaction",
-        description: "3D Visualization, Web-based 3D Frameworks, Interactive Modeling",
-        icon: <IconCube />, 
-      },
-      {
-        title: "UI & Responsive Design",
-        description: "User Interface Optimization, Adaptive Design Techniques",
-        icon: <IconPalette />, 
-      },
-      {
-        title: "Motion Graphics & Tools",
-        description: "Advanced Animation, Professional Adobe Design Suites",
-        icon: <IconEaseInOut />, 
-      },
-    ];
-
-    const mobileFeatures = [
-      {
-        title: "Full-stack & Cloud Development",
-        description: "Frontend, Backend, Cloud Computing, and Programming Languages. Includes Typescript, React, Redux, Zustand, NextJs, Nodejs, Javascript, Python, AWS, Docker, and more.",
-        icon: <IconServerBolt />,
-      },
-      {
-        title: "Design, 3D, & Motion Graphics",
-        description: "UI/UX Design, Responsive Design, Interactive Experiences, 3D Visualization, Web-based 3D Frameworks, Advanced Animation, and Professional Design Tools.",
-        icon: <IconPalette />,
-      },
-    ];
-    
+  const mobileFeatures = [
+    {
+      title: "Full-stack Development",
+      description:
+        "NextJs, React, Typescript, Nodejs, AWS, Docker - End-to-end software engineering across web and cloud platforms",
+      icon: (
+        <div className="flex gap-2">
+          <IconBrandNextjs />
+          <IconBrandReact />
+          <IconBrandNodejs />
+          <IconBrandAws />
+        </div>
+      ),
+    },
+    {
+      title: "Design & Interaction",
+      description:
+        "UI/UX, 3D Visualization, Motion Graphics with tools like ThreeJs, Adobe Creative Suite",
+      icon: (
+        <div className="flex gap-2">
+          <IconBrandUnity />
+          <IconBrandAdobe />
+          <IconBrandThreejs />
+        </div>
+      ),
+    },
+  ];
 
   return (
     <>
@@ -77,11 +168,11 @@ export function FeaturesSection() {
         </h2>
         <p className="text-neutral-600 dark:text-neutral-400 max-w-lg">
           As a principal product engineer & Interaction Design Lead, I bring a
-          diverse skill set to the table, combining my expertise in UI/UX design,
-          frontend and backend development.
+          diverse skill set to the table, combining my expertise in UI/UX
+          design, frontend and backend development.
         </p>
       </div>
-     <div className="hidden sm:grid sm:grid-cols-2 md:grid-cols-4 relative z-10 py-10 max-w-7xl mx-auto">
+      <div className="hidden sm:grid sm:grid-cols-2 md:grid-cols-4 relative z-10 py-10 max-w-7xl mx-auto">
         {features.map((feature, index) => (
           <Feature key={feature.title} {...feature} index={index} />
         ))}

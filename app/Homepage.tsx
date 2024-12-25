@@ -1,24 +1,39 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-
-import { TimelineSection } from "./sections/timeline";
-import TextRevealByWord from "@/components/ui/text-reveal";
-import { BackgroundBeams } from "@/components/ui/background-beams";
-import { FeaturesSection } from "./sections/features";
-import ProjectsSection from "./sections/projects";
-import { AuroraBackground } from "@/components/ui/aurora-background";
+import { useState, useEffect, useRef } from "react";
 import { useBreakpoint } from "@/hooks/tailwind";
+import { AuroraBackground } from "@/components/ui/aurora-background";
+import ProjectsSection from "@/app/sections/projects";
+import { BackgroundBeams } from "@/components/ui/background-beams";
+import TextRevealByWord from "@/components/ui/text-reveal";
+import { FeaturesSection } from "./sections/features";
+import { TimelineSection } from "./sections/timeline";
+import { EducationTimelineSection } from "./sections/educationTimeline";
 
 export default function HomePage({ theme }: any) {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [ready, setReady] = useState(false);
+  const [showAuroraBackground, setShowAuroraBackground] = useState(false);
+  const projectsSectionRef = useRef<HTMLDivElement>(null);
   const isDesktop = useBreakpoint("sm");
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDarkMode);
     setReady(true);
   }, [isDarkMode]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (projectsSectionRef.current) {
+        const rect = projectsSectionRef.current.getBoundingClientRect();
+        const isVisible = rect.top * 1.5 < window.innerHeight;
+        setShowAuroraBackground(isVisible);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const toggleDarkMode = () => {
     setIsDarkMode(!isDarkMode);
@@ -28,38 +43,36 @@ export default function HomePage({ theme }: any) {
 
   return (
     <>
-      <div className="max-w-7xl mx-auto px-10 py-5">
+      <div
+        className={`
+          fixed w-full h-full z-[-1] transition-opacity duration-700 
+          ${showAuroraBackground ? "opacity-100" : "opacity-0"}
+        `}
+      >
         <AuroraBackground
+          children={""}
           style={{
-            position: "fixed",
+            position: "absolute",
+            minWidth: "1440px",
             width: "100%",
             height: "100%",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
             zIndex: -1,
           }}
-        >
-          ""
-        </AuroraBackground>
-        {/* <button
-        onClick={toggleDarkMode}
-        className="p-2 bg-primary text-primary-foreground rounded"
-      >
-        {isDarkMode ? "Light Mode" : "Dark Mode"}
-      </button> */}
+        />
+      </div>
+      <div className="max-w-7xl mx-auto px-10 py-5">
         <BackgroundBeams />
         <TextRevealByWord
           text={`Hi there! Principal product engineer & Interaction Design Lead is here.`}
         />
-
-        <ProjectsSection />
-
-        {!isDesktop && <ProjectsSection />}
+        <ProjectsSection ref={projectsSectionRef} />
         <TimelineSection />
         <FeaturesSection />
+        <EducationTimelineSection />
       </div>
-      {/* 
-      <div className="max-w-7xl mx-auto px-10 py-5">
-      
-      </div> */}
     </>
   );
 }

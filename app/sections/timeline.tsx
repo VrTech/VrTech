@@ -1,56 +1,57 @@
-import Image from "next/image";
 import React from "react";
 import { Timeline } from "@/components/ui/timeline";
+import RocketIcon from "@/public/logos/companies/rocket.jpg";
+import ZepthsIcon from "@/public/logos/companies/zepths.png";
+import HundredXIcon from "@/public/logos/companies/100x.png";
+import AppleIcon from "@/public/logos/companies/apple.png";
+import ParsonsIcon from "@/public/logos/companies/parsons.png";
+import TPIIcon from "@/public/logos/companies/tpi.png";
+
+import iPadWeb from "@/public/ipad.png";
+import iPadWeb2 from "@/public/ipad2.png";
+import VrWeb from "@/public/images/projects/vr_upscaled.jpeg";
 
 export function TimelineSection() {
   const data = [
     {
       title: "2024",
+      position: "Principal Product Experience Engineer",
+      location: "Rocket Innovation., Bangkok, Thailand",
+      logo: RocketIcon.src,
       content: (
-        <div>
-          <p className="text-neutral-800 dark:text-neutral-200 text-md md:text-lg  whitespace-prewrap font-bold font-sans text-xs">
-            {`Principal Product Experience Engineer`}
-          </p>
-          <p className="text-neutral-800 dark:text-neutral-400 text-xs md:text-md mb-8 whitespace-prewrap font-sans">
-            Rocket Innovation., Bangkok, Thailand
-          </p>
-          <div className=" md:text-sm my-4 max-w-prose">
-            <ul className="list-disc pl-6">
-              <li className="my-2">
-                Successfully handled 100k concurrent users and maintained the
-                robust booking system, implementing advanced bot prevention and
-                DDoS attack protections, capable of handling over 1 million
-                requests, ensuring stability and scalability.
-              </li>
-              <li className="my-2">
-                Drive user-centric design practices through research, testing,
-                and persona development to enhance user satisfaction.
-              </li>
-              <li className="my-2">
-                Collaborate cross-functionally with product management,
-                engineering, marketing, and sales teams to translate strategic
-                objectives into tangible product features.
-              </li>
-              <li className="my-2">
-                Provide technical leadership and guidance, advocating for best
-                practices in software architecture and performance optimization
-                while fostering a culture of innovation and experimentation.
-              </li>
-            </ul>
-          </div>
+        <div className=" md:text-sm my-4 max-w-prose">
+          <ul className="list-disc pl-6">
+            <li className="my-2">
+              Successfully handled 100k concurrent users and maintained the
+              robust booking system, implementing advanced bot prevention and
+              DDoS attack protections, capable of handling over 1 million
+              requests, ensuring stability and scalability.
+            </li>
+            <li className="my-2">
+              Drive user-centric design practices through research, testing, and
+              persona development to enhance user satisfaction.
+            </li>
+            <li className="my-2">
+              Collaborate cross-functionally with product management,
+              engineering, marketing, and sales teams to translate strategic
+              objectives into tangible product features.
+            </li>
+            <li className="my-2">
+              Provide technical leadership and guidance, advocating for best
+              practices in software architecture and performance optimization
+              while fostering a culture of innovation and experimentation.
+            </li>
+          </ul>
         </div>
       ),
     },
     {
       title: "2022-2023",
+      position: "Senior Full-Stack Developer",
+      location: "Zepths, Bangkok, Thailand",
+      logo: ZepthsIcon.src,
       content: (
         <div>
-          <p className="text-neutral-800 dark:text-neutral-200 text-md md:text-lg whitespace-prewrap font-bold font-sans text-xs">
-            {`Senior Full-Stack Developer`}
-          </p>
-          <p className="text-neutral-800 dark:text-neutral-400 text-xs md:text-md mb-8 whitespace-prewrap font-sans">
-            Zepths, Bangkok, Thailand
-          </p>
           <div className=" md:text-sm my-4 max-w-prose ">
             <ul className="list-disc pl-6">
               <li className="my-2">
@@ -68,19 +69,32 @@ export function TimelineSection() {
               </li>
             </ul>
           </div>
+          <div className="flex  w-full gap-4">
+            <div className="max-w-full">
+              <img
+                className="rounded-xl"
+                src="https://media.licdn.com/dms/image/v2/D562DAQGgmVJZDMVICg/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1702552425173?e=1735506000&v=beta&t=o3JsVvL7IzA0qU7SVHsNHQTei7dg3ZeFR7dtvApH8aw"
+                alt="zepths"
+              />
+            </div>
+            <div className="max-w-full">
+              <img
+                className="rounded-xl"
+                src="https://media.licdn.com/dms/image/v2/D562DAQFkcCYNVumxlg/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1702552110583?e=1735506000&v=beta&t=37GizxFooFmbiQumqAvJKsdlNNF95IIrhnedtWaPz3g"
+                alt="zepths"
+              />
+            </div>
+          </div>
         </div>
       ),
     },
     {
       title: "2021-2022",
+      position: "Technical Artist",
+      location: "100X, Bangkok, Thailand",
+      logo: HundredXIcon.src,
       content: (
         <div>
-          <p className="text-neutral-800 dark:text-neutral-200 text-md md:text-lg whitespace-prewrap font-bold font-sans text-xs">
-            {`Technical Artist`}
-          </p>
-          <p className="text-neutral-800 dark:text-neutral-400 text-xs md:text-md mb-8 whitespace-prewrap font-sans">
-            100X, Bangkok, Thailand
-          </p>
           <div className=" md:text-sm my-4 max-w-prose ">
             <ul className="list-disc pl-6">
               <li className="my-2">
@@ -98,16 +112,15 @@ export function TimelineSection() {
     },
     {
       title: "2019-2021",
+      position: "Content Production Technologist and Studio Artist",
+      location: "Apple Inc., Sunnyvale, California",
+      logo: AppleIcon.src,
       content: (
         <div>
-          <p className="text-neutral-800 dark:text-neutral-200 text-md md:text-lg whitespace-prewrap font-bold font-sans text-xs">
-            {`Engineer and Content Production Studio Artist`}
-          </p>
-          <p className="text-neutral-800 dark:text-neutral-400 text-xs md:text-md mb-8 whitespace-prewrap font-sans">
-            Apple Inc., Sunnyvale, California
-          </p>
-          <div className=" md:text-sm my-4 max-w-prose ">
-            <p className="font-semibold mb-2">As an engineer</p>
+          <div className=" md:text-sm my-4 max-w-prose">
+            <p className="font-semibold mb-2">
+              As a Content Production Technologist
+            </p>
             <ul className="list-disc pl-6">
               <li className="my-2">
                 Creating delicate webpages to match Apple's high standard, as
@@ -118,9 +131,7 @@ export function TimelineSection() {
                 Asia.
               </li>
             </ul>
-            <p className="font-semibold mt-4 mb-2">
-              As a Content Production Studio Artist
-            </p>
+            <p className="font-semibold mt-4 mb-2">As a Studio Artist</p>
             <ul className="list-disc pl-6">
               <li className="my-2">
                 Localizing international standard contents for Southeast Asia
@@ -134,19 +145,32 @@ export function TimelineSection() {
               </li>
             </ul>
           </div>
+          <div className="flex  w-full gap-4">
+            <div className="max-w-full">
+              <img
+                className="rounded-xl object-cover h-full"
+                src={iPadWeb2.src}
+                alt="apple"
+              />
+            </div>
+            <div className="max-w-full">
+              <img
+                className="rounded-xl object-cover h-full"
+                src={iPadWeb.src}
+                alt="apple"
+              />
+            </div>
+          </div>
         </div>
       ),
     },
     {
       title: "2018-2019",
+      position: "Workshop Instructor, Tutor Specialist and Teacher Assistant",
+      location: "Parsons School of Design, New York",
+      logo: ParsonsIcon.src,
       content: (
         <div>
-          <p className="text-neutral-800 dark:text-neutral-200 text-md md:text-lg whitespace-prewrap font-bold font-sans text-xs">
-            {`Workshop Instructor, Tutor Specialist and Teacher Assistant`}
-          </p>
-          <p className="text-neutral-800 dark:text-neutral-400 text-xs md:text-md mb-8 whitespace-prewrap font-sans">
-            Parsons School of Design, New York
-          </p>
           <div className=" md:text-sm my-4 max-w-prose ">
             <ul className="list-disc pl-6">
               <li className="my-2">
@@ -159,19 +183,23 @@ export function TimelineSection() {
               </li>
             </ul>
           </div>
+          <div>
+            <img
+              className="rounded-xl object-cover h-full"
+              src={VrWeb.src}
+              alt="parsons"
+            />
+          </div>
         </div>
       ),
     },
     {
       title: "2015-2016",
+      position: "UX/UI Designer & Mobile Application Developer",
+      location: "Thai Pet Industrial Company LTD., Bangkok, Thailand",
+      logo: TPIIcon.src,
       content: (
         <div>
-          <p className="text-neutral-800 dark:text-neutral-200 text-md md:text-lg whitespace-prewrap font-bold font-sans text-xs">
-            {`UX/UI Designer and Mobile Application Developer`}
-          </p>
-          <p className="text-neutral-800 dark:text-neutral-400 text-xs md:text-md mb-8 whitespace-prewrap font-sans">
-            Thai Pet Industrial Company LTD., Bangkok, Thailand
-          </p>
           <div className=" md:text-sm my-4 max-w-prose ">
             <ul className="list-disc pl-6">
               <li className="my-2">
@@ -191,6 +219,22 @@ export function TimelineSection() {
                 usage by 80% and loading time by 30%.
               </li>
             </ul>
+          </div>
+          <div className="flex w-full gap-4">
+            <div className="max-w-full">
+              <img
+                className="rounded-xl object-cover h-full"
+                src="https://media.licdn.com/dms/image/v2/C562DAQHbSmK59xmVVA/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1597913105482?e=1735506000&v=beta&t=AoGbftm_G7y2loocWjdC1_qpaEV3odjG1S9OynkuZrA"
+                alt="tpi"
+              />
+            </div>
+            <div className="max-w-full">
+              <img
+                className="rounded-xl object-cover h-full"
+                src="https://media.licdn.com/dms/image/v2/C562DAQH0EtHPind8wA/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1602157895896?e=1735506000&v=beta&t=8A0RplRtxqMWK6DYz_BxIVlHP8c32bb6Uat7v2kDaqw"
+                alt="tpi"
+              />
+            </div>
           </div>
         </div>
       ),
@@ -324,5 +368,19 @@ export function TimelineSection() {
     //   ),
     // },
   ];
-  return <Timeline data={data} />;
+
+  const header = (
+    <div className="max-w-7xl mx-auto py-10">
+      <h2 className="text-4lg md:text-4xl mb-4 text-black dark:text-white max-w-4xl">
+        Experiences from my journey
+      </h2>
+      <p className="text-neutral-700 dark:text-neutral-300 text-sm md:text-base max-w-sm">
+        From crafting interactive interfaces to leading complex technical
+        projects, my career reflects a continuous exploration of how design
+        thinking can drive transformative technological solutions.
+      </p>
+    </div>
+  );
+
+  return <Timeline data={data} header={header} />;
 }

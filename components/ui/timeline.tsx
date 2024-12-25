@@ -11,53 +11,76 @@ interface TimelineEntry {
   title: string;
   content: React.ReactNode;
   from?: string;
+  position?: string;
+  location?: string;
+  logo?: string;
 }
 
-export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
+export const Timeline = ({
+  data,
+  header,
+}: {
+  data: TimelineEntry[];
+  header?: React.JSX.Element;
+}) => {
   const ref = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
 
   useEffect(() => {
-    if (ref.current) {
-      const rect = ref.current.getBoundingClientRect();
+    if (containerRef.current) {
+      const rect = containerRef.current.getBoundingClientRect();
       setHeight(rect.height);
     }
-  }, [ref]);
+  }, [containerRef]);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start 0%", "end 50%"],
   });
 
+  const { scrollYProgress: contentScrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 0%", "end 100%"],
+  });
+
+  const [activeItems, setActiveItems] = useState<number[]>([]);
   const heightTransform = useTransform(scrollYProgress, [0, 1], [0, height]);
   const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
+  useMotionValueEvent(contentScrollYProgress, "change", (latest) => {
+    const newActiveItems = data.reduce((acc: number[], _, index) => {
+      if (latest >= index / data.length - 0.01) {
+        acc.push(index);
+      }
+      return acc;
+    }, []);
+
+    setActiveItems(newActiveItems);
+  });
 
   return (
     <div
       className="relative w-full bg-white dark:bg-transparent font-sans md:px-10 "
       ref={containerRef}
     >
-      <div className="max-w-7xl mx-auto py-10">
-        <h2 className="text-4lg md:text-4xl mb-4 text-black dark:text-white max-w-4xl">
-          Experiences from my journey
-        </h2>
-        <p className="text-neutral-700 dark:text-neutral-300 text-sm md:text-base max-w-sm">
-          From crafting interactive interfaces to leading complex technical
-          projects, my career reflects a continuous exploration of how design
-          thinking can drive transformative technological solutions.
-        </p>
-      </div>
-
+      {header && header}
       <div ref={ref} className="relative max-w-7xl mx-auto pb-20">
         {data.map((item, index) => {
           const isRange = item.title.split("-").length > 1;
 
           return (
             <div key={index} className="flex justify-start pt-10 md:gap-10">
-              <div className="hidden sticky md:flex flex-col md:flex-row z-40 items-center top-40 self-start max-w-xs lg:max-w-sm md:w-2/5">
-                <div className="h-5 absolute left-6 md:left-6 w-5 rounded-full bg-white dark:bg-black flex items-center justify-center">
-                  <div className="h-2 w-2 rounded-full bg-neutral-200 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 p-1" />
+              <div className="hidden sticky md:flex flex-col md:flex-row z-40 items-center top-40 self-start max-w-xs lg:max-w-sm md:min-w-[40%]">
+                <div
+                  className={`h-5 absolute left-6 md:left-6 w-5 rounded-full bg-white dark:bg-black flex items-center justify-center transition-colors duration-700 ${
+                    activeItems.includes(index)
+                      ? "dark:bg-blue-500 border-blue-500"
+                      : "dark:bg-transparent border-neutral-300 dark:border-neutral-700"
+                  }`}
+                >
+                  <div
+                    className={`h-2 w-2 rounded-full bg-neutral-200 dark:bg-neutral-200 border-neutral-300 border p-1`}
+                  />
                 </div>
                 <div className="flex flex-col justify-center">
                   <h3 className="hidden md:block text-xl md:pl-20 md:text-4xl font-normal text-neutral-50 dark:text-neutral-50 ">
@@ -75,7 +98,20 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
                 <h3 className="md:hidden block text-2xl mb-4 text-left font-bold text-neutral-500 dark:text-neutral-500">
                   {item.title}
                 </h3>
-                {item.content}{" "}
+                <div className="flex items-center justify-start  gap-2 mb-8">
+                  {item.logo && (
+                    <img src={item.logo} className="rounded-md w-12 h-12" />
+                  )}
+                  <div className="">
+                    <p className="text-neutral-800 dark:text-neutral-200 text-md md:text-lg  whitespace-prewrap font-bold font-sans text-xs">
+                      {item.position}
+                    </p>
+                    <p className="text-neutral-800 dark:text-neutral-400 text-xs md:text-md  whitespace-prewrap font-sans">
+                      {item.location}
+                    </p>
+                  </div>
+                </div>
+                {item.content}
               </div>
             </div>
           );
@@ -84,7 +120,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
           style={{
             height: height + "px",
           }}
-          className="hidden md:block absolute md:left-8 left-8 top-0 overflow-hidden w-[2px] bg-[linear-gradient(to_bottom,var(--tw-gradient-stops))] from-transparent from-[0%] via-neutral-200 dark:via-neutral-700 to-transparent to-[99%]  [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_90%,transparent_100%)] "
+          className="hidden md:block absolute md:left-8 left-8 top-0 overflow-hidden w-[2px] bg-[linear-gradient(to_bottom,var(--tw-gradient-stops))] from-transparent from-[0%] via-neutral-200 dark:via-neutral-700 to-transparent to-[150%]  [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_90%,transparent_100%)] "
         >
           <motion.div
             style={{
