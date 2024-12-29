@@ -5,6 +5,7 @@ import {
   Box,
   Float,
   MeshPortalMaterial,
+  PerformanceMonitor,
   Scroll,
   ScrollControls,
   useGLTF,
@@ -19,6 +20,8 @@ import ColorShiftMaterial from "@/components/shader/ColorShiftMaterial";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import { KernelSize, Resolution } from "postprocessing";
 import { useBreakpoint } from "@/hooks/tailwind";
+import { isMobile } from "react-device-detect";
+import round from "lodash/round";
 
 extend({
   geometry,
@@ -30,14 +33,13 @@ extend({
 export default function R3f() {
   const isDesktop = useBreakpoint("sm");
   const ref = useRef(null);
+
   function Model({ ref }: any) {
     const gltf = useGLTF("/models/V.glb");
     const { pointer } = useThree();
-
     const [time, setTime] = useState(0);
     const [x, setX] = useState(0);
     const [z, setZ] = useState(0);
-
     const scroll = useScroll();
     const offset = 1 - scroll.offset;
     const model: any = gltf.scene.children[0];
@@ -115,11 +117,12 @@ export default function R3f() {
       </group>
     );
   }
-
+  const [dpr, setDpr] = useState(1);
   return (
     <div className="w-full h-[100vh] z-[-1]">
       <Canvas
-        gl={{ antialias: true }}
+        dpr={dpr}
+        gl={{ antialias: false }}
         ref={ref}
         camera={{ position: [0, 0, 15], fov: 25 }}
         style={{
@@ -130,8 +133,12 @@ export default function R3f() {
           left: "15px !important",
         }}
       >
+        <PerformanceMonitor
+          onChange={({ factor }) => setDpr(round(0.5 + 1.5 * factor, 1))}
+        />
+
         <ScrollControls
-          damping={0.2}
+          damping={0.1}
           pages={3}
           style={{ left: isDesktop ? "15px" : "" }}
         >
@@ -219,17 +226,19 @@ export default function R3f() {
             </div>
           </Scroll>
         </ScrollControls>
-        <EffectComposer>
-          <Bloom
-            intensity={1.0}
-            kernelSize={KernelSize.LARGE}
-            luminanceThreshold={0.75}
-            luminanceSmoothing={0.025}
-            mipmapBlur={false}
-            resolutionX={Resolution.AUTO_SIZE}
-            resolutionY={Resolution.AUTO_SIZE}
-          />
-        </EffectComposer>
+        {!isMobile && (
+          <EffectComposer>
+            <Bloom
+              intensity={1.0}
+              kernelSize={KernelSize.LARGE}
+              luminanceThreshold={0.75}
+              luminanceSmoothing={0.025}
+              mipmapBlur={false}
+              resolutionX={Resolution.AUTO_SIZE}
+              resolutionY={Resolution.AUTO_SIZE}
+            />
+          </EffectComposer>
+        )}
       </Canvas>
     </div>
   );

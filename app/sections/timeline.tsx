@@ -152,14 +152,14 @@ export function TimelineSection() {
           <div className="flex  w-full gap-4">
             <div className="max-w-full">
               <img
-                className="rounded-xl object-cover h-full"
+                className="rounded-xl object-cover h-full max-h-36"
                 src={iPadWeb2.src}
                 alt="apple"
               />
             </div>
             <div className="max-w-full">
               <img
-                className="rounded-xl object-cover h-full"
+                className="rounded-xl object-cover h-full max-h-36"
                 src={iPadWeb.src}
                 alt="apple"
               />
@@ -189,7 +189,7 @@ export function TimelineSection() {
           </div>
           <div>
             <img
-              className="rounded-xl object-cover h-full"
+              className="rounded-xl object-cover h-full  max-h-72"
               src={VrWeb.src}
               alt="parsons"
             />
@@ -227,14 +227,14 @@ export function TimelineSection() {
           <div className="flex w-full gap-4">
             <div className="max-w-full">
               <img
-                className="rounded-xl object-cover h-full"
+                className="rounded-xl object-cover h-full  max-h-36"
                 src="https://media.licdn.com/dms/image/v2/C562DAQHbSmK59xmVVA/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1597913105482?e=1735506000&v=beta&t=AoGbftm_G7y2loocWjdC1_qpaEV3odjG1S9OynkuZrA"
                 alt="tpi"
               />
             </div>
             <div className="max-w-full">
               <img
-                className="rounded-xl object-cover h-full"
+                className="rounded-xl object-cover h-full  max-h-36"
                 src="https://media.licdn.com/dms/image/v2/C562DAQH0EtHPind8wA/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1602157895896?e=1735506000&v=beta&t=8A0RplRtxqMWK6DYz_BxIVlHP8c32bb6Uat7v2kDaqw"
                 alt="tpi"
               />
