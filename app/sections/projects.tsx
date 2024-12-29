@@ -1,4 +1,6 @@
 import { BentoGridItem } from "@/components/ui/bento-grid";
+import { Separator } from "@/components/ui/separator";
+import { useBreakpoint } from "@/hooks/tailwind";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { useState, useRef, ReactNode, forwardRef } from "react";
@@ -18,17 +20,26 @@ export default forwardRef<HTMLDivElement, any>(function ProjectsSection(
   props,
   ref
 ) {
+  const isDesktop = useBreakpoint("sm");
+
   return (
-    <div ref={ref} className="max-w-7xl px-10 py-5 w-full">
+    <div
+      id={"Highlights"}
+      ref={ref}
+      className={`max-w-7xl py-5 ${isDesktop ? "px-10" : "px-0"} w-full`}
+    >
       <div className="mx-auto py-10 px-4 md:px-8 lg:px-10">
-        <h2 className="text-lg md:text-4xl mb-4 text-black dark:text-white max-w-4xl">
+        <h2 className="text-2xl font-bold md:font-normal md:text-4xl mb-4 text-black dark:text-white max-w-4xl">
           Highlight Projects
         </h2>
-        <p className="text-neutral-600 dark:text-neutral-400 max-w-lg">
-          As a principal product engineer & Interaction Design Lead, I bring a
-          diverse skill set to the table, combining my expertise in UI/UX
-          design, frontend and backend development.
-        </p>
+        {!isDesktop && <Separator gradient />}
+        {isDesktop && (
+          <p className="text-neutral-600 dark:text-neutral-400 max-w-lg">
+            As a principal product engineer & Interaction Design Lead, I bring a
+            diverse skill set to the table, combining my expertise in UI/UX
+            design, frontend and backend development.
+          </p>
+        )}
       </div>
 
       <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-2">

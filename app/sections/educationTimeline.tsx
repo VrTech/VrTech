@@ -4,6 +4,8 @@ import ParsonsIcon from "@/public/logos/educations/parsons.png";
 import HalIcon from "@/public/logos/educations/hal.png";
 import ChulaIcon from "@/public/logos/educations/chula.png";
 import BCCIcon from "@/public/logos/educations/bcc.png";
+import { useBreakpoint } from "@/hooks/tailwind";
+import { Separator } from "@/components/ui/separator";
 
 export function EducationTimelineSection() {
   const data = [
@@ -14,16 +16,15 @@ export function EducationTimelineSection() {
       logo: ParsonsIcon.src,
       content: (
         <div className=" md:text-sm my-4 max-w-prose">
-     
-            <ul className="list-disc pl-6">
-              <li className="my-2">
-              AR fortune telling card system
-              </li>
-              <li className="my-2"> Redesign NETFLEX website for better UX/UI for latter generations
-              </li>
-            </ul>
-       
-       <div className="flex  w-full gap-4">
+          <ul className="list-disc pl-6">
+            <li className="my-2">AR fortune telling card system</li>
+            <li className="my-2">
+              {" "}
+              Redesign NETFLEX website for better UX/UI for latter generations
+            </li>
+          </ul>
+
+          <div className="flex  w-full gap-4">
             <div className="max-w-full ">
               <img
                 className="rounded-xl min-h-48 object-cover"
@@ -49,32 +50,34 @@ export function EducationTimelineSection() {
       logo: HalIcon.src,
       content: (
         <div>
-        <div className=" md:text-sm my-4 max-w-prose ">
-          <ul className="list-disc pl-6">
-            <li className="my-2">
-              Clairvoyance: An innovative project exploring predictive design technologies
-            </li>
-            <li className="my-2">
-              After Life: A groundbreaking design exploration of digital afterlife experiences
-            </li>
-          </ul>
-        </div>
-        <div className="flex w-full gap-4">
-          <div className="max-w-full">
-            <img
-              className="rounded-xl min-h-48 object-cover"
-              src="https://media.licdn.com/dms/image/v2/C562DAQGGim4rLeIymw/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1602510623278?e=1735732800&v=beta&t=ok-yxKmXNUVukBqmyWs2Mx0oMkNJzaMVcIk8fMQ4XFw"
-              alt="Clairvoyance"
-            />
+          <div className=" md:text-sm my-4 max-w-prose ">
+            <ul className="list-disc pl-6">
+              <li className="my-2">
+                Clairvoyance: An innovative project exploring predictive design
+                technologies
+              </li>
+              <li className="my-2">
+                After Life: A groundbreaking design exploration of digital
+                afterlife experiences
+              </li>
+            </ul>
           </div>
-          <div className="max-w-full">
-            <img
-              className="rounded-xl min-h-48 object-cover"
-              src="https://media.licdn.com/dms/image/v2/C562DAQGsjFuZ9XD6yQ/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1598673910372?e=1735732800&v=beta&t=F5lNLTEzEuOf607t5zxe9CWILSbsmQrLnGh3XxQuwDY"
-              alt="After Life"
-            />
+          <div className="flex w-full gap-4">
+            <div className="max-w-full">
+              <img
+                className="rounded-xl min-h-48 object-cover"
+                src="https://media.licdn.com/dms/image/v2/C562DAQGGim4rLeIymw/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1602510623278?e=1735732800&v=beta&t=ok-yxKmXNUVukBqmyWs2Mx0oMkNJzaMVcIk8fMQ4XFw"
+                alt="Clairvoyance"
+              />
+            </div>
+            <div className="max-w-full">
+              <img
+                className="rounded-xl min-h-48 object-cover"
+                src="https://media.licdn.com/dms/image/v2/C562DAQGsjFuZ9XD6yQ/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1598673910372?e=1735732800&v=beta&t=F5lNLTEzEuOf607t5zxe9CWILSbsmQrLnGh3XxQuwDY"
+                alt="After Life"
+              />
+            </div>
           </div>
-        </div>
         </div>
       ),
     },
@@ -87,14 +90,14 @@ export function EducationTimelineSection() {
         <div>
           <div className=" md:text-sm my-4 max-w-prose ">
             <ul className="list-disc pl-6">
+              <li className="my-2">Project Lead Designer</li>
               <li className="my-2">
-               Project Lead Designer
-              </li>
-              <li className="my-2"> Illustrator, Poster, Typography, Infographic, Handcraft, Motion Graphic, Commercial Movie
+                {" "}
+                Illustrator, Poster, Typography, Infographic, Handcraft, Motion
+                Graphic, Commercial Movie
               </li>
             </ul>
           </div>
-         
         </div>
       ),
     },
@@ -108,11 +111,10 @@ export function EducationTimelineSection() {
           <div className=" md:text-sm my-4 max-w-prose ">
             <ul className="list-disc pl-6">
               <li className="my-2">
-              Video Editor for Jaturamid Harmony Soccer League promotional video
+                Video Editor for Jaturamid Harmony Soccer League promotional
+                video
               </li>
-              <li className="my-2">
-              Science-Mathematics Curriculum
-              </li>
+              <li className="my-2">Science-Mathematics Curriculum</li>
             </ul>
           </div>
         </div>
@@ -120,16 +122,20 @@ export function EducationTimelineSection() {
     },
   ];
 
+  const isDesktop = useBreakpoint("sm");
   const header = (
-    <div className="max-w-7xl mx-auto py-10">
-      <h2 className="text-4lg md:text-4xl mb-4 text-black dark:text-white max-w-4xl">
+    <div id={"Education"} className="max-w-7xl mx-auto py-10">
+      <h2 className="text-2xl font-bold md:font-normal md:text-4xl mb-4 text-black dark:text-white max-w-4xl">
         Education
       </h2>
-      <p className="text-neutral-700 dark:text-neutral-300 text-sm md:text-base max-w-sm">
-        I have a Bachelor's degree in Communication Design from Chulalongkorn
-        University (2010-2013) and a Master's degree in Design and Technology
-        from The New School (2017-2019).
-      </p>
+      {!isDesktop && <Separator gradient />}
+      {isDesktop && (
+        <p className="text-neutral-700 dark:text-neutral-300 text-sm md:text-base max-w-sm">
+          I have a Bachelor's degree in Communication Design from Chulalongkorn
+          University (2010-2013) and a Master's degree in Design and Technology
+          from The New School (2017-2019).
+        </p>
+      )}
     </div>
   );
 

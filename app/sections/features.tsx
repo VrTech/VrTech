@@ -1,3 +1,5 @@
+import { Separator } from "@/components/ui/separator";
+import { useBreakpoint } from "@/hooks/tailwind";
 import { cn } from "@/lib/utils";
 import {
   IconPalette,
@@ -160,17 +162,25 @@ export function FeaturesSection() {
     },
   ];
 
+  const isDesktop = useBreakpoint("sm");
+
   return (
     <>
-      <div className="max-w-7xl mx-auto py-10 px-4 md:px-8 lg:px-10">
-        <h2 className="text-lg md:text-4xl mb-4 text-black dark:text-white max-w-4xl">
-          Abilities & Technical Skills
+      <div
+        id={"Skills"}
+        className="max-w-7xl mx-auto py-10 px-4 md:px-8 lg:px-10"
+      >
+        <h2 className="text-2xl font-bold md:font-normal md:text-4xl mb-4 text-black dark:text-white max-w-4xl">
+          {isDesktop ? "Abilities & Technical Skills" : "Technical Skills"}
         </h2>
-        <p className="text-neutral-600 dark:text-neutral-400 max-w-lg">
-          As a principal product engineer & Interaction Design Lead, I bring a
-          diverse skill set to the table, combining my expertise in UI/UX
-          design, frontend and backend development.
-        </p>
+        {!isDesktop && <Separator gradient />}
+        {isDesktop && (
+          <p className="text-neutral-600 dark:text-neutral-400 max-w-lg">
+            As a principal product engineer & Interaction Design Lead, I bring a
+            diverse skill set to the table, combining my expertise in UI/UX
+            design, frontend and backend development.
+          </p>
+        )}
       </div>
       <div className="hidden sm:grid sm:grid-cols-2 md:grid-cols-4 relative z-10 py-10 max-w-7xl mx-auto">
         {features.map((feature, index) => (

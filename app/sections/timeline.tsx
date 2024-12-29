@@ -12,6 +12,8 @@ import iPadWeb2 from "@/public/ipad2.png";
 import VrWeb from "@/public/images/projects/vr_upscaled.jpeg";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { useBreakpoint } from "@/hooks/tailwind";
+import { Separator } from "@/components/ui/separator";
 
 export function TimelineSection() {
   const data = [
@@ -378,35 +380,43 @@ export function TimelineSection() {
     // },
   ];
 
+  const isDesktop = useBreakpoint("sm");
   const header = (
-    <div className="max-w-7xl mx-auto py-10 flex items-start justify-between">
-      <div>
-        <h2 className="text-4lg md:text-4xl mb-4 text-black dark:text-white max-w-4xl">
-          Experiences from my journey
+    <div
+      id={"Experiences"}
+      className="max-w-7xl mx-auto py-10 flex items-start justify-between"
+    >
+      <div className={isDesktop ? "max-w-[50%]" : "w-full"}>
+        <h2 className="text-2xl font-bold md:font-normal md:text-4xl mb-4 text-black dark:text-white max-w-4xl">
+          {isDesktop ? "Experiences from my journey" : "Experiences"}
         </h2>
-        <p className="text-neutral-700 dark:text-neutral-300 text-sm md:text-base max-w-sm">
-          From crafting interactive interfaces to leading complex technical
-          projects, my career reflects a continuous exploration of how design
-          thinking can drive transformative technological solutions.
-        </p>
+        {!isDesktop && <Separator gradient />}
+        {isDesktop && (
+          <p className="text-neutral-700 dark:text-neutral-300 text-sm md:text-base max-w-sm">
+            From crafting interactive interfaces to leading complex technical
+            projects, my career reflects a continuous exploration of how design
+            thinking can drive transformative technological solutions.
+          </p>
+        )}
 
         <Link href="/Resume2024.pdf">
-        <div className="mt-4 max-w-[50%] relative overflow-hidden rounded-full dark:bg-zinc-900 bg-white shadow border dark:border-zinc-800 group border-zinc-400 p-0.5 dark:text-zinc-200 text-zinc-800">
-          <span className="absolute inset-[-1000%] animate-[spin_5s_linear_infinite_reverse] dark:bg-[conic-gradient(from_90deg_at_50%_50%,#fff_0%,#09090B_7%)] bg-[conic-gradient(from_90deg_at_50%_50%,#000_0%,#fff_5%)] group-hover:opacity-0 group-hover:bg-red group-hover:transition-opacity group-hover:transition-color duration-1500" />
           <div
-            className={cn(
-              "flex items-center justify-center h-10 px-8 w-full rounded-full font-semibold transition-colors duration-1500 group-hover:bg-white group-hover:text-black",
-              "dark:bg-zinc-900 bg-zinc-50 backdrop-blur-xl"
-            )}
+            className={`mt-4 
+           ${isDesktop ? "max-w-[50%]" : ""}
+              relative overflow-hidden rounded-full dark:bg-zinc-900 bg-white shadow border dark:border-zinc-800 group border-zinc-400 p-0.5 dark:text-zinc-200 text-zinc-800`}
           >
-          
+            <span className="absolute inset-[-1000%] animate-[spin_5s_linear_infinite_reverse] dark:bg-[conic-gradient(from_90deg_at_50%_50%,#fff_0%,#09090B_7%)] bg-[conic-gradient(from_90deg_at_50%_50%,#000_0%,#fff_5%)] group-hover:opacity-0 group-hover:bg-red group-hover:transition-opacity group-hover:transition-color duration-1500" />
+            <div
+              className={cn(
+                "flex items-center justify-center h-10 px-8 w-full rounded-full font-semibold transition-colors duration-1500 group-hover:bg-white group-hover:text-black",
+                "dark:bg-zinc-900 bg-zinc-50 backdrop-blur-xl whitespace-nowrap"
+              )}
+            >
               View Resume
-          
+            </div>
           </div>
-        </div>
-      </Link>
+        </Link>
       </div>
-      
     </div>
   );
 

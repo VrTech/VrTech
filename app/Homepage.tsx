@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { useBreakpoint } from "@/hooks/tailwind";
 import { AuroraBackground } from "@/components/ui/aurora-background";
 import ProjectsSection from "@/app/sections/projects";
 import { BackgroundBeams } from "@/components/ui/background-beams";
@@ -11,13 +10,15 @@ import { TimelineSection } from "./sections/timeline";
 import { EducationTimelineSection } from "./sections/educationTimeline";
 import ProfileSection from "./sections/profile";
 import R3f from "./sections/r3f";
+import { DotPatternLinearGradient } from "@/components/ui/dot-pattern";
+import { Dock } from "@/components/ui/dock";
+import DockMenu from "./sections/dockMenu";
 
 export default function HomePage({ theme }: any) {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [ready, setReady] = useState(false);
   const [showAuroraBackground, setShowAuroraBackground] = useState(false);
   const projectsSectionRef = useRef<HTMLDivElement>(null);
-  const isDesktop = useBreakpoint("sm");
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDarkMode);
@@ -61,22 +62,27 @@ export default function HomePage({ theme }: any) {
             top: "50%",
             left: "50%",
             transform: "translate(-50%, -50%)",
-            zIndex: -1,
+            zIndex: -10,
           }}
         >
           <></>
         </AuroraBackground>
       </div>
       <div className="max-w-7xl mx-auto px-10 py-5">
-        <BackgroundBeams />
+        {/* <BackgroundBeams /> */}
         <TextRevealByWord
           text={`Hi there! Principal product engineer & Interaction Design Lead is here.`}
         />
+        <DotPatternLinearGradient
+          className={` ${showAuroraBackground ? "opacity-0" : "opacit-100"}`}
+        />
+
         <ProjectsSection ref={projectsSectionRef} />
         <TimelineSection />
         <FeaturesSection />
         <EducationTimelineSection />
         <ProfileSection />
+        <DockMenu />
       </div>
     </>
   );
