@@ -10,6 +10,10 @@ import TPIIcon from "@/public/logos/companies/tpi.png";
 import iPadWeb from "@/public/ipad.png";
 import iPadWeb2 from "@/public/ipad2.png";
 import VrWeb from "@/public/images/projects/vr_upscaled.jpeg";
+import Z1 from "@/public/images/projects/Z1.jpeg";
+import Z2 from "@/public/images/projects/Z2.jpeg";
+import C1 from "@/public/images/projects/C1.jpeg";
+import C2 from "@/public/images/projects/C2.jpeg";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { useBreakpoint } from "@/hooks/tailwind";
@@ -75,18 +79,10 @@ export function TimelineSection() {
           </div>
           <div className="flex  w-full gap-4">
             <div className="max-w-full">
-              <img
-                className="rounded-xl"
-                src="https://media.licdn.com/dms/image/v2/D562DAQGgmVJZDMVICg/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1702552425173?e=1735506000&v=beta&t=o3JsVvL7IzA0qU7SVHsNHQTei7dg3ZeFR7dtvApH8aw"
-                alt="zepths"
-              />
+              <img className="rounded-xl" src={Z1.src} alt="zepths" />
             </div>
             <div className="max-w-full">
-              <img
-                className="rounded-xl"
-                src="https://media.licdn.com/dms/image/v2/D562DAQFkcCYNVumxlg/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1702552110583?e=1735506000&v=beta&t=37GizxFooFmbiQumqAvJKsdlNNF95IIrhnedtWaPz3g"
-                alt="zepths"
-              />
+              <img className="rounded-xl" src={Z2.src} alt="zepths" />
             </div>
           </div>
         </div>
@@ -225,17 +221,17 @@ export function TimelineSection() {
             </ul>
           </div>
           <div className="flex w-full gap-4">
-            <div className="max-w-full">
+            <div className="w-full">
               <img
                 className="rounded-xl object-cover h-full  max-h-36"
-                src="https://media.licdn.com/dms/image/v2/C562DAQHbSmK59xmVVA/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1597913105482?e=1735506000&v=beta&t=AoGbftm_G7y2loocWjdC1_qpaEV3odjG1S9OynkuZrA"
+                src={C1.src}
                 alt="tpi"
               />
             </div>
-            <div className="max-w-full">
+            <div className="w-full">
               <img
-                className="rounded-xl object-cover h-full  max-h-36"
-                src="https://media.licdn.com/dms/image/v2/C562DAQH0EtHPind8wA/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1602157895896?e=1735506000&v=beta&t=8A0RplRtxqMWK6DYz_BxIVlHP8c32bb6Uat7v2kDaqw"
+                className="rounded-xl object-cover w-full h-full  max-h-36"
+                src={C2.src}
                 alt="tpi"
               />
             </div>

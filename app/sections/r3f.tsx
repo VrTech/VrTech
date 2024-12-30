@@ -20,7 +20,7 @@ import ColorShiftMaterial from "@/components/shader/ColorShiftMaterial";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import { KernelSize, Resolution } from "postprocessing";
 import { useBreakpoint } from "@/hooks/tailwind";
-import { isMobile } from "react-device-detect";
+import { isMobile, isMacOs } from "react-device-detect";
 import round from "lodash/round";
 
 extend({
@@ -55,7 +55,6 @@ export default function R3f() {
       setX(MathUtils.degToRad(90 + 15 + pointer.y * 200));
       setZ(MathUtils.degToRad(40 + pointer.x * 200));
       setTime(clock.getElapsedTime());
-
       camera.position.set(0, 0, 10 * (scroll.offset + 0.2));
     });
 
@@ -122,7 +121,7 @@ export default function R3f() {
     <div className="w-full h-[100vh] z-[-1]">
       <Canvas
         dpr={dpr}
-        gl={{ antialias: false }}
+        gl={{ antialias: true }}
         ref={ref}
         camera={{ position: [0, 0, 15], fov: 25 }}
         style={{
@@ -134,7 +133,7 @@ export default function R3f() {
         }}
       >
         <PerformanceMonitor
-          onChange={({ factor }) => setDpr(round(0.5 + 1.5 * factor, 1))}
+          onChange={({ factor }) => setDpr(round(1.0 + 1.5 * factor, 1))}
         />
 
         <ScrollControls
@@ -226,7 +225,7 @@ export default function R3f() {
             </div>
           </Scroll>
         </ScrollControls>
-        {!isMobile && (
+        {!isMobile && !isMacOs && (
           <EffectComposer>
             <Bloom
               intensity={1.0}
