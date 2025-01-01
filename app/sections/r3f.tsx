@@ -225,7 +225,7 @@ export default function R3f() {
             </div>
           </Scroll>
         </ScrollControls>
-        {!isMobile && !isMacOs && (
+        {/* {!isMobile && !isMacOs && (
           <EffectComposer>
             <Bloom
               intensity={1.0}
@@ -237,7 +237,7 @@ export default function R3f() {
               resolutionY={Resolution.AUTO_SIZE}
             />
           </EffectComposer>
-        )}
+        )} */}
       </Canvas>
     </div>
   );
