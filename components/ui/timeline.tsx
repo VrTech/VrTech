@@ -37,7 +37,7 @@ export const Timeline = ({
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 0%", "end 70%"],
+    offset: ["start 0%", "end 60%"],
   });
 
   const { scrollYProgress: contentScrollYProgress } = useScroll({
