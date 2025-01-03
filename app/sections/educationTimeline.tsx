@@ -6,6 +6,10 @@ import ChulaIcon from "@/public/logos/educations/chula.png";
 import BCCIcon from "@/public/logos/educations/bcc.png";
 import { useBreakpoint } from "@/hooks/tailwind";
 import { Separator } from "@/components/ui/separator";
+import P1 from "@/public/images/projects/P1.jpeg";
+import P2 from "@/public/images/projects/P2.jpeg";
+import H1 from "@/public/images/projects/H1.jpeg";
+import H2 from "@/public/images/projects/H2.jpeg";
 
 export function EducationTimelineSection() {
   const data = [
@@ -28,15 +32,15 @@ export function EducationTimelineSection() {
             <div className="max-w-full ">
               <img
                 className="rounded-xl min-h-48 object-cover"
-                src="https://media.licdn.com/dms/image/v2/C562DAQEe3Ua0SWnWfA/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1597598463415?e=1735732800&v=beta&t=-uRhzg7SsEyIrljhEWKphaGS6lk0KtDXca82BkoIRbs"
-                alt="zepths"
+                src={P1.src}
+                alt="parsons"
               />
             </div>
             <div className="max-w-full">
               <img
                 className="rounded-xl min-h-48 object-cover"
-                src="https://media.licdn.com/dms/image/v2/C562DAQHq_YwNP_coYg/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1597999364020?e=1735732800&v=beta&t=4v3SLL_33VBDN7NWL-sW8jjEnROqG7z4uOtv_-OO8FQ"
-                alt="zepths"
+                src={P2.src}
+                alt="parsons"
               />
             </div>
           </div>
@@ -66,14 +70,14 @@ export function EducationTimelineSection() {
             <div className="max-w-full">
               <img
                 className="rounded-xl min-h-48 object-cover"
-                src="https://media.licdn.com/dms/image/v2/C562DAQGGim4rLeIymw/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1602510623278?e=1735732800&v=beta&t=ok-yxKmXNUVukBqmyWs2Mx0oMkNJzaMVcIk8fMQ4XFw"
+                src={H1.src}
                 alt="Clairvoyance"
               />
             </div>
             <div className="max-w-full">
               <img
                 className="rounded-xl min-h-48 object-cover"
-                src="https://media.licdn.com/dms/image/v2/C562DAQGsjFuZ9XD6yQ/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1598673910372?e=1735732800&v=beta&t=F5lNLTEzEuOf607t5zxe9CWILSbsmQrLnGh3XxQuwDY"
+                src={H2.src}
                 alt="After Life"
               />
             </div>

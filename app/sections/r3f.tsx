@@ -4,24 +4,21 @@ import { useFrame, useThree, Canvas, extend } from "@react-three/fiber";
 import {
   Box,
   Float,
+  Html,
   MeshPortalMaterial,
-  PerformanceMonitor,
   Scroll,
   ScrollControls,
   useGLTF,
+  useProgress,
   useScroll,
 } from "@react-three/drei";
-import React, { useRef, useState } from "react";
+import React, { Suspense, useRef, useState } from "react";
 import { MathUtils } from "three";
 import { geometry } from "maath";
 import GridShaderMaterial from "@/components/shader/GridShaderMaterial";
 import MatrixShaderMaterial from "@/components/shader/MatrixShaderMaterial";
 import ColorShiftMaterial from "@/components/shader/ColorShiftMaterial";
-import { Bloom, EffectComposer } from "@react-three/postprocessing";
-import { KernelSize, Resolution } from "postprocessing";
 import { useBreakpoint } from "@/hooks/tailwind";
-import { isMobile, isMacOs } from "react-device-detect";
-import round from "lodash/round";
 
 extend({
   geometry,
@@ -38,8 +35,8 @@ export default function R3f() {
     const gltf = useGLTF("/models/V.glb");
     const { pointer } = useThree();
     const [time, setTime] = useState(0);
-    const [x, setX] = useState(0);
-    const [z, setZ] = useState(0);
+    // const [x, setX] = useState(0);
+    // const [z, setZ] = useState(0);
     const scroll = useScroll();
     const offset = 1 - scroll.offset;
     const model: any = gltf.scene.children[0];
@@ -51,9 +48,9 @@ export default function R3f() {
       }
     });
 
-    useFrame(({ clock, camera }) => {
-      setX(MathUtils.degToRad(90 + 15 + pointer.y * 200));
-      setZ(MathUtils.degToRad(40 + pointer.x * 200));
+    useFrame(({ clock, camera, gl }) => {
+      // setX(MathUtils.degToRad(90 + 15 + pointer.y * 200));
+      // setZ(MathUtils.degToRad(40 + pointer.x * 200));
       setTime(clock.getElapsedTime());
       camera.position.set(0, 0, 10 * (scroll.offset + 0.2));
     });
@@ -61,9 +58,9 @@ export default function R3f() {
     return (
       <group
         rotation={[
-          MathUtils.degToRad(x + 90 + 30),
-          MathUtils.degToRad(x + z),
-          MathUtils.degToRad(z + 35),
+          MathUtils.degToRad(90 + 30),
+          MathUtils.degToRad(0),
+          MathUtils.degToRad(35),
         ]}
       >
         <mesh
@@ -76,11 +73,7 @@ export default function R3f() {
           <MeshPortalMaterial>
             <mesh
               name={"B"}
-              position={[
-                MathUtils.degToRad(x * 2),
-                0,
-                MathUtils.degToRad(z * 2),
-              ]}
+              position={[0, 0, 0]}
               rotation={[
                 MathUtils.degToRad(90),
                 MathUtils.degToRad(180),
@@ -93,13 +86,7 @@ export default function R3f() {
             </mesh>
             <mesh
               name={"C"}
-              position={[
-                MathUtils.degToRad(x * 10),
-                (offset - 0.4) * 5,
-                MathUtils.degToRad(z * 10) +
-                  Math.sin(time) * 0.2 +
-                  (offset - 0.4) * 5,
-              ]}
+              position={[0, (offset - 0.4) * 5, (offset - 0.4) * 5]}
               rotation={[0, MathUtils.degToRad(45), 0]}
             >
               {/* @ts-ignored */}
@@ -116,11 +103,17 @@ export default function R3f() {
       </group>
     );
   }
-  const [dpr, setDpr] = useState(1);
+
+  function Loader() {
+    const { active, progress, errors, item, loaded, total } = useProgress();
+    return <Html center>{progress}</Html>;
+  }
+
   return (
     <div className="w-full h-[100vh] z-[-1]">
       <Canvas
-        dpr={dpr}
+        frameloop="always"
+        dpr={1}
         gl={{ antialias: true }}
         ref={ref}
         camera={{ position: [0, 0, 15], fov: 25 }}
@@ -132,18 +125,16 @@ export default function R3f() {
           left: "15px !important",
         }}
       >
-        <PerformanceMonitor
-          onChange={({ factor }) => setDpr(round(1.0 + 1.5 * factor, 1))}
-        />
-
         <ScrollControls
           damping={0.1}
           pages={3}
           style={{ left: isDesktop ? "15px" : "" }}
         >
-          <Float floatIntensity={1.2} speed={1} rotationIntensity={0.5}>
-            <Model position={[0, 0, 0]} />
-          </Float>
+          <Suspense fallback={<Loader />}>
+            <Float floatIntensity={1.2} speed={1} rotationIntensity={0.5}>
+              <Model />
+            </Float>
+          </Suspense>
           <Scroll html style={{ width: "100%" }}>
             <div
               className={`fixed size-full w-full
