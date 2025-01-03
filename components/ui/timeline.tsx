@@ -37,7 +37,7 @@ export const Timeline = ({
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 0%", "end 50%"],
+    offset: ["start 0%", "end 70%"],
   });
 
   const { scrollYProgress: contentScrollYProgress } = useScroll({
@@ -101,7 +101,11 @@ export const Timeline = ({
                 </h3>
                 <div className="flex items-center justify-start  gap-2 mb-8">
                   {item.logo && (
-                    <img alt="logo" src={item.logo} className="rounded-md w-12 h-12" />
+                    <img
+                      alt="logo"
+                      src={item.logo}
+                      className="rounded-md w-12 h-12"
+                    />
                   )}
                   <div className="">
                     <p className="text-neutral-800 dark:text-neutral-200 text-md md:text-lg  whitespace-prewrap font-bold font-sans text-xs">
