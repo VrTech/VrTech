@@ -35,8 +35,8 @@ export default function R3f() {
     const gltf = useGLTF("/models/V.glb");
     const { pointer } = useThree();
     const [time, setTime] = useState(0);
-    // const [x, setX] = useState(0);
-    // const [z, setZ] = useState(0);
+    const [x, setX] = useState(0);
+    const [z, setZ] = useState(0);
     const scroll = useScroll();
     const offset = 1 - scroll.offset;
     const model: any = gltf.scene.children[0];
@@ -49,8 +49,8 @@ export default function R3f() {
     });
 
     useFrame(({ clock, camera, gl }) => {
-      // setX(MathUtils.degToRad(90 + 15 + pointer.y * 200));
-      // setZ(MathUtils.degToRad(40 + pointer.x * 200));
+      setX(MathUtils.degToRad(90 + 15 + pointer.y * 200));
+      setZ(MathUtils.degToRad(40 + pointer.x * 200));
       setTime(clock.getElapsedTime());
       camera.position.set(0, 0, 10 * (scroll.offset + 0.2));
     });
@@ -58,9 +58,9 @@ export default function R3f() {
     return (
       <group
         rotation={[
-          MathUtils.degToRad(90 + 30),
-          MathUtils.degToRad(0),
-          MathUtils.degToRad(35),
+          MathUtils.degToRad(x + 90 + 30),
+          MathUtils.degToRad(x + z),
+          MathUtils.degToRad(z + 35),
         ]}
       >
         <mesh
@@ -73,7 +73,11 @@ export default function R3f() {
           <MeshPortalMaterial>
             <mesh
               name={"B"}
-              position={[0, 0, 0]}
+              position={[
+                MathUtils.degToRad(x * 2),
+                0,
+                MathUtils.degToRad(z * 2),
+              ]}
               rotation={[
                 MathUtils.degToRad(90),
                 MathUtils.degToRad(180),
@@ -86,7 +90,13 @@ export default function R3f() {
             </mesh>
             <mesh
               name={"C"}
-              position={[0, (offset - 0.4) * 5, (offset - 0.4) * 5]}
+              position={[
+                MathUtils.degToRad(x * 10),
+                (offset - 0.4) * 5,
+                MathUtils.degToRad(z * 10) +
+                  Math.sin(time) * 0.2 +
+                  (offset - 0.4) * 5,
+              ]}
               rotation={[0, MathUtils.degToRad(45), 0]}
             >
               {/* @ts-ignored */}
