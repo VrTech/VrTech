@@ -395,7 +395,7 @@ export function TimelineSection() {
           </p>
         )}
 
-        <Link href="/Resume2024.pdf">
+        <Link href="/Resume.pdf">
           <div
             className={`mt-4 
            ${isDesktop ? "max-w-[50%]" : ""}
