@@ -173,7 +173,7 @@ void main(){                                                                // o
   float VW=29.5*(bv.z-bv.x)*r.x/((bv.w-bv.y)*r.y);                    // box width in the same units (height = 29.5)
   vec2 B=vec2((uv.x-bv.x)/(bv.z-bv.x)*VW, (bv.w-uv.y)/(bv.w-bv.y)*29.5);
   float pxB=29.5/((bv.w-bv.y)*r.y), db=sdV(B);
-  float inV=1.-smoothstep(-pxB,pxB,db), rim=(1.-smoothstep(0.,pxB*1.3,max(db,0.)))*(1.-inV);   // outline only, no seams inside
+  float inV=1.-smoothstep(-pxB,pxB,db-pxB*1.2),   /* +1 px so the model's shared triangle edges don't show */ rim=(1.-smoothstep(0.,pxB*1.3,max(db,0.)))*(1.-inV);   // outline only, no seams inside
   vec2 sp=uv*vec2(r.x/r.y,1.)*2.4;
   vec2 sq=vec2(fbm(sp+vec2(0.,-t*.12)),fbm(sp+vec2(5.2,1.3)-vec2(t*.04,t*.1)));
   float sf=fbm(sp+1.6*sq-vec2(t*.05,t*.16));
