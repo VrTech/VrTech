@@ -46,7 +46,7 @@
     .card3d .front { padding:6mm 6mm; }
     .card3d .name { font-size:6.2mm; }
     .card3d .name span { font-size:3.9mm; }
-    .card3d .contact { left:6mm; right:6mm; bottom:5mm; gap:1.4mm 3mm; }
+    .card3d .contact { left:6mm; right:auto; bottom:5mm; gap:1.4mm 3mm; }
     .card3d .back { padding:6.5mm 6mm; }
     .card3d .back ul { gap:2.2mm; }
     .card3d .back li { grid-template-columns:1fr; gap:.6mm; padding-top:2.2mm; }
@@ -67,6 +67,14 @@
              display:grid; grid-template-columns:auto 1fr; gap:1mm 3mm;
              font:400 2.15mm/1.25 "JetBrains Mono",monospace; }
   .contact { align-items:center; }
+  .front .name, .front .role, .front .contact { text-shadow:0 0 1.5mm rgb(5 8 14 / .85), 0 0 .4mm rgb(5 8 14 / .9); }   /* legible over the V */
+  .front .name, .front .role { position:relative; width:max-content; }   /* blur hugs the words, not the card width */
+  .front .contact { right:auto; }
+  .front .name::before, .front .role::before, .front .contact::before {           /* frosted blur behind the words, soft-edged */
+    content:""; position:absolute; inset:-3mm -4mm; z-index:-1; pointer-events:none;
+    backdrop-filter:blur(1.6mm); -webkit-backdrop-filter:blur(1.6mm); background:rgb(8 10 16 / .18);
+    -webkit-mask-image:radial-gradient(closest-side, #000 55%, transparent); mask-image:radial-gradient(closest-side, #000 55%, transparent); }
+  .front .role::before { inset:-2.5mm -4mm; }
   .contact dt { color:var(--mute); display:flex; }
   .contact .ic { width:2.5mm; height:2.5mm; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .contact a { color:inherit; text-decoration:none; }
@@ -143,8 +151,8 @@ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+17.;a*=.5;}return v;}
-vec3 pearl(float x){                                                        // cyan-led: cyan→aqua→sky→violet accent
-  vec3 c0=vec3(.13,.83,.93),c1=vec3(.45,.97,.95),c2=vec3(.2,.62,1.),c3=vec3(.55,.42,1.);
+vec3 pearl(float x){                                                        // cyan + green: cyan→aqua→mint→green
+  vec3 c0=vec3(.1,.82,.95),c1=vec3(.4,.98,.92),c2=vec3(.4,.97,.62),c3=vec3(.16,.86,.46);
   x=fract(x)*4.; float k=smoothstep(0.,1.,fract(x));
   return x<1.?mix(c0,c1,k):x<2.?mix(c1,c2,k):x<3.?mix(c2,c3,k):mix(c3,c0,k);
 }
@@ -179,7 +187,7 @@ void main(){                                                                // o
   float sf=fbm(sp+1.6*sq-vec2(t*.05,t*.16));
   vec3 smoke=mix(vec3(.75),pearl(sf*1.3+sq.x*.7+th*.4),.85)*(.62+.95*sf)*(.85+.45*band);
   vec3 c=ink+film*.035;
-  float under=r.y>r.x ? mix(.35,1.,smoothstep(.04,.15,uv.y)) : 1.;     // portrait: quieter behind the contact lines
+  float under=1.;
   float glow=exp(-max(db,0.)*.85)*(1.-inV);                           // light leaking out around the V
   c=mix(c,ink+smoke*mix(.8,1.,keep)*under,inV)+vec3(.24)*rim*mix(.5,1.,under);
   c+=smoke*glow*.55*mix(.45,1.,under);
@@ -214,15 +222,17 @@ void main(){                                                                // o
     tx = (e.clientX - b.left) / b.width - .5; ty = .5 - (e.clientY - b.top) / b.height;
   });
   card.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
-  let portrait = null;
   const shape = () => {                       // 300 dpi canvas in the card's current orientation
     const p = cv.clientHeight > cv.clientWidth; if (p === portrait) return; portrait = p;
     cv.width = p ? 650 : 1063; cv.height = p ? 1063 : 650;
     gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U('r'), cv.width, cv.height);
     // whole V inside the card: portrait = centred between the title and the contacts; landscape = right half, full height
-    const hv = p ? .545 : .94, top = p ? .262 : .03, wv = hv * (p ? 90 / 55 : 55 / 90) * V_ASPECT, x0 = p ? (1 - wv) / 2 : 1 - wv - .04;
+    // big V behind the text, never past the card edge: phone = 88% of the width; desktop = full height, shifted left under the text
+    const cardAR = p ? 90 / 55 : 55 / 90;
+    const wv = p ? .88 : .94 * cardAR * V_ASPECT, hv = wv / (cardAR * V_ASPECT), top = p ? (1 - hv) / 2 + .015 : .03, x0 = p ? .06 : .43;
     gl.uniform4f(U('bv'), x0, 1 - top - hv, x0 + wv, 1 - top);
   };
+  let portrait = null;
   const draw = ms => { shape(); mx += (tx - mx) * .06; my += (ty - my) * .06;
     gl.uniform1f(U('t'), ms / 1000); gl.uniform2f(U('m'), mx, my); pushV(my * .22, mx * .3); gl.drawArrays(gl.TRIANGLES, 0, 3); };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
