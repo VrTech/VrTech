@@ -173,7 +173,7 @@ void main(){                                                                // o
   float VW=29.5*(bv.z-bv.x)*r.x/((bv.w-bv.y)*r.y);                    // box width in the same units (height = 29.5)
   vec2 B=vec2((uv.x-bv.x)/(bv.z-bv.x)*VW, (bv.w-uv.y)/(bv.w-bv.y)*29.5);
   float pxB=29.5/((bv.w-bv.y)*r.y), db=sdV(B);
-  float inV=1.-smoothstep(-pxB,pxB,db), rim=1.-smoothstep(0.,pxB*1.3,abs(db));
+  float inV=1.-smoothstep(-pxB,pxB,db), rim=(1.-smoothstep(0.,pxB*1.3,max(db,0.)))*(1.-inV);   // outline only, no seams inside
   vec2 sp=uv*vec2(r.x/r.y,1.)*2.4;
   vec2 sq=vec2(fbm(sp+vec2(0.,-t*.12)),fbm(sp+vec2(5.2,1.3)-vec2(t*.04,t*.1)));
   float sf=fbm(sp+1.6*sq-vec2(t*.05,t*.16));
@@ -181,8 +181,7 @@ void main(){                                                                // o
   vec3 c=ink+film*.035;
   float under=r.y>r.x ? mix(.35,1.,smoothstep(.06,.18,uv.y)) : 1.;     // portrait: quieter behind the contact lines
   float glow=exp(-max(db,0.)*.85)*(1.-inV);                           // light leaking out around the V
-  float edge=exp(-max(-db,0.)*1.6)*inV;                                // brighter just inside the edge
-  c=mix(c,ink+smoke*mix(.8,1.,keep)*under*(1.+.35*edge),inV)+vec3(.24)*rim*mix(.5,1.,under);
+  c=mix(c,ink+smoke*mix(.8,1.,keep)*under,inV)+vec3(.24)*rim*mix(.5,1.,under);
   c+=smoke*glow*.55*mix(.45,1.,under);
   gl_FragColor=vec4(c,1.);
 }`));
@@ -191,9 +190,9 @@ void main(){                                                                // o
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const U = k => gl.getUniformLocation(pr, k);
-  // vrtech.me's V.glb (Plane.002): 11 vertices, 5 triangles. View angle fitted to the vrtech.me favicon (IoU 0.77 on 32 px).
+  // vrtech.me's V.glb (Plane.002): 11 vertices, 5 triangles. View angle fitted to the logo as rendered on vrtech.me (IoU 0.92).
   const VP = [[1.0453,0,-1],[1.0453,-.7398,-1],[.005,0,1.7699],[.005,-.7398,1.7699],[-.1076,0,1],[-.8538,0,-1],[-.8538,0,-1],[.6386,0,-1],[.6386,0,-1],[-.8538,-.7398,-1],[.6386,-.7398,-1]];
-  const VI = [1,0,2, 1,2,3, 4,8,6, 5,7,10, 5,10,9], VA = [1.96347, .01474, .93915], VZ = 8.549;
+  const VI = [1,0,2, 1,2,3, 4,8,6, 5,7,10, 5,10,9], VA = [2.07116, 0.05584, 0.70250], VZ = 11.020;
   const proj = (dx, dz) => {                 // three.js Euler 'XYZ' (R = Rx·Ry·Rz), perspective camera on +z
     const a = VA[0] + dx, b = VA[1], c = VA[2] + dz, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), cc = Math.cos(c), sc = Math.sin(c);
     const R = [[cb*cc, -cb*sc, sb], [ca*sc + sa*sb*cc, ca*cc - sa*sb*sc, -sa*cb], [sa*sc - ca*sb*cc, sa*cc + ca*sb*sc, ca*cb]];
@@ -221,7 +220,7 @@ void main(){                                                                // o
     cv.width = p ? 650 : 1063; cv.height = p ? 1063 : 650;
     gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U('r'), cv.width, cv.height);
     // whole V inside the card: portrait = centred between the title and the contacts; landscape = right half, full height
-    const hv = p ? .51 : .86, top = p ? .285 : .07, wv = hv * (p ? 90 / 55 : 55 / 90) * V_ASPECT, x0 = p ? (1 - wv) / 2 : 1 - wv - .06;
+    const hv = p ? .51 : .88, top = p ? .285 : .06, wv = hv * (p ? 90 / 55 : 55 / 90) * V_ASPECT, x0 = p ? (1 - wv) / 2 : 1 - wv - .06;
     gl.uniform4f(U('bv'), x0, 1 - top - hv, x0 + wv, 1 - top);
   };
   const draw = ms => { shape(); mx += (tx - mx) * .06; my += (ty - my) * .06;
