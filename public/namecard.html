@@ -27,16 +27,14 @@
   /* 90 × 55 mm, shown at 2× on screen */
   .card { width:90mm; height:55mm; position:relative; overflow:hidden; border-radius:1.2mm; }
 
-  /* 3D: one body, two faces; JS writes --rx/--ry (tilt), --fa (flip angle), --gx/--gy (glare) */
+  /* 3D: one body, two faces; JS writes the body transform (tilt + flip) and --gx/--gy (glare) */
   .scene { zoom:var(--z,2); touch-action:none; perspective:220mm; display:flex; flex-direction:column; align-items:center; gap:6mm; }
   .card3d { width:90mm; height:55mm; position:relative; transform-style:preserve-3d; cursor:pointer;
-            transform:rotateX(calc((var(--rx,0) + var(--fx,0)) * 1deg)) rotateY(calc((var(--ry,0) + var(--fa,0)) * 1deg));
             outline:none; border-radius:1.2mm; }
   .card3d:focus-visible { box-shadow:0 0 0 .5mm var(--label); }
   .card3d .card { position:absolute; inset:0; width:100%; height:100%; backface-visibility:hidden; -webkit-backface-visibility:hidden;
                   box-shadow:calc(var(--ry,0) * -.08mm) calc(var(--rx,0) * .08mm + 2mm) 5mm rgb(0 0 0 / .35); }
   .card3d .back { transform:rotateY(180deg); }
-  .card3d[data-axis="x"] .back { transform:rotateX(180deg); }
   .glare { position:absolute; inset:0; pointer-events:none; mix-blend-mode:soft-light; z-index:5;
            background:radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgb(255 255 255 / .55), transparent 55%); }
   @media (max-width:600px) { body { padding:16px; } }
@@ -46,13 +44,12 @@
   @media screen and (max-width:600px) and (orientation:portrait) {
     .card3d { width:55mm; height:90mm; }
     .card3d .front { padding:7mm 6mm; }
-    .card3d .front .logo { right:6mm; top:7mm; height:7.5mm; }
     .card3d .name { font-size:6.2mm; }
     .card3d .name span { font-size:3.9mm; }
     .card3d .contact { left:6mm; right:6mm; bottom:6.5mm; gap:1.4mm 3mm; }
     .card3d .back { padding:6.5mm 6mm; }
-    .card3d .back ul { gap:3mm; }
-    .card3d .back li { grid-template-columns:13mm 1fr; padding-top:2.4mm; }
+    .card3d .back ul { gap:2.2mm; }
+    .card3d .back li { grid-template-columns:1fr; gap:.6mm; padding-top:2.2mm; }
     .card3d .back li strong { font-size:3.6mm; }
     .card3d .back li span { white-space:normal; }
     .card3d .back h2 { flex-direction:column; gap:1.2mm; }
@@ -74,8 +71,6 @@
   .contact .ic { width:2.5mm; height:2.5mm; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .contact a { color:inherit; text-decoration:none; }
   .contact a:hover { text-decoration:underline; text-underline-offset:.5mm; }
-  .front.gl .logo { opacity:0; }          /* shader draws the V; SVG stays as label + no-WebGL fallback */
-  .front .logo { position:absolute; right:6.5mm; top:6mm; height:6.5mm; fill:var(--paper); opacity:.92; }
   .contact dd { color:var(--paper); }
 
   /* BACK */
@@ -84,9 +79,9 @@
              text-transform:uppercase; color:var(--mute); margin-bottom:2.6mm;
              display:flex; justify-content:space-between; }
   .back ul { list-style:none; padding:0; display:grid; gap:.9mm; }
-  .back li { display:grid; grid-template-columns:14mm 1fr; gap:2mm; align-items:baseline;
+  .back li { display:grid; grid-template-columns:21mm 1fr; gap:2mm; align-items:baseline;
              border-top:.2mm solid rgb(15 17 21 / .1); padding-top:1mm; }
-  .back li strong { font-weight:600; font-size:3.4mm; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .back li strong { font-weight:600; font-size:2.9mm; letter-spacing:-.01em; white-space:nowrap; font-variant-numeric:tabular-nums; }
   .back li span { font-size:2.2mm; line-height:1.25; color:var(--ink); font-weight:500; white-space:nowrap; }
   .back h2 span { letter-spacing:.04em; text-transform:none; }
   .back li em { display:block; font:400 1.75mm/1.3 "JetBrains Mono",monospace; font-style:normal; color:var(--mute); }
@@ -97,7 +92,7 @@
     figcaption, .hint, .glare { display:none; }
     .scene { zoom:1; perspective:none; display:block; }
     .card3d { transform:none !important; width:auto; height:auto; }
-    .card3d .card, .card3d .back { position:relative; width:90mm; height:55mm; transform:none; backface-visibility:visible; }
+    .card3d .card, .card3d .back { position:relative; width:90mm; height:55mm; transform:none !important; backface-visibility:visible; }
     .card { border-radius:0; box-shadow:none !important; break-after:page;
             -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   }
@@ -109,7 +104,6 @@
   <div class="card3d" tabindex="0" role="button" aria-pressed="false" aria-label="Namecard — press to flip">
     <div class="card front">
       <canvas class="bg" width="1063" height="650" aria-hidden="true"></canvas><!-- 90mm @ 300dpi -->
-      <svg class="logo" viewBox="7 1 21 29.5" role="img" aria-label="VrTech"><path d="M8 3.3Q14.6 1.3 23 4.7L17.6 6.6 12.7 19.8Z M20.8 7.2 27.2 5.8 19.6 28 14.2 29.6Z"/></svg>
       <div class="name">Neil V.<span>Techapanichgul</span></div>
       <div class="role">AI Specialist</div>
       <dl class="contact">
@@ -122,11 +116,11 @@
     <div class="card back">
       <h2>What I solved <span>Bangkok · 10+ yrs · 日本語 N2</span></h2>
       <ul>
-        <li><strong>−89%</strong><span>Order shipping time<em>10 s → 1.1 s per TikTok order</em></span></li>
-        <li><strong>99.7%</strong><span>Payout reconciliation match<em>was 56–65% across 3 marketplaces</em></span></li>
-        <li><strong>−100%</strong><span>Offsite backup storage cost<em>paid cloud → own hardware</em></span></li>
-        <li><strong>−71%</strong><span>GPU cost per hour<em>own RTX 5090 vs cloud rental</em></span></li>
-        <li><strong>98%</strong><span>AI chat replies staff-approved<em>up from 91% in 3 weeks</em></span></li>
+        <li><strong>1.4 min</strong><span>to ship 76 TikTok orders<em>old code: 10 s per order, ~13 min</em></span></li>
+        <li><strong>4 in 10 → ~0</strong><span>payouts not matching the statement<em>Shopee · Lazada · TikTok, 8 bugs fixed</em></span></li>
+        <li><strong>฿0 / month</strong><span>for offsite backup storage<em>moved off paid cloud, restore-tested</em></span></li>
+        <li><strong>$0.20 / hr</strong><span>GPU time for AI video<em>own RTX 5090 · renting costs $0.69 / hr</em></span></li>
+        <li><strong>565</strong><span>AI chat replies to real shoppers<em>in 3 weeks, with a staff review loop</em></span></li>
       </ul>
       <div class="glare"></div>
     </div>
@@ -144,7 +138,7 @@ if (gl) {
   const pr = gl.createProgram();
   gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
   gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float;
-uniform vec2 r; uniform float t; uniform vec2 m; uniform vec4 lb; // lb = logo box in uv (x0,y0,x1,y1)
+uniform vec2 r; uniform float t; uniform vec2 m; uniform vec4 bv; // bv = big-V box in uv (x0,y0,x1,y1), may run past the card edge
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
@@ -181,19 +175,17 @@ void main(){                                                                // o
     ? smoothstep(.2,.4,uv.y)*smoothstep(.75,.6,uv.y)*mix(.55,1.,uv.x)          //   portrait: name top, contacts bottom
     : smoothstep(.35,.95,uv.x);                                               //   landscape: text on the left
   vec3 ink=vec3(.055,.06,.075);
-  vec3 c=ink+film*(.07+.6*band*keep+.12*keep);
-  // V logo: smoke flows up through the letter
-  vec2 L=vec2(7.+(uv.x-lb.x)/(lb.z-lb.x)*21., 1.+(lb.w-uv.y)/(lb.w-lb.y)*29.5);
-  float pxL=21./((lb.z-lb.x)*r.x), dl=min(sdWedge(L),sdBar(L));
-  if(dl<pxL*3.){
-    vec2 sp=uv*vec2(r.x/r.y,1.)*7.;
-    vec2 sq=vec2(fbm(sp+vec2(0.,-t*.5)),fbm(sp+vec2(5.2,1.3)-vec2(t*.15,t*.45)));
-    float sf=fbm(sp+1.8*sq-vec2(t*.2,t*.7));
-    vec3 smoke=mix(vec3(.9),pearl(sf*1.4+sq.x*.8+t*.04),.7)*(.6+.75*sf);
-    float inside=1.-smoothstep(-pxL,pxL,dl);
-    float rim=1.-smoothstep(0.,pxL*1.4,abs(dl));
-    c=mix(c,smoke,inside)+vec3(.35)*rim;
-  }
+  // big V window: iridescent smoke flows up inside the mark, the rest of the card stays ink
+  vec2 B=vec2(7.+(uv.x-bv.x)/(bv.z-bv.x)*21., 1.+(bv.w-uv.y)/(bv.w-bv.y)*29.5);
+  float pxB=21./((bv.z-bv.x)*r.x), db=min(sdWedge(B),sdBar(B));
+  float inV=1.-smoothstep(-pxB,pxB,db), rim=1.-smoothstep(0.,pxB*1.3,abs(db));
+  vec2 sp=uv*vec2(r.x/r.y,1.)*2.4;
+  vec2 sq=vec2(fbm(sp+vec2(0.,-t*.12)),fbm(sp+vec2(5.2,1.3)-vec2(t*.04,t*.1)));
+  float sf=fbm(sp+1.6*sq-vec2(t*.05,t*.16));
+  vec3 smoke=mix(vec3(.75),pearl(sf*1.3+sq.x*.7+th*.4),.85)*(.62+.95*sf)*(.85+.45*band);
+  vec3 c=ink+film*.035;
+  float under=r.y>r.x ? mix(.35,1.,smoothstep(.13,.25,uv.y)) : 1.;     // portrait: quieter behind the contact lines
+  c=mix(c,ink+smoke*mix(.8,1.,keep)*under,inV)+vec3(.24)*rim*mix(.5,1.,under);
   gl_FragColor=vec4(c,1.);
 }`));
   gl.linkProgram(pr); gl.useProgram(pr);
@@ -202,8 +194,7 @@ void main(){                                                                // o
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const U = k => gl.getUniformLocation(pr, k);
   gl.uniform2f(U('r'), cv.width, cv.height);
-  const card = cv.parentElement, logo = card.querySelector('.logo');
-  card.classList.add('gl');
+  const card = cv.parentElement;
   let mx = 0, my = 0, tx = 0, ty = 0;
   card.addEventListener('pointermove', e => {
     const b = card.getBoundingClientRect();
@@ -215,9 +206,8 @@ void main(){                                                                // o
     const p = cv.clientHeight > cv.clientWidth; if (p === portrait) return; portrait = p;
     cv.width = p ? 650 : 1063; cv.height = p ? 1063 : 650;
     gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U('r'), cv.width, cv.height);
-    const cs = getComputedStyle(logo), W = parseFloat(getComputedStyle(card).width), H = parseFloat(getComputedStyle(card).height);
-    const lh = parseFloat(cs.height), lw = lh * 21 / 29.5, x1 = (W - parseFloat(cs.right)) / W, y1 = 1 - parseFloat(cs.top) / H;
-    gl.uniform4f(U('lb'), x1 - lw / W, y1 - lh / H, x1, y1);   // logo box in uv (gl y up)
+    const hv = p ? .64 : .9, top = p ? .26 : .3, wv = hv * (p ? 90 / 55 : 55 / 90) * 21 / 29.5, x0 = p ? .33 : .64;
+    gl.uniform4f(U('bv'), x0, 1 - top - hv, x0 + wv, 1 - top);   // portrait: under the title, bar cropped right; landscape: right half, bleeds bottom
   };
   const draw = ms => { shape(); mx += (tx - mx) * .06; my += (ty - my) * .06;
     gl.uniform1f(U('t'), ms / 1000); gl.uniform2f(U('m'), mx, my); gl.drawArrays(gl.TRIANGLES, 0, 3); };
@@ -237,19 +227,24 @@ const fit = () => {
   sc.style.setProperty('--z', Math.min(2, (de.clientWidth - 32) / w, (de.clientHeight - 72) / h).toFixed(3));
 };
 fit(); addEventListener('resize', fit); matchMedia('(orientation: portrait)').addEventListener('change', fit);
-let rx = 0, ry = 0, trx = 0, tr_y = 0;          // tilt (and drag preview)
-let fa = 0, tfa = 0, fx = 0, tfx = 0, axis = 'y'; // flip angles: fa around Y (sideways), fx around X (vertical)
-const back = () => (Math.round(tfa / 180) + Math.round(tfx / 180)) % 2 !== 0;
-const settled = () => Math.abs(fa - tfa) < 2 && Math.abs(fx - tfx) < 2;
-const sync = () => c3.setAttribute('aria-pressed', back() ? 'true' : 'false');
-const setAxis = ax => {                         // only while the front is showing and at rest
-  if (ax === axis || back() || !settled()) return;
-  fa = tfa = fx = tfx = 0; axis = ax; c3.dataset.axis = ax;
+// Free flip. Resting orientation M is one of four 180° turns (bits: 1 = X, 2 = Y, 3 = Z) — they compose by XOR.
+// Each flip spins 180° around the SCREEN axis of the gesture, on top of M. Before it starts, the face that will
+// end up showing gets local transform = new M, so it always lands upright (it is hidden while we change it).
+const T = ['', 'rotateX(180deg)', 'rotateY(180deg)', 'rotateZ(180deg)'];
+const front = c3.querySelector('.front'), backF = c3.querySelector('.back');
+let rx = 0, ry = 0, trx = 0, tr_y = 0;         // hover tilt
+let M = 0, ax = 2, th = 0, tth = 0, queued = null; // ax: 1 = around X (vertical flip), 2 = around Y (sideways)
+const showsBack = k => k === 1 || k === 2;
+const sync = () => c3.setAttribute('aria-pressed', showsBack(M ^ (Math.round(tth / 180) % 2 ? ax : 0)) ? 'true' : 'false');
+const prep = a => {                             // pick the axis and pre-orient the face that will show next
+  ax = a; const next = M ^ a;
+  (showsBack(next) ? backF : front).style.transform = T[next];
 };
-const go = (ax, dir) => {                       // on the back, the flip returns along the axis it came in on
-  setAxis(ax);
-  if (axis === 'y') tfa += 180 * dir; else tfx += 180 * dir;
-  sync(); if (calm) { fa = tfa; fx = tfx; }
+const settled = () => Math.abs(th - tth) < .5;
+const go = (a, dir) => {
+  if (!settled() && a !== ax) { queued = [a, dir]; return; }   // other axis mid-spin: run it next
+  if (settled()) prep(a);
+  tth += 180 * dir; sync(); if (calm) th = tth;
 };
 let sx = null, sy = 0, dx = 0, dy = 0, lock = null, moved = false;
 sc.addEventListener('pointermove', e => {
@@ -260,33 +255,37 @@ sc.addEventListener('pointermove', e => {
 });
 sc.addEventListener('pointerleave', () => { if (sx === null) trx = tr_y = 0; });
 c3.addEventListener('pointerdown', e => {
-  if (e.target.closest('a')) return;            // let links be links
+  if (e.target.closest('a') || !settled()) return;   // let links be links; finish a spin before grabbing
   sx = e.clientX; sy = e.clientY; dx = dy = 0; lock = null; moved = false;
 });
 addEventListener('pointermove', e => {
   if (sx === null) return;
   dx = e.clientX - sx; dy = e.clientY - sy;
-  if (!lock && Math.hypot(dx, dy) > 10) { lock = Math.abs(dx) >= Math.abs(dy) ? 'y' : 'x'; setAxis(lock); moved = true; }
-  if (!lock) return;
-  const cl = v => Math.max(-80, Math.min(80, v * .6));  // card follows the finger
-  if (axis === 'y') { tr_y = cl(dx); trx = 0; } else { trx = cl(-dy); tr_y = 0; }
+  if (!lock && Math.hypot(dx, dy) > 10) { lock = Math.abs(dx) >= Math.abs(dy) ? 2 : 1; prep(lock); moved = true; trx = tr_y = 0; }
+  if (lock) tth = th = Math.max(-80, Math.min(80, (lock === 2 ? dx : -dy) * .6));   // card follows the finger
 });
 addEventListener('pointerup', () => {
   if (sx === null) return;
-  const d = axis === 'y' ? dx : -dy;            // past 50 px flips, otherwise springs back
-  if (lock && Math.abs(d) > 50) go(axis, axis === 'y' ? Math.sign(dx) : -Math.sign(dy));
-  else if (lock && lock !== axis && back() && Math.abs(lock === 'y' ? dx : dy) > 50)   // perpendicular swipe on the back: go home
-    go(axis, -Math.sign(axis === 'y' ? tfa : tfx) || 1);
-  sx = null; trx = tr_y = 0;
+  const d = lock === 2 ? dx : -dy;
+  tth = lock && Math.abs(d) > 50 ? 180 * Math.sign(d) : 0;   // past 50 px flips, otherwise springs back
+  sx = null; sync();
 });
-c3.addEventListener('click', e => { if (e.target.closest('a')) return; if (moved) { moved = false; return; } go(axis === 'x' && back() ? 'x' : 'y', 1); });
+c3.addEventListener('click', e => { if (e.target.closest('a')) return; if (moved) { moved = false; return; } go(2, 1); });
 c3.addEventListener('keydown', e => {
-  const k = { Enter: ['y', 1], ' ': ['y', 1], ArrowRight: ['y', 1], ArrowLeft: ['y', -1], ArrowUp: ['x', 1], ArrowDown: ['x', -1] }[e.key];
+  const k = { Enter: [2, 1], ' ': [2, 1], ArrowRight: [2, 1], ArrowLeft: [2, -1], ArrowUp: [1, 1], ArrowDown: [1, -1] }[e.key];
   if (k) { e.preventDefault(); go(...k); }
 });
-(function tick() {
-  rx += (trx - rx) * .1; ry += (tr_y - ry) * .1; fa += (tfa - fa) * .12; fx += (tfx - fx) * .12;
-  c3.style.setProperty('--rx', rx.toFixed(2)); c3.style.setProperty('--ry', ry.toFixed(2)); c3.style.setProperty('--fa', fa.toFixed(2)); c3.style.setProperty('--fx', fx.toFixed(2));
+let last = performance.now();
+(function tick(now = performance.now()) {
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  const kt = 1 - Math.exp(-dt * 6.3), kf = 1 - Math.exp(-dt * 7.7);   // ≈ .1 / .12 per 60 fps frame
+  rx += (trx - rx) * kt; ry += (tr_y - ry) * kt;
+  if (sx === null) th += (tth - th) * kf;
+  if (sx === null && settled() && tth !== 0) {   // spin finished: fold it into M, start fresh
+    M ^= Math.round(tth / 180) % 2 ? ax : 0; th = tth = 0;
+    if (queued) { const q = queued; queued = null; go(...q); }
+  }
+  c3.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) ${ax === 1 ? 'rotateX' : 'rotateY'}(${th.toFixed(2)}deg) ${T[M]}`;
   requestAnimationFrame(tick);
 })();
 </script>
