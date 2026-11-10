@@ -30,12 +30,13 @@
   /* 3D: one body, two faces; JS writes --rx/--ry (tilt), --fa (flip angle), --gx/--gy (glare) */
   .scene { zoom:var(--z,2); touch-action:none; perspective:220mm; display:flex; flex-direction:column; align-items:center; gap:6mm; }
   .card3d { width:90mm; height:55mm; position:relative; transform-style:preserve-3d; cursor:pointer;
-            transform:rotateX(calc(var(--rx,0) * 1deg)) rotateY(calc((var(--ry,0) + var(--fa,0)) * 1deg));
+            transform:rotateX(calc((var(--rx,0) + var(--fx,0)) * 1deg)) rotateY(calc((var(--ry,0) + var(--fa,0)) * 1deg));
             outline:none; border-radius:1.2mm; }
   .card3d:focus-visible { box-shadow:0 0 0 .5mm var(--label); }
   .card3d .card { position:absolute; inset:0; width:100%; height:100%; backface-visibility:hidden; -webkit-backface-visibility:hidden;
                   box-shadow:calc(var(--ry,0) * -.08mm) calc(var(--rx,0) * .08mm + 2mm) 5mm rgb(0 0 0 / .35); }
   .card3d .back { transform:rotateY(180deg); }
+  .card3d[data-axis="x"] .back { transform:rotateX(180deg); }
   .glare { position:absolute; inset:0; pointer-events:none; mix-blend-mode:soft-light; z-index:5;
            background:radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgb(255 255 255 / .55), transparent 55%); }
   @media (max-width:600px) { body { padding:16px; } }
@@ -45,25 +46,22 @@
   @media screen and (max-width:600px) and (orientation:portrait) {
     .card3d { width:55mm; height:90mm; }
     .card3d .front { padding:7mm 6mm; }
+    .card3d .front .logo { right:6mm; top:7mm; height:7.5mm; }
     .card3d .name { font-size:6.2mm; }
     .card3d .name span { font-size:3.9mm; }
     .card3d .contact { left:6mm; right:6mm; bottom:6.5mm; gap:1.4mm 3mm; }
     .card3d .back { padding:6.5mm 6mm; }
-    .card3d .back ul { gap:2.4mm; }
-    .card3d .back li { grid-template-columns:1fr; gap:.7mm; padding-top:2.2mm; }
+    .card3d .back ul { gap:3mm; }
+    .card3d .back li { grid-template-columns:13mm 1fr; padding-top:2.4mm; }
+    .card3d .back li strong { font-size:3.6mm; }
     .card3d .back li span { white-space:normal; }
-    .card3d .back .foot { left:6mm; right:6mm; bottom:6mm; }
+    .card3d .back h2 { flex-direction:column; gap:1.2mm; }
   }
   .hint { font:500 2mm/1 "JetBrains Mono",monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--label); }
 
   /* FRONT */
   .front { background:var(--ink); color:var(--paper); padding:6mm 6.5mm; isolation:isolate; }
   .front .bg { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
-  .front .mark { position:absolute; right:-9mm; top:-9mm; width:34mm; height:34mm;
-                 border:.25mm solid rgb(255 255 255 / .09); border-radius:50%; }
-  .front .mark::after { content:""; position:absolute; inset:7mm; border:.25mm solid rgb(255 255 255 / .07); border-radius:50%; }
-  .front .dot { position:absolute; right:7.6mm; top:7.6mm; width:1.6mm; height:1.6mm;
-                border-radius:50%; background:var(--accent); }
   .name { font-weight:600; font-size:5.2mm; letter-spacing:-.01em; line-height:1; }
   .name span { display:block; font-weight:300; font-size:3.4mm; margin-top:.9mm; letter-spacing:.02em; }
   .role { margin-top:3.2mm; font:500 2.2mm/1 "JetBrains Mono",monospace; letter-spacing:.14em;
@@ -71,7 +69,13 @@
   .contact { position:absolute; left:6.5mm; right:6.5mm; bottom:5.5mm;
              display:grid; grid-template-columns:auto 1fr; gap:1mm 3mm;
              font:400 2.15mm/1.25 "JetBrains Mono",monospace; }
-  .contact dt { color:var(--mute); }
+  .contact { align-items:center; }
+  .contact dt { color:var(--mute); display:flex; }
+  .contact .ic { width:2.5mm; height:2.5mm; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .contact a { color:inherit; text-decoration:none; }
+  .contact a:hover { text-decoration:underline; text-underline-offset:.5mm; }
+  .front.gl .logo { opacity:0; }          /* shader draws the V; SVG stays as label + no-WebGL fallback */
+  .front .logo { position:absolute; right:6.5mm; top:6mm; height:6.5mm; fill:var(--paper); opacity:.92; }
   .contact dd { color:var(--paper); }
 
   /* BACK */
@@ -79,15 +83,13 @@
   .back h2 { font:500 2mm/1 "JetBrains Mono",monospace; letter-spacing:.14em;
              text-transform:uppercase; color:var(--mute); margin-bottom:2.6mm;
              display:flex; justify-content:space-between; }
-  .back h2 b { color:var(--accent); font-weight:500; }
-  .back ul { list-style:none; padding:0; display:grid; gap:1.2mm; }
-  .back li { display:grid; grid-template-columns:19mm 1fr; gap:2mm; align-items:baseline;
-             border-top:.2mm solid rgb(15 17 21 / .1); padding-top:1.2mm; }
-  .back li strong { font-weight:600; font-size:2.55mm; }
-  .back li span { font-size:2.15mm; white-space:nowrap; line-height:1.3; color:#3a3b3f; }
-  .back .foot { position:absolute; left:6.5mm; right:6.5mm; bottom:4.2mm;
-                font:400 1.9mm/1 "JetBrains Mono",monospace; color:var(--mute);
-                display:flex; justify-content:space-between; }
+  .back ul { list-style:none; padding:0; display:grid; gap:.9mm; }
+  .back li { display:grid; grid-template-columns:14mm 1fr; gap:2mm; align-items:baseline;
+             border-top:.2mm solid rgb(15 17 21 / .1); padding-top:1mm; }
+  .back li strong { font-weight:600; font-size:3.4mm; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .back li span { font-size:2.2mm; line-height:1.25; color:var(--ink); font-weight:500; white-space:nowrap; }
+  .back h2 span { letter-spacing:.04em; text-transform:none; }
+  .back li em { display:block; font:400 1.75mm/1.3 "JetBrains Mono",monospace; font-style:normal; color:var(--mute); }
 
   @media print {
     @page { size:90mm 55mm; margin:0; }
@@ -107,30 +109,29 @@
   <div class="card3d" tabindex="0" role="button" aria-pressed="false" aria-label="Namecard — press to flip">
     <div class="card front">
       <canvas class="bg" width="1063" height="650" aria-hidden="true"></canvas><!-- 90mm @ 300dpi -->
-      <div class="mark"></div><div class="dot"></div>
+      <svg class="logo" viewBox="7 1 21 29.5" role="img" aria-label="VrTech"><path d="M8 3.3Q14.6 1.3 23 4.7L17.6 6.6 12.7 19.8Z M20.8 7.2 27.2 5.8 19.6 28 14.2 29.6Z"/></svg>
       <div class="name">Neil V.<span>Techapanichgul</span></div>
       <div class="role">AI Specialist</div>
       <dl class="contact">
-        <dt>mail</dt><dd>v.techapanichgul@gmail.com</dd>
-        <dt>tel</dt><dd>+66 89 890 9911</dd>
-        <dt>web</dt><dd>vrtech.me</dd>
+        <dt><svg class="ic" viewBox="0 0 24 24" role="img" aria-label="Email"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></dt><dd><a href="mailto:v.techapanichgul@gmail.com">v.techapanichgul@gmail.com</a></dd>
+        <dt><svg class="ic" viewBox="0 0 24 24" role="img" aria-label="Phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></dt><dd><a href="tel:+66898909911">+66 89 890 9911</a></dd>
+        <dt><svg class="ic" viewBox="0 0 24 24" role="img" aria-label="Website"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></dt><dd><a href="https://vrtech.me">vrtech.me</a></dd>
       </dl>
       <div class="glare"></div>
     </div>
     <div class="card back">
-      <h2>What I build <b>●</b></h2>
+      <h2>What I solved <span>Bangkok · 10+ yrs · 日本語 N2</span></h2>
       <ul>
-        <li><strong>Agents</strong><span>Multi-agent loops that plan, review, ship</span></li>
-        <li><strong>Memory · RAG</strong><span>cortex — self-hosted memory for agents</span></li>
-        <li><strong>LLM in prod</strong><span>AI chat bots running live e-commerce ops</span></li>
-        <li><strong>Gen video</strong><span>LTX · ComfyUI pipelines on RTX 5090</span></li>
-        <li><strong>AI infra</strong><span>Private k3s GPU cluster, end to end</span></li>
+        <li><strong>−89%</strong><span>Order shipping time<em>10 s → 1.1 s per TikTok order</em></span></li>
+        <li><strong>99.7%</strong><span>Payout reconciliation match<em>was 56–65% across 3 marketplaces</em></span></li>
+        <li><strong>−100%</strong><span>Offsite backup storage cost<em>paid cloud → own hardware</em></span></li>
+        <li><strong>−71%</strong><span>GPU cost per hour<em>own RTX 5090 vs cloud rental</em></span></li>
+        <li><strong>98%</strong><span>AI chat replies staff-approved<em>up from 91% in 3 weeks</em></span></li>
       </ul>
-      <div class="foot"><span>Bangkok · 10+ yrs</span><span>日本語 N2</span></div>
       <div class="glare"></div>
     </div>
   </div>
-  <p class="hint"><span class="mouse">Move to tilt · click to flip</span><span class="touch">Swipe to flip</span></p>
+  <p class="hint"><span class="mouse">Move to tilt · click or drag to flip</span><span class="touch">Swipe to flip</span></p>
 </div>
 
 <script>
@@ -143,7 +144,7 @@ if (gl) {
   const pr = gl.createProgram();
   gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
   gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float;
-uniform vec2 r; uniform float t; uniform vec2 m;
+uniform vec2 r; uniform float t; uniform vec2 m; uniform vec4 lb; // lb = logo box in uv (x0,y0,x1,y1)
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
@@ -152,6 +153,21 @@ vec3 pearl(float x){                                                        // c
   vec3 c0=vec3(.13,.83,.93),c1=vec3(.45,.97,.95),c2=vec3(.2,.62,1.),c3=vec3(.55,.42,1.);
   x=fract(x)*4.; float k=smoothstep(0.,1.,fract(x));
   return x<1.?mix(c0,c1,k):x<2.?mix(c1,c2,k):x<3.?mix(c2,c3,k):mix(c3,c0,k);
+}
+float sdWedge(vec2 p){                                                      // V left blade (svg units, y down)
+  vec2 v[7]; v[0]=vec2(8.,3.3); v[1]=vec2(11.41,2.64); v[2]=vec2(15.05,2.65); v[3]=vec2(18.91,3.34);
+  v[4]=vec2(23.,4.7); v[5]=vec2(17.6,6.6); v[6]=vec2(12.7,19.8);
+  float d=dot(p-v[0],p-v[0]), s=1.; vec2 vj=v[6];
+  for(int i=0;i<7;i++){ vec2 vi=v[i], e=vj-vi, w=p-vi, b=w-e*clamp(dot(w,e)/dot(e,e),0.,1.); d=min(d,dot(b,b));
+    bvec3 c=bvec3(p.y>=vi.y,p.y<vj.y,e.x*w.y>e.y*w.x); if(all(c)||all(not(c))) s=-s; vj=vi; }
+  return s*sqrt(d);
+}
+float sdBar(vec2 p){                                                        // V right bar
+  vec2 v[4]; v[0]=vec2(20.8,7.2); v[1]=vec2(27.2,5.8); v[2]=vec2(19.6,28.); v[3]=vec2(14.2,29.6);
+  float d=dot(p-v[0],p-v[0]), s=1.; vec2 vj=v[3];
+  for(int i=0;i<4;i++){ vec2 vi=v[i], e=vj-vi, w=p-vi, b=w-e*clamp(dot(w,e)/dot(e,e),0.,1.); d=min(d,dot(b,b));
+    bvec3 c=bvec3(p.y>=vi.y,p.y<vj.y,e.x*w.y>e.y*w.x); if(all(c)||all(not(c))) s=-s; vj=vi; }
+  return s*sqrt(d);
 }
 void main(){                                                                // original foil, cyan-led palette
   vec2 uv=gl_FragCoord.xy/r, p=uv*vec2(r.x/r.y,1.)*.9;
@@ -166,6 +182,18 @@ void main(){                                                                // o
     : smoothstep(.35,.95,uv.x);                                               //   landscape: text on the left
   vec3 ink=vec3(.055,.06,.075);
   vec3 c=ink+film*(.07+.6*band*keep+.12*keep);
+  // V logo: smoke flows up through the letter
+  vec2 L=vec2(7.+(uv.x-lb.x)/(lb.z-lb.x)*21., 1.+(lb.w-uv.y)/(lb.w-lb.y)*29.5);
+  float pxL=21./((lb.z-lb.x)*r.x), dl=min(sdWedge(L),sdBar(L));
+  if(dl<pxL*3.){
+    vec2 sp=uv*vec2(r.x/r.y,1.)*7.;
+    vec2 sq=vec2(fbm(sp+vec2(0.,-t*.5)),fbm(sp+vec2(5.2,1.3)-vec2(t*.15,t*.45)));
+    float sf=fbm(sp+1.8*sq-vec2(t*.2,t*.7));
+    vec3 smoke=mix(vec3(.9),pearl(sf*1.4+sq.x*.8+t*.04),.7)*(.6+.75*sf);
+    float inside=1.-smoothstep(-pxL,pxL,dl);
+    float rim=1.-smoothstep(0.,pxL*1.4,abs(dl));
+    c=mix(c,smoke,inside)+vec3(.35)*rim;
+  }
   gl_FragColor=vec4(c,1.);
 }`));
   gl.linkProgram(pr); gl.useProgram(pr);
@@ -174,7 +202,8 @@ void main(){                                                                // o
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const U = k => gl.getUniformLocation(pr, k);
   gl.uniform2f(U('r'), cv.width, cv.height);
-  const card = cv.parentElement;
+  const card = cv.parentElement, logo = card.querySelector('.logo');
+  card.classList.add('gl');
   let mx = 0, my = 0, tx = 0, ty = 0;
   card.addEventListener('pointermove', e => {
     const b = card.getBoundingClientRect();
@@ -186,6 +215,9 @@ void main(){                                                                // o
     const p = cv.clientHeight > cv.clientWidth; if (p === portrait) return; portrait = p;
     cv.width = p ? 650 : 1063; cv.height = p ? 1063 : 650;
     gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U('r'), cv.width, cv.height);
+    const cs = getComputedStyle(logo), W = parseFloat(getComputedStyle(card).width), H = parseFloat(getComputedStyle(card).height);
+    const lh = parseFloat(cs.height), lw = lh * 21 / 29.5, x1 = (W - parseFloat(cs.right)) / W, y1 = 1 - parseFloat(cs.top) / H;
+    gl.uniform4f(U('lb'), x1 - lw / W, y1 - lh / H, x1, y1);   // logo box in uv (gl y up)
   };
   const draw = ms => { shape(); mx += (tx - mx) * .06; my += (ty - my) * .06;
     gl.uniform1f(U('t'), ms / 1000); gl.uniform2f(U('m'), mx, my); gl.drawArrays(gl.TRIANGLES, 0, 3); };
@@ -205,29 +237,56 @@ const fit = () => {
   sc.style.setProperty('--z', Math.min(2, (de.clientWidth - 32) / w, (de.clientHeight - 72) / h).toFixed(3));
 };
 fit(); addEventListener('resize', fit); matchMedia('(orientation: portrait)').addEventListener('change', fit);
-let rx = 0, ry = 0, fa = 0, trx = 0, tr_y = 0, tfa = 0;
+let rx = 0, ry = 0, trx = 0, tr_y = 0;          // tilt (and drag preview)
+let fa = 0, tfa = 0, fx = 0, tfx = 0, axis = 'y'; // flip angles: fa around Y (sideways), fx around X (vertical)
+const back = () => (Math.round(tfa / 180) + Math.round(tfx / 180)) % 2 !== 0;
+const settled = () => Math.abs(fa - tfa) < 2 && Math.abs(fx - tfx) < 2;
+const sync = () => c3.setAttribute('aria-pressed', back() ? 'true' : 'false');
+const setAxis = ax => {                         // only while the front is showing and at rest
+  if (ax === axis || back() || !settled()) return;
+  fa = tfa = fx = tfx = 0; axis = ax; c3.dataset.axis = ax;
+};
+const go = (ax, dir) => {                       // on the back, the flip returns along the axis it came in on
+  setAxis(ax);
+  if (axis === 'y') tfa += 180 * dir; else tfx += 180 * dir;
+  sync(); if (calm) { fa = tfa; fx = tfx; }
+};
+let sx = null, sy = 0, dx = 0, dy = 0, lock = null, moved = false;
 sc.addEventListener('pointermove', e => {
   if (calm || sx !== null) return;
   const b = c3.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
   tr_y = (Math.min(Math.max(x, 0), 1) - .5) * 26; trx = (.5 - Math.min(Math.max(y, 0), 1)) * 20;
   c3.style.setProperty('--gx', x * 100 + '%'); c3.style.setProperty('--gy', y * 100 + '%');
 });
-sc.addEventListener('pointerleave', () => { trx = tr_y = 0; });
-let sx = null, drag = 0, swiped = false;
-c3.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { sx = e.clientX; drag = 0; swiped = false; } });
-addEventListener('pointermove', e => { if (sx !== null) { drag = e.clientX - sx; tr_y = Math.max(-80, Math.min(80, drag * .6)); trx = 0; } });
+sc.addEventListener('pointerleave', () => { if (sx === null) trx = tr_y = 0; });
+c3.addEventListener('pointerdown', e => {
+  if (e.target.closest('a')) return;            // let links be links
+  sx = e.clientX; sy = e.clientY; dx = dy = 0; lock = null; moved = false;
+});
+addEventListener('pointermove', e => {
+  if (sx === null) return;
+  dx = e.clientX - sx; dy = e.clientY - sy;
+  if (!lock && Math.hypot(dx, dy) > 10) { lock = Math.abs(dx) >= Math.abs(dy) ? 'y' : 'x'; setAxis(lock); moved = true; }
+  if (!lock) return;
+  const cl = v => Math.max(-80, Math.min(80, v * .6));  // card follows the finger
+  if (axis === 'y') { tr_y = cl(dx); trx = 0; } else { trx = cl(-dy); tr_y = 0; }
+});
 addEventListener('pointerup', () => {
   if (sx === null) return;
-  if (Math.abs(drag) > 50) { swiped = true; tfa += drag < 0 ? -180 : 180; sync(); if (calm) fa = tfa; }
-  sx = null; tr_y = 0;
+  const d = axis === 'y' ? dx : -dy;            // past 50 px flips, otherwise springs back
+  if (lock && Math.abs(d) > 50) go(axis, axis === 'y' ? Math.sign(dx) : -Math.sign(dy));
+  else if (lock && lock !== axis && back() && Math.abs(lock === 'y' ? dx : dy) > 50)   // perpendicular swipe on the back: go home
+    go(axis, -Math.sign(axis === 'y' ? tfa : tfx) || 1);
+  sx = null; trx = tr_y = 0;
 });
-const sync = () => c3.setAttribute('aria-pressed', Math.round(tfa / 180) % 2 ? 'true' : 'false');
-const flip = () => { tfa += 180; sync(); if (calm) fa = tfa; };
-c3.addEventListener('click', () => { if (swiped) { swiped = false; return; } flip(); });
-c3.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+c3.addEventListener('click', e => { if (e.target.closest('a')) return; if (moved) { moved = false; return; } go(axis === 'x' && back() ? 'x' : 'y', 1); });
+c3.addEventListener('keydown', e => {
+  const k = { Enter: ['y', 1], ' ': ['y', 1], ArrowRight: ['y', 1], ArrowLeft: ['y', -1], ArrowUp: ['x', 1], ArrowDown: ['x', -1] }[e.key];
+  if (k) { e.preventDefault(); go(...k); }
+});
 (function tick() {
-  rx += (trx - rx) * .1; ry += (tr_y - ry) * .1; fa += (tfa - fa) * .12;
-  c3.style.setProperty('--rx', rx.toFixed(2)); c3.style.setProperty('--ry', ry.toFixed(2)); c3.style.setProperty('--fa', fa.toFixed(2));
+  rx += (trx - rx) * .1; ry += (tr_y - ry) * .1; fa += (tfa - fa) * .12; fx += (tfx - fx) * .12;
+  c3.style.setProperty('--rx', rx.toFixed(2)); c3.style.setProperty('--ry', ry.toFixed(2)); c3.style.setProperty('--fa', fa.toFixed(2)); c3.style.setProperty('--fx', fx.toFixed(2));
   requestAnimationFrame(tick);
 })();
 </script>
