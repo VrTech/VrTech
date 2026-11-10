@@ -184,7 +184,7 @@ void main(){                                                                // o
   float sf=fbm(sp+1.6*sq-vec2(t*.05,t*.16));
   vec3 smoke=mix(vec3(.75),pearl(sf*1.3+sq.x*.7+th*.4),.85)*(.62+.95*sf)*(.85+.45*band);
   vec3 c=ink+film*.035;
-  float under=r.y>r.x ? mix(.35,1.,smoothstep(.13,.25,uv.y)) : 1.;     // portrait: quieter behind the contact lines
+  float under=r.y>r.x ? mix(.35,1.,smoothstep(.06,.18,uv.y)) : 1.;     // portrait: quieter behind the contact lines
   float glow=exp(-max(db,0.)*.85)*(1.-inV);                           // light leaking out around the V
   float edge=exp(-max(-db,0.)*1.6)*inV;                                // brighter just inside the edge
   c=mix(c,ink+smoke*mix(.8,1.,keep)*under*(1.+.35*edge),inV)+vec3(.24)*rim*mix(.5,1.,under);
@@ -210,7 +210,7 @@ void main(){                                                                // o
     cv.width = p ? 650 : 1063; cv.height = p ? 1063 : 650;
     gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U('r'), cv.width, cv.height);
     // whole V inside the card: portrait = centred between the title and the contacts; landscape = right half, full height
-    const hv = p ? .48 : .78, top = p ? .29 : .11, wv = hv * (p ? 90 / 55 : 55 / 90) * 21 / 29.5, x0 = p ? (1 - wv) / 2 : 1 - wv - .08;
+    const hv = p ? .53 : .86, top = p ? .265 : .07, wv = hv * (p ? 90 / 55 : 55 / 90) * 21 / 29.5, x0 = p ? (1 - wv) / 2 : 1 - wv - .06;
     gl.uniform4f(U('bv'), x0, 1 - top - hv, x0 + wv, 1 - top);
   };
   const draw = ms => { shape(); mx += (tx - mx) * .06; my += (ty - my) * .06;
