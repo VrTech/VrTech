@@ -148,20 +148,15 @@ vec3 pearl(float x){                                                        // c
   x=fract(x)*4.; float k=smoothstep(0.,1.,fract(x));
   return x<1.?mix(c0,c1,k):x<2.?mix(c1,c2,k):x<3.?mix(c2,c3,k):mix(c3,c0,k);
 }
-float sdWedge(vec2 p){                                                      // V left blade: smooth arch top (12 segments), svg units, y down
-  vec2 v[15]; v[0]=vec2(8.0,3.3); v[1]=vec2(8.99,2.912); v[2]=vec2(10.028,2.617); v[3]=vec2(11.113,2.413); v[4]=vec2(12.244,2.3); v[5]=vec2(13.424,2.279); v[6]=vec2(14.65,2.35); v[7]=vec2(15.924,2.513); v[8]=vec2(17.244,2.767); v[9]=vec2(18.613,3.113); v[10]=vec2(20.028,3.55); v[11]=vec2(21.49,4.079); v[12]=vec2(23.0,4.7); v[13]=vec2(17.6,6.6); v[14]=vec2(12.7,19.8); 
-  float d=dot(p-v[0],p-v[0]), s=1.; vec2 vj=v[14];
-  for(int i=0;i<15;i++){ vec2 vi=v[i], e=vj-vi, w=p-vi, b=w-e*clamp(dot(w,e)/dot(e,e),0.,1.); d=min(d,dot(b,b));
-    bvec3 c=bvec3(p.y>=vi.y,p.y<vj.y,e.x*w.y>e.y*w.x); if(all(c)||all(not(c))) s=-s; vj=vi; }
-  return s*sqrt(d);
+uniform vec2 tv[15];                                                        // V.glb's 5 triangles, projected (box units, y down)
+float sdTri(vec2 p,vec2 p0,vec2 p1,vec2 p2){                                // exact triangle distance (iq)
+  vec2 e0=p1-p0,e1=p2-p1,e2=p0-p2,v0=p-p0,v1=p-p1,v2=p-p2;
+  vec2 q0=v0-e0*clamp(dot(v0,e0)/dot(e0,e0),0.,1.),q1=v1-e1*clamp(dot(v1,e1)/dot(e1,e1),0.,1.),q2=v2-e2*clamp(dot(v2,e2)/dot(e2,e2),0.,1.);
+  float s=sign(e0.x*e2.y-e0.y*e2.x);
+  vec2 d=min(min(vec2(dot(q0,q0),s*(v0.x*e0.y-v0.y*e0.x)),vec2(dot(q1,q1),s*(v1.x*e1.y-v1.y*e1.x))),vec2(dot(q2,q2),s*(v2.x*e2.y-v2.y*e2.x)));
+  return -sqrt(d.x)*sign(d.y);
 }
-float sdBar(vec2 p){                                                        // V right bar
-  vec2 v[4]; v[0]=vec2(20.8,7.2); v[1]=vec2(27.2,5.8); v[2]=vec2(19.6,28.); v[3]=vec2(14.2,29.6);
-  float d=dot(p-v[0],p-v[0]), s=1.; vec2 vj=v[3];
-  for(int i=0;i<4;i++){ vec2 vi=v[i], e=vj-vi, w=p-vi, b=w-e*clamp(dot(w,e)/dot(e,e),0.,1.); d=min(d,dot(b,b));
-    bvec3 c=bvec3(p.y>=vi.y,p.y<vj.y,e.x*w.y>e.y*w.x); if(all(c)||all(not(c))) s=-s; vj=vi; }
-  return s*sqrt(d);
-}
+float sdV(vec2 p){ float d=1e5; for(int i=0;i<5;i++) d=min(d,sdTri(p,tv[i*3],tv[i*3+1],tv[i*3+2])); return d; }
 void main(){                                                                // original foil, cyan-led palette
   vec2 uv=gl_FragCoord.xy/r, p=uv*vec2(r.x/r.y,1.)*.9;
   vec2 q=vec2(fbm(p+t*.04),fbm(p+vec2(5.2,1.3)-t*.03));
@@ -175,8 +170,9 @@ void main(){                                                                // o
     : smoothstep(.35,.95,uv.x);                                               //   landscape: text on the left
   vec3 ink=vec3(.055,.06,.075);
   // big V window: iridescent smoke flows up inside the mark, the rest of the card stays ink
-  vec2 B=vec2(7.+(uv.x-bv.x)/(bv.z-bv.x)*21., 1.+(bv.w-uv.y)/(bv.w-bv.y)*29.5);
-  float pxB=21./((bv.z-bv.x)*r.x), db=min(sdWedge(B),sdBar(B));
+  float VW=29.5*(bv.z-bv.x)*r.x/((bv.w-bv.y)*r.y);                    // box width in the same units (height = 29.5)
+  vec2 B=vec2((uv.x-bv.x)/(bv.z-bv.x)*VW, (bv.w-uv.y)/(bv.w-bv.y)*29.5);
+  float pxB=29.5/((bv.w-bv.y)*r.y), db=sdV(B);
   float inV=1.-smoothstep(-pxB,pxB,db), rim=1.-smoothstep(0.,pxB*1.3,abs(db));
   vec2 sp=uv*vec2(r.x/r.y,1.)*2.4;
   vec2 sq=vec2(fbm(sp+vec2(0.,-t*.12)),fbm(sp+vec2(5.2,1.3)-vec2(t*.04,t*.1)));
@@ -195,6 +191,22 @@ void main(){                                                                // o
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const U = k => gl.getUniformLocation(pr, k);
+  // vrtech.me's V.glb (Plane.002): 11 vertices, 5 triangles. View angle fitted to the vrtech.me favicon (IoU 0.77 on 32 px).
+  const VP = [[1.0453,0,-1],[1.0453,-.7398,-1],[.005,0,1.7699],[.005,-.7398,1.7699],[-.1076,0,1],[-.8538,0,-1],[-.8538,0,-1],[.6386,0,-1],[.6386,0,-1],[-.8538,-.7398,-1],[.6386,-.7398,-1]];
+  const VI = [1,0,2, 1,2,3, 4,8,6, 5,7,10, 5,10,9], VA = [1.96347, .01474, .93915], VZ = 8.549;
+  const proj = (dx, dz) => {                 // three.js Euler 'XYZ' (R = Rx·Ry·Rz), perspective camera on +z
+    const a = VA[0] + dx, b = VA[1], c = VA[2] + dz, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), cc = Math.cos(c), sc = Math.sin(c);
+    const R = [[cb*cc, -cb*sc, sb], [ca*sc + sa*sb*cc, ca*cc - sa*sb*sc, -sa*cb], [sa*sc - ca*sb*cc, sa*cc + ca*sb*sc, ca*cb]];
+    return VP.map(([x, y, z]) => { const w = R.map(r => r[0]*x + r[1]*y + r[2]*z), d = VZ - w[2]; return [w[0] / d, w[1] / d]; });
+  };
+  const base = proj(0, 0), bx = base.map(q => q[0]), by = base.map(q => q[1]);
+  const X0 = Math.min(...bx), X1 = Math.max(...bx), Y0 = Math.min(...by), Y1 = Math.max(...by);
+  const V_ASPECT = (X1 - X0) / (Y1 - Y0), tvBuf = new Float32Array(30);
+  const pushV = (dx, dz) => {                // to box units: height 29.5, y down, framed by the resting pose
+    const pts = proj(dx, dz), k = 29.5 / (Y1 - Y0);
+    VI.forEach((vi, i) => { tvBuf[i*2] = (pts[vi][0] - X0) * k; tvBuf[i*2+1] = (Y1 - pts[vi][1]) * k; });
+    gl.uniform2fv(U('tv'), tvBuf);
+  };
   gl.uniform2f(U('r'), cv.width, cv.height);
   const card = cv.parentElement;
   let mx = 0, my = 0, tx = 0, ty = 0;
@@ -209,11 +221,11 @@ void main(){                                                                // o
     cv.width = p ? 650 : 1063; cv.height = p ? 1063 : 650;
     gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U('r'), cv.width, cv.height);
     // whole V inside the card: portrait = centred between the title and the contacts; landscape = right half, full height
-    const hv = p ? .53 : .86, top = p ? .265 : .07, wv = hv * (p ? 90 / 55 : 55 / 90) * 21 / 29.5, x0 = p ? (1 - wv) / 2 : 1 - wv - .06;
+    const hv = p ? .51 : .86, top = p ? .285 : .07, wv = hv * (p ? 90 / 55 : 55 / 90) * V_ASPECT, x0 = p ? (1 - wv) / 2 : 1 - wv - .06;
     gl.uniform4f(U('bv'), x0, 1 - top - hv, x0 + wv, 1 - top);
   };
   const draw = ms => { shape(); mx += (tx - mx) * .06; my += (ty - my) * .06;
-    gl.uniform1f(U('t'), ms / 1000); gl.uniform2f(U('m'), mx, my); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    gl.uniform1f(U('t'), ms / 1000); gl.uniform2f(U('m'), mx, my); pushV(my * .22, mx * .3); gl.drawArrays(gl.TRIANGLES, 0, 3); };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const loop = ms => { draw(still ? 8000 : ms); if (!still) requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
