@@ -148,11 +148,10 @@ vec3 pearl(float x){                                                        // c
   x=fract(x)*4.; float k=smoothstep(0.,1.,fract(x));
   return x<1.?mix(c0,c1,k):x<2.?mix(c1,c2,k):x<3.?mix(c2,c3,k):mix(c3,c0,k);
 }
-float sdWedge(vec2 p){                                                      // V left blade (svg units, y down)
-  vec2 v[7]; v[0]=vec2(8.,3.3); v[1]=vec2(11.41,2.64); v[2]=vec2(15.05,2.65); v[3]=vec2(18.91,3.34);
-  v[4]=vec2(23.,4.7); v[5]=vec2(17.6,6.6); v[6]=vec2(12.7,19.8);
-  float d=dot(p-v[0],p-v[0]), s=1.; vec2 vj=v[6];
-  for(int i=0;i<7;i++){ vec2 vi=v[i], e=vj-vi, w=p-vi, b=w-e*clamp(dot(w,e)/dot(e,e),0.,1.); d=min(d,dot(b,b));
+float sdWedge(vec2 p){                                                      // V left blade: smooth arch top (12 segments), svg units, y down
+  vec2 v[15]; v[0]=vec2(8.0,3.3); v[1]=vec2(8.99,2.912); v[2]=vec2(10.028,2.617); v[3]=vec2(11.113,2.413); v[4]=vec2(12.244,2.3); v[5]=vec2(13.424,2.279); v[6]=vec2(14.65,2.35); v[7]=vec2(15.924,2.513); v[8]=vec2(17.244,2.767); v[9]=vec2(18.613,3.113); v[10]=vec2(20.028,3.55); v[11]=vec2(21.49,4.079); v[12]=vec2(23.0,4.7); v[13]=vec2(17.6,6.6); v[14]=vec2(12.7,19.8); 
+  float d=dot(p-v[0],p-v[0]), s=1.; vec2 vj=v[14];
+  for(int i=0;i<15;i++){ vec2 vi=v[i], e=vj-vi, w=p-vi, b=w-e*clamp(dot(w,e)/dot(e,e),0.,1.); d=min(d,dot(b,b));
     bvec3 c=bvec3(p.y>=vi.y,p.y<vj.y,e.x*w.y>e.y*w.x); if(all(c)||all(not(c))) s=-s; vj=vi; }
   return s*sqrt(d);
 }
