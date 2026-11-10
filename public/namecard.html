@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namecard — Neil V. Techapanichgul</title>
+<meta name="description" content="Neil V. Techapanichgul — AI Specialist. Agents, RAG, LLMs in production, generative video, AI infra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --page:#ecebe7; --label:#6b6a66; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --page:#161616; --label:#8d8c88; } }
+  [data-theme="light"] { --page:#ecebe7; --label:#6b6a66; }
+  [data-theme="dark"]  { --page:#161616; --label:#8d8c88; }
+
+  /* card palette is fixed — it is printed, not themed */
+  .card { --ink:#0f1115; --paper:#f6f4ef; --accent:#ff5a1f; --mute:#8a8a86; }
+
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--page); font-family:"Space Grotesk",system-ui,sans-serif;
+         min-height:100vh; display:flex; flex-wrap:wrap; gap:48px; align-items:center;
+         justify-content:center; padding:48px; }
+  figure { display:flex; flex-direction:column; gap:12px; }
+  figcaption { font:500 11px/1 "JetBrains Mono",monospace; letter-spacing:.12em;
+               text-transform:uppercase; color:var(--label); }
+
+  /* 90 × 55 mm, shown at 2× on screen */
+  .card { width:90mm; height:55mm; position:relative; overflow:hidden; border-radius:1.2mm; }
+
+  /* 3D: one body, two faces; JS writes --rx/--ry (tilt), --fa (flip angle), --gx/--gy (glare) */
+  .scene { zoom:var(--z,2); touch-action:none; perspective:220mm; display:flex; flex-direction:column; align-items:center; gap:6mm; }
+  .card3d { width:90mm; height:55mm; position:relative; transform-style:preserve-3d; cursor:pointer;
+            transform:rotateX(calc(var(--rx,0) * 1deg)) rotateY(calc((var(--ry,0) + var(--fa,0)) * 1deg));
+            outline:none; border-radius:1.2mm; }
+  .card3d:focus-visible { box-shadow:0 0 0 .5mm var(--label); }
+  .card3d .card { position:absolute; inset:0; width:100%; height:100%; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+                  box-shadow:calc(var(--ry,0) * -.08mm) calc(var(--rx,0) * .08mm + 2mm) 5mm rgb(0 0 0 / .35); }
+  .card3d .back { transform:rotateY(180deg); }
+  .glare { position:absolute; inset:0; pointer-events:none; mix-blend-mode:soft-light; z-index:5;
+           background:radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgb(255 255 255 / .55), transparent 55%); }
+  @media (max-width:600px) { body { padding:16px; } }
+  .hint .touch { display:none; }
+  @media (hover:none) { .hint .mouse { display:none; } .hint .touch { display:inline; } }
+  /* phones held upright: 55 × 90 mm portrait card */
+  @media screen and (max-width:600px) and (orientation:portrait) {
+    .card3d { width:55mm; height:90mm; }
+    .card3d .front { padding:7mm 6mm; }
+    .card3d .name { font-size:6.2mm; }
+    .card3d .name span { font-size:3.9mm; }
+    .card3d .contact { left:6mm; right:6mm; bottom:6.5mm; gap:1.4mm 3mm; }
+    .card3d .back { padding:6.5mm 6mm; }
+    .card3d .back ul { gap:2.4mm; }
+    .card3d .back li { grid-template-columns:1fr; gap:.7mm; padding-top:2.2mm; }
+    .card3d .back li span { white-space:normal; }
+    .card3d .back .foot { left:6mm; right:6mm; bottom:6mm; }
+  }
+  .hint { font:500 2mm/1 "JetBrains Mono",monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--label); }
+
+  /* FRONT */
+  .front { background:var(--ink); color:var(--paper); padding:6mm 6.5mm; isolation:isolate; }
+  .front .bg { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
+  .front .mark { position:absolute; right:-9mm; top:-9mm; width:34mm; height:34mm;
+                 border:.25mm solid rgb(255 255 255 / .09); border-radius:50%; }
+  .front .mark::after { content:""; position:absolute; inset:7mm; border:.25mm solid rgb(255 255 255 / .07); border-radius:50%; }
+  .front .dot { position:absolute; right:7.6mm; top:7.6mm; width:1.6mm; height:1.6mm;
+                border-radius:50%; background:var(--accent); }
+  .name { font-weight:600; font-size:5.2mm; letter-spacing:-.01em; line-height:1; }
+  .name span { display:block; font-weight:300; font-size:3.4mm; margin-top:.9mm; letter-spacing:.02em; }
+  .role { margin-top:3.2mm; font:500 2.2mm/1 "JetBrains Mono",monospace; letter-spacing:.14em;
+          text-transform:uppercase; color:var(--accent); }
+  .contact { position:absolute; left:6.5mm; right:6.5mm; bottom:5.5mm;
+             display:grid; grid-template-columns:auto 1fr; gap:1mm 3mm;
+             font:400 2.15mm/1.25 "JetBrains Mono",monospace; }
+  .contact dt { color:var(--mute); }
+  .contact dd { color:var(--paper); }
+
+  /* BACK */
+  .back { background:var(--paper); color:var(--ink); padding:5.5mm 6.5mm; }
+  .back h2 { font:500 2mm/1 "JetBrains Mono",monospace; letter-spacing:.14em;
+             text-transform:uppercase; color:var(--mute); margin-bottom:2.6mm;
+             display:flex; justify-content:space-between; }
+  .back h2 b { color:var(--accent); font-weight:500; }
+  .back ul { list-style:none; padding:0; display:grid; gap:1.2mm; }
+  .back li { display:grid; grid-template-columns:19mm 1fr; gap:2mm; align-items:baseline;
+             border-top:.2mm solid rgb(15 17 21 / .1); padding-top:1.2mm; }
+  .back li strong { font-weight:600; font-size:2.55mm; }
+  .back li span { font-size:2.15mm; white-space:nowrap; line-height:1.3; color:#3a3b3f; }
+  .back .foot { position:absolute; left:6.5mm; right:6.5mm; bottom:4.2mm;
+                font:400 1.9mm/1 "JetBrains Mono",monospace; color:var(--mute);
+                display:flex; justify-content:space-between; }
+
+  @media print {
+    @page { size:90mm 55mm; margin:0; }
+    body { background:none; padding:0; gap:0; display:block; }
+    figcaption, .hint, .glare { display:none; }
+    .scene { zoom:1; perspective:none; display:block; }
+    .card3d { transform:none !important; width:auto; height:auto; }
+    .card3d .card, .card3d .back { position:relative; width:90mm; height:55mm; transform:none; backface-visibility:visible; }
+    .card { border-radius:0; box-shadow:none !important; break-after:page;
+            -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="card3d" tabindex="0" role="button" aria-pressed="false" aria-label="Namecard — press to flip">
+    <div class="card front">
+      <canvas class="bg" width="1063" height="650" aria-hidden="true"></canvas><!-- 90mm @ 300dpi -->
+      <div class="mark"></div><div class="dot"></div>
+      <div class="name">Neil V.<span>Techapanichgul</span></div>
+      <div class="role">AI Specialist</div>
+      <dl class="contact">
+        <dt>mail</dt><dd>v.techapanichgul@gmail.com</dd>
+        <dt>tel</dt><dd>+66 89 890 9911</dd>
+        <dt>web</dt><dd>vrtech.me</dd>
+      </dl>
+      <div class="glare"></div>
+    </div>
+    <div class="card back">
+      <h2>What I build <b>●</b></h2>
+      <ul>
+        <li><strong>Agents</strong><span>Multi-agent loops that plan, review, ship</span></li>
+        <li><strong>Memory · RAG</strong><span>cortex — self-hosted memory for agents</span></li>
+        <li><strong>LLM in prod</strong><span>AI chat bots running live e-commerce ops</span></li>
+        <li><strong>Gen video</strong><span>LTX · ComfyUI pipelines on RTX 5090</span></li>
+        <li><strong>AI infra</strong><span>Private k3s GPU cluster, end to end</span></li>
+      </ul>
+      <div class="foot"><span>Bangkok · 10+ yrs</span><span>日本語 N2</span></div>
+      <div class="glare"></div>
+    </div>
+  </div>
+  <p class="hint"><span class="mouse">Move to tilt · click to flip</span><span class="touch">Swipe to flip</span></p>
+</div>
+
+<script>
+// Iridescent thin-film foil (cyan-led) lit by a slow diagonal light band. Pointer tilts hue + band like real foil.
+const cv = document.querySelector('.front .bg');
+const gl = cv.getContext('webgl', { preserveDrawingBuffer: true }); // true so print/PDF captures the frame
+if (gl) {
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o);
+    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float;
+uniform vec2 r; uniform float t; uniform vec2 m;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+17.;a*=.5;}return v;}
+vec3 pearl(float x){                                                        // cyan-led: cyan→aqua→sky→violet accent
+  vec3 c0=vec3(.13,.83,.93),c1=vec3(.45,.97,.95),c2=vec3(.2,.62,1.),c3=vec3(.55,.42,1.);
+  x=fract(x)*4.; float k=smoothstep(0.,1.,fract(x));
+  return x<1.?mix(c0,c1,k):x<2.?mix(c1,c2,k):x<3.?mix(c2,c3,k):mix(c3,c0,k);
+}
+void main(){                                                                // original foil, cyan-led palette
+  vec2 uv=gl_FragCoord.xy/r, p=uv*vec2(r.x/r.y,1.)*.9;
+  vec2 q=vec2(fbm(p+t*.04),fbm(p+vec2(5.2,1.3)-t*.03));
+  float f=fbm(p+1.2*q);
+  float th=f*1.6+uv.x*.7-uv.y*.3+dot(m,vec2(.3,.2));                         // film thickness -> phase (small: keep cyan lead)
+  vec3 film=mix(vec3(.6),pearl(th),.88);
+  float d=uv.x*.85+uv.y*.55+f*.35-.95-m.x*.4+sin(t*.25)*.06;                 // diagonal light band
+  float band=exp(-d*d*9.);
+  float keep=r.y>r.x                                                          // stay ink where the text sits
+    ? smoothstep(.2,.4,uv.y)*smoothstep(.75,.6,uv.y)*mix(.55,1.,uv.x)          //   portrait: name top, contacts bottom
+    : smoothstep(.35,.95,uv.x);                                               //   landscape: text on the left
+  vec3 ink=vec3(.055,.06,.075);
+  vec3 c=ink+film*(.07+.6*band*keep+.12*keep);
+  gl_FragColor=vec4(c,1.);
+}`));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const U = k => gl.getUniformLocation(pr, k);
+  gl.uniform2f(U('r'), cv.width, cv.height);
+  const card = cv.parentElement;
+  let mx = 0, my = 0, tx = 0, ty = 0;
+  card.addEventListener('pointermove', e => {
+    const b = card.getBoundingClientRect();
+    tx = (e.clientX - b.left) / b.width - .5; ty = .5 - (e.clientY - b.top) / b.height;
+  });
+  card.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+  let portrait = null;
+  const shape = () => {                       // 300 dpi canvas in the card's current orientation
+    const p = cv.clientHeight > cv.clientWidth; if (p === portrait) return; portrait = p;
+    cv.width = p ? 650 : 1063; cv.height = p ? 1063 : 650;
+    gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U('r'), cv.width, cv.height);
+  };
+  const draw = ms => { shape(); mx += (tx - mx) * .06; my += (ty - my) * .06;
+    gl.uniform1f(U('t'), ms / 1000); gl.uniform2f(U('m'), mx, my); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const loop = ms => { draw(still ? 8000 : ms); if (!still) requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+</script>
+<script>
+// 3D body: pointer tilt, click / Enter / Space flip, glare follows the pointer. Eased in one rAF loop.
+const c3 = document.querySelector('.card3d'), sc = document.querySelector('.scene');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// fit: 2× on desktop, shrink to the viewport on phones (card 90×55 mm ≈ 340×208 CSS px, + hint row)
+const fit = () => {
+  const de = document.documentElement, tall = c3.offsetHeight > c3.offsetWidth;
+  const w = tall ? 208 : 340, h = tall ? 340 : 208;   // card in CSS px at zoom 1
+  sc.style.setProperty('--z', Math.min(2, (de.clientWidth - 32) / w, (de.clientHeight - 72) / h).toFixed(3));
+};
+fit(); addEventListener('resize', fit); matchMedia('(orientation: portrait)').addEventListener('change', fit);
+let rx = 0, ry = 0, fa = 0, trx = 0, tr_y = 0, tfa = 0;
+sc.addEventListener('pointermove', e => {
+  if (calm || sx !== null) return;
+  const b = c3.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+  tr_y = (Math.min(Math.max(x, 0), 1) - .5) * 26; trx = (.5 - Math.min(Math.max(y, 0), 1)) * 20;
+  c3.style.setProperty('--gx', x * 100 + '%'); c3.style.setProperty('--gy', y * 100 + '%');
+});
+sc.addEventListener('pointerleave', () => { trx = tr_y = 0; });
+let sx = null, drag = 0, swiped = false;
+c3.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { sx = e.clientX; drag = 0; swiped = false; } });
+addEventListener('pointermove', e => { if (sx !== null) { drag = e.clientX - sx; tr_y = Math.max(-80, Math.min(80, drag * .6)); trx = 0; } });
+addEventListener('pointerup', () => {
+  if (sx === null) return;
+  if (Math.abs(drag) > 50) { swiped = true; tfa += drag < 0 ? -180 : 180; sync(); if (calm) fa = tfa; }
+  sx = null; tr_y = 0;
+});
+const sync = () => c3.setAttribute('aria-pressed', Math.round(tfa / 180) % 2 ? 'true' : 'false');
+const flip = () => { tfa += 180; sync(); if (calm) fa = tfa; };
+c3.addEventListener('click', () => { if (swiped) { swiped = false; return; } flip(); });
+c3.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+(function tick() {
+  rx += (trx - rx) * .1; ry += (tr_y - ry) * .1; fa += (tfa - fa) * .12;
+  c3.style.setProperty('--rx', rx.toFixed(2)); c3.style.setProperty('--ry', ry.toFixed(2)); c3.style.setProperty('--fa', fa.toFixed(2));
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
