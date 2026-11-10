@@ -209,8 +209,9 @@ void main(){                                                                // o
     const p = cv.clientHeight > cv.clientWidth; if (p === portrait) return; portrait = p;
     cv.width = p ? 650 : 1063; cv.height = p ? 1063 : 650;
     gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U('r'), cv.width, cv.height);
-    const hv = p ? .64 : .9, top = p ? .26 : .3, wv = hv * (p ? 90 / 55 : 55 / 90) * 21 / 29.5, x0 = p ? .33 : .64;
-    gl.uniform4f(U('bv'), x0, 1 - top - hv, x0 + wv, 1 - top);   // portrait: under the title, bar cropped right; landscape: right half, bleeds bottom
+    // whole V inside the card: portrait = centred between the title and the contacts; landscape = right half, full height
+    const hv = p ? .48 : .78, top = p ? .29 : .11, wv = hv * (p ? 90 / 55 : 55 / 90) * 21 / 29.5, x0 = p ? (1 - wv) / 2 : 1 - wv - .08;
+    gl.uniform4f(U('bv'), x0, 1 - top - hv, x0 + wv, 1 - top);
   };
   const draw = ms => { shape(); mx += (tx - mx) * .06; my += (ty - my) * .06;
     gl.uniform1f(U('t'), ms / 1000); gl.uniform2f(U('m'), mx, my); gl.drawArrays(gl.TRIANGLES, 0, 3); };
