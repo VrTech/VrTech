@@ -82,17 +82,20 @@
   .contact dd { color:var(--paper); }
 
   /* BACK */
-  .back { background:var(--paper); color:var(--ink); padding:5.5mm 6.5mm; }
+  .back { color:var(--paper); padding:5.5mm 6.5mm;     /* dark like the front, cyan + green light in two corners */
+          background:radial-gradient(110% 85% at 100% 0%, rgb(34 211 238 / .16), transparent 60%),
+                     radial-gradient(90% 80% at 0% 100%, rgb(74 222 128 / .12), transparent 60%), var(--ink); }
   .back h2 { font:500 2mm/1 "JetBrains Mono",monospace; letter-spacing:.14em;
              text-transform:uppercase; color:var(--mute); margin-bottom:2.6mm;
              display:flex; justify-content:space-between; }
   .back ul { list-style:none; padding:0; display:grid; gap:.9mm; }
   .back li { display:grid; grid-template-columns:21mm 1fr; gap:2mm; align-items:baseline;
-             border-top:.2mm solid rgb(15 17 21 / .1); padding-top:1mm; }
-  .back li strong { font-weight:600; font-size:2.9mm; letter-spacing:-.01em; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .back li span { font-size:2.2mm; line-height:1.25; color:var(--ink); font-weight:500; white-space:nowrap; }
+             border-top:.2mm solid rgb(255 255 255 / .09); padding-top:1mm; }
+  .back li strong { background:linear-gradient(100deg, #22d3ee, #4ade80); -webkit-background-clip:text; background-clip:text; color:transparent;
+                    font-weight:600; font-size:2.9mm; letter-spacing:-.01em; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .back li span { font-size:2.2mm; line-height:1.25; color:var(--paper); font-weight:500; white-space:nowrap; }
   .back h2 span { letter-spacing:.04em; text-transform:none; }
-  .back li em { display:block; font:400 1.75mm/1.3 "JetBrains Mono",monospace; font-style:normal; color:var(--mute); }
+  .back li em { display:block; font:400 1.75mm/1.3 "JetBrains Mono",monospace; font-style:normal; color:#8b9896; }
 
   @media print {
     @page { size:90mm 55mm; margin:0; }
@@ -124,11 +127,11 @@
     <div class="card back">
       <h2>What I solved <span>Bangkok · 10+ yrs · 日本語 N2</span></h2>
       <ul>
-        <li><strong>1.4 min</strong><span>to ship 76 TikTok orders<em>old code: 10 s per order, ~13 min</em></span></li>
-        <li><strong>4 in 10 → ~0</strong><span>payouts not matching the statement<em>Shopee · Lazada · TikTok, 8 bugs fixed</em></span></li>
-        <li><strong>฿0 / month</strong><span>for offsite backup storage<em>moved off paid cloud, restore-tested</em></span></li>
-        <li><strong>$0.20 / hr</strong><span>GPU time for AI video<em>own RTX 5090 · renting costs $0.69 / hr</em></span></li>
-        <li><strong>565</strong><span>AI chat replies to real shoppers<em>in 3 weeks, with a staff review loop</em></span></li>
+        <li><strong>96%</strong><span>of orders shipped automatically<em>was 64% before the fix</em></span></li>
+        <li><strong>6,092</strong><span>tax receipts a month, 0 mismatches<em>฿1.9M issued in under 10 min</em></span></li>
+        <li><strong>5 s</strong><span>back online when a server dies<em>was 51 s · tested on live servers</em></span></li>
+        <li><strong>3–9 s</strong><span>AI chat reply time<em>was 29 s</em></span></li>
+        <li><strong>1.4 min</strong><span>to ship 76 orders<em>was ~13 min</em></span></li>
       </ul>
       <div class="glare"></div>
     </div>
