@@ -148,7 +148,7 @@ export default function R3f() {
           <Scroll html style={{ width: "100%" }}>
             <div
               className={`fixed size-full w-full
-              ${isDesktop ? "" : "backdrop-blur-2xl"} h-[300vh] `}
+              ${isDesktop ? "" : "bg-neutral-950/55"} h-[300vh] `}
             />
             <div
               className={`

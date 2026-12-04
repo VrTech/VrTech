@@ -28,35 +28,32 @@ export const Timeline = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
 
+  // follow resizes and late-loading images, not just the first paint
   useEffect(() => {
-    if (containerRef.current) {
-      const rect = containerRef.current.getBoundingClientRect();
-      setHeight(rect.height);
-    }
-  }, [containerRef]);
+    // the line lives inside the list (ref), so size it to the list, not the whole section with its header
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setHeight(el.getBoundingClientRect().height));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start 0%", "end 60%"],
   });
 
-  const { scrollYProgress: contentScrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 0%", "end 100%"],
-  });
-
   const [activeItems, setActiveItems] = useState<number[]>([]);
   const heightTransform = useTransform(scrollYProgress, [0, 1], [0, height]);
   const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
-  useMotionValueEvent(contentScrollYProgress, "change", (latest) => {
-    const newActiveItems = data.reduce((acc: number[], _, index) => {
-      if (latest >= index / data.length - 0.01) {
-        acc.push(index);
-      }
-      return acc;
-    }, []);
-
-    setActiveItems(newActiveItems);
+  // a dot lights up once the beam has actually reached it (was index/count, which lagged)
+  const beamRef = useRef<HTMLDivElement>(null);
+  const dotRefs = useRef<(HTMLDivElement | null)[]>([]);
+  useMotionValueEvent(heightTransform, "change", (h) => {
+    // the event fires before the DOM gets the new height, so use the value, not the beam's rect
+    const tip = (beamRef.current?.parentElement?.getBoundingClientRect().top ?? 0) + h;
+    const next = dotRefs.current.flatMap((d, i) => (d && d.getBoundingClientRect().top <= tip ? [i] : []));
+    setActiveItems((prev) => (prev.length === next.length ? prev : next));
   });
 
   return (
@@ -73,6 +70,7 @@ export const Timeline = ({
             <div key={index} className="flex justify-start pt-10 md:gap-10">
               <div className="hidden sticky md:flex flex-col md:flex-row z-40 items-center top-40 self-start max-w-xs lg:max-w-sm md:min-w-[40%]">
                 <div
+                  ref={(el) => { dotRefs.current[index] = el; }}
                   className={`h-5 absolute left-6 md:left-6 w-5 rounded-full bg-white dark:bg-black flex items-center justify-center transition-colors duration-700 ${
                     activeItems.includes(index)
                       ? "dark:bg-blue-500 border-blue-500"
@@ -128,6 +126,7 @@ export const Timeline = ({
           className="hidden md:block absolute md:left-8 left-8 top-0 overflow-hidden w-[2px] bg-[linear-gradient(to_bottom,var(--tw-gradient-stops))] from-transparent from-[0%] via-neutral-200 dark:via-neutral-700 to-transparent to-[150%]  [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_90%,transparent_100%)] "
         >
           <motion.div
+            ref={beamRef}
             style={{
               height: heightTransform,
               opacity: opacityTransform,

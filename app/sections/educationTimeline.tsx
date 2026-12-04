@@ -107,7 +107,7 @@ export function EducationTimelineSection() {
     },
     {
       title: "1997-2009",
-      position: "Bangkok Chirstian College",
+      position: "Bangkok Christian College",
       location: "High school, Mathematics and Science curriculum",
       logo: BCCIcon.src,
       content: (
