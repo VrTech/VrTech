@@ -31,7 +31,7 @@ export const work = [
     tag: "Infrastructure",
     detail: [
       ["On-premise", "One server we own. Customer data and AI workloads stay inside our own walls, not on someone else's machines."],
-      ["Scaling", "More servers side by side behind a load balancer, running on Kubernetes, with every deploy driven from git."],
+      ["Scaling", "More servers side by side behind a load balancer, running on Kubernetes, deployed through CI/CD."],
       ["High availability", "The same platform spread across sites with a replicated database. Tested by switching a whole site off: the others carried it, and it rejoined on its own."],
     ],
   },

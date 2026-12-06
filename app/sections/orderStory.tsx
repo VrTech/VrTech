@@ -48,8 +48,10 @@ PARCELS.filter((q) => !q.held).forEach((q, j) => {
 export const orderStory = (ctx: CanvasRenderingContext2D, w: number, h: number, p: number, t: number) => {
   const a = smooth(0, 1, clamp((p - 0.22) / 0.2)); // by hand -> automated
   const b = clamp((p - 0.56) / 0.2); // automated -> exceptions
-  const S = Math.min(w / 690, h / 480);
-  const o: P = [w / 2, h / 2 + 18 * S];
+  // on a phone the number sits above the grid, so the grid leaves room for it and moves down
+  const narrow = w < 560;
+  const S = narrow ? Math.min(w / 690, (h - 84) / 400) : Math.min(w / 690, h / 480);
+  const o: P = [w / 2, narrow ? Math.max(h / 2 + 18 * S, 62 + 198 * S) : h / 2 + 18 * S];
   const iso = (x: number, y: number, z: number): P => [o[0] + (x - y) * 0.866 * S, o[1] + (x + y) * 0.5 * S - z * S];
   const path = (pts: P[]) => {
     ctx.beginPath();
@@ -242,8 +244,9 @@ export const orderStory = (ctx: CanvasRenderingContext2D, w: number, h: number, 
   }
 
   // ---- the number, live: how many of the hundred need a person right now ----
-  const nx = o[0] - 312 * S;
-  const ny = o[1] - 176 * S;
+  // on a narrow screen the grid is small but the type is not, so the number moves above the grid's top corner
+  const nx = narrow ? w * 0.1 : o[0] - 312 * S;
+  const ny = narrow ? o[1] - 198 * S - 34 : o[1] - 176 * S;
   ctx.textAlign = "left";
   ctx.font = `500 ${Math.round(46 * Math.max(0.8, S))}px ui-sans-serif, system-ui, sans-serif`;
   ctx.fillStyle = "rgb(245 245 245)";

@@ -4,6 +4,7 @@
 // says which work is showing and what the current slide means; the right column is only the visual.
 // Everything is driven by the page's own scroll (CSS sticky), so the wheel is never trapped.
 import { useEffect, useRef, useState } from "react";
+import { Bot, PackageCheck, ReceiptText, Server } from "lucide-react";
 import { work as notes } from "../v2-scratch/content";
 import { StoryCard, StoryVisual } from "./workStories";
 import { infraStep } from "./infraStory";
@@ -11,9 +12,11 @@ import { infraStep } from "./infraStory";
 const works = [
   { name: "AI customer agent", metric: "3–9 s", headline: "Replies in 3–9 seconds, down from 29" },
   { name: "Agentic finance", metric: "6,092", headline: "6,092 tax invoices a month, zero mismatches" },
-  { name: "Infrastructure", metric: "HA", headline: "Production Kubernetes, on-premise, highly available across sites" },
+  { name: "Infrastructure", metric: "Multi-sites", headline: "Production Kubernetes, on-premise, highly available across sites" },
   { name: "Order automation", metric: "96%", headline: "96% of orders shipped untouched, up from 64%" },
 ];
+
+const icons = [Bot, ReceiptText, Server, PackageCheck]; // one per work, same order
 
 // How one story panel spends its scroll (p runs 0 to 1 through the panel):
 // the visual's three acts use the first 70%, then the card's number runs to 97%.
@@ -27,15 +30,15 @@ function Info({ index, act }: { index: number; act: number }) {
   const detail = notes[index].detail;
   return (
     <>
-      <p className="text-xl text-neutral-100">{works[index].headline}</p>
-      <ol className="mt-5 flex gap-5 text-sm">
+      <p className="text-lg leading-snug text-neutral-100 md:text-xl">{works[index].headline}</p>
+      <ol className="mt-4 flex gap-4 text-[13px] md:mt-5 md:gap-5 md:text-sm">
             {detail.map(([k], i) => (
-              <li key={k} aria-current={i === act} className={`transition-colors duration-300 ${i === act ? "text-white" : "text-neutral-500"}`}>
+              <li key={k} aria-current={i === act} className={`whitespace-nowrap transition-colors duration-300 ${i === act ? "text-white" : "text-neutral-500"}`}>
                 {k}
               </li>
             ))}
           </ol>
-          <div className="relative mt-3 min-h-[8rem]">
+          <div className="relative mt-3 min-h-[9.5rem] text-[15px] md:min-h-[8rem] md:text-base">
             {detail.map(([k, v], i) => (
               <p key={k} aria-hidden={i !== act} className={`absolute inset-0 text-neutral-200 transition-opacity duration-500 ${i === act ? "opacity-100" : "opacity-0"}`}>
                 {v}
@@ -90,7 +93,7 @@ function StoryPanel({ index, setRef, onAct }: { index: number; setRef: (el: HTML
       }}
       className={steps ? "h-[300vh]" : "h-[400vh]"}
     >
-      <div className="sticky top-0 flex h-screen flex-col justify-center gap-5 py-20">
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-center gap-4 py-14 md:gap-5 md:py-20">
         <div className="relative min-h-0 flex-1">
           <StoryVisual index={index} getP={storyP} getK={runK} />
           {/* the last slide: the wireframe collapses onto one small part of this card, then the card appears.
@@ -107,6 +110,11 @@ function StoryPanel({ index, setRef, onAct }: { index: number; setRef: (el: HTML
         </div>
         {/* on a phone there is no left column, so the words sit under the visual */}
         <div className="md:hidden">
+          {/* the left column's heading is hidden on a phone, so each panel names its own work */}
+          <h3 className="mb-2 flex items-baseline justify-between gap-3 text-2xl font-bold text-white">
+            <span>{works[index].name}</span>
+            <span className="shrink-0 text-base font-normal tabular-nums text-neutral-400">{works[index].metric}</span>
+          </h3>
           <Info index={index} act={act} />
         </div>
       </div>
@@ -134,34 +142,38 @@ export function SelectedWorkSection() {
   }, []);
 
   return (
-    <div id="Work" className="max-w-7xl mx-auto py-10 px-4 md:px-8 lg:px-10 md:grid md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-16">
+    <div id="Work" className="max-w-7xl -mx-4 md:mx-auto py-10 px-0 md:px-8 lg:px-10 md:grid md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-16">
       <div className="md:sticky md:top-20 md:self-start">
         <p className="text-sm text-neutral-400">
           Selected work · an independent project: the e-commerce operations
           platform I designed, built and operate.
         </p>
         {/* the heading is the work on screen, so you always know what is showing */}
-        <h2 className="mt-4 flex items-baseline justify-between gap-4 text-2xl font-bold md:font-normal md:text-4xl text-black dark:text-white">
+        <h2 className="mt-4 hidden md:flex items-baseline justify-between gap-4 text-2xl font-bold md:font-normal md:text-4xl text-black dark:text-white">
           <span>{works[active].name}</span>
           <span className="hidden md:inline shrink-0 whitespace-nowrap tabular-nums text-neutral-400">{works[active].metric}</span>
         </h2>
         <div className="hidden md:block mt-4">
           <Info index={active} act={acts[active]} />
         </div>
-        <ol className="hidden md:flex mt-8 flex-wrap gap-x-5 gap-y-2 border-t border-neutral-800 pt-4 text-sm">
-          {works.map((w, i) => (
-            <li key={w.name}>
-              <a
-                href={`#work-${i}`}
-                aria-current={i === active}
-                className={`py-2 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 ${
-                  i === active ? "text-white" : "text-neutral-500 hover:text-neutral-300"
-                }`}
-              >
-                {w.name}
-              </a>
-            </li>
-          ))}
+        <ol className="hidden md:grid mt-8 grid-cols-2 gap-2 border-t border-neutral-800 pt-4 text-sm">
+          {works.map((w, i) => {
+            const Icon = icons[i];
+            return (
+              <li key={w.name}>
+                <a
+                  href={`#work-${i}`}
+                  aria-current={i === active}
+                  className={`flex items-center gap-2.5 rounded-lg border px-3 py-2.5 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 ${
+                    i === active ? "border-neutral-600 bg-neutral-900 text-white" : "border-neutral-800 text-neutral-400 hover:border-neutral-700 hover:text-neutral-200"
+                  }`}
+                >
+                  <Icon aria-hidden size={16} strokeWidth={1.5} className={`shrink-0 transition-colors duration-300 ${i === active ? "text-blue-500" : ""}`} />
+                  {w.name}
+                </a>
+              </li>
+            );
+          })}
         </ol>
       </div>
 

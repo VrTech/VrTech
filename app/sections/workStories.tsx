@@ -71,11 +71,13 @@ function StoryCanvas({ draw, label, getP, getK }: { draw: Draw; label: string; g
 export function words(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, align: CanvasTextAlign, alpha: number, tone = "245 245 245") {
   if (alpha <= 0.01) return;
   const tw = ctx.measureText(text).width;
-  const left = (align === "left" ? x : align === "right" ? x - tw : x - tw / 2) - 9;
-  const top = y - 12;
   const wide = tw + 18;
   const tall = 24;
   const dpr = ctx.getTransform().a; // the canvas is drawn at device pixels
+  // on a narrow screen a label is pushed back inside the canvas instead of being cut off at its edge
+  const room = ctx.canvas.width / dpr - wide - 4;
+  const left = Math.max(Math.min(4, room), Math.min(room, (align === "left" ? x : align === "right" ? x - tw : x - tw / 2) - 9));
+  const top = y - 12;
   const frost = "filter" in ctx; // older Safari cannot blur inside a canvas; it gets a slightly stronger tint instead
   ctx.save();
   ctx.beginPath();
@@ -93,9 +95,9 @@ export function words(ctx: CanvasRenderingContext2D, text: string, x: number, y:
   ctx.fillStyle = `rgb(17 17 17 / ${(frost ? 0.42 : 0.72) * alpha})`;
   ctx.fillRect(left, top, wide, tall);
   ctx.restore();
-  ctx.textAlign = align;
+  ctx.textAlign = "left";
   ctx.fillStyle = `rgb(${tone} / ${alpha})`;
-  ctx.fillText(text, x, y);
+  ctx.fillText(text, left + 9, y);
 }
 
 export const smooth = (a: number, b: number, x: number) => {
@@ -786,11 +788,23 @@ const ARRIVALS = [
 const ease = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 function LedgerCard({ k }: { k: number }) {
+  // the app is designed at 560 px wide. on a smaller laptop screen (a phone) it is scaled down whole,
+  // so its text and controls keep their proportions instead of wrapping and clipping
+  const screen = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const el = screen.current;
+    if (!el) return;
+    const fit = () => el.style.setProperty("--s", String(Math.min(1, el.clientWidth / 560)));
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    fit();
+    return () => ro.disconnect();
+  }, []);
   const arrived = Math.min(ARRIVALS.length, Math.floor(k * (ARRIVALS.length + 0.999)));
   const shown = ARRIVALS.slice(0, arrived).reverse(); // newest on top
   const latest = shown[0];
   return (
-    <figure data-screen className="relative aspect-[16/10] w-[88%] max-w-[560px] overflow-hidden rounded-lg border border-neutral-800 bg-neutral-950 will-change-transform">
+    <figure ref={screen} data-screen className="relative aspect-[16/10] w-[88%] max-w-[560px] overflow-hidden rounded-lg border border-neutral-800 bg-neutral-950 will-change-transform">
       {STRAY.map(([name, left, top, turn]) => (
         <div
           key={name}
@@ -812,9 +826,10 @@ function LedgerCard({ k }: { k: number }) {
       ))}
 
       {/* the app: a window that opens over the cleared desktop */}
+      <div className="absolute inset-[4%]" style={{ opacity: "var(--tidy, 0)", transform: "scale(calc(0.95 + var(--tidy, 0) * 0.05))" }}>
       <div
-        className="absolute inset-[4%] flex flex-col overflow-hidden rounded-lg border border-neutral-800 bg-neutral-900 text-[11px] text-neutral-300 shadow-[0_12px_32px_rgb(0_0_0/0.5)]"
-        style={{ opacity: "var(--tidy, 0)", transform: "scale(calc(0.95 + var(--tidy, 0) * 0.05))" }}
+        className="absolute left-0 top-0 flex origin-top-left flex-col overflow-hidden rounded-lg border border-neutral-800 bg-neutral-900 text-[11px] text-neutral-300 shadow-[0_12px_32px_rgb(0_0_0/0.5)]"
+        style={{ width: "calc(100% / var(--s, 1))", height: "calc(100% / var(--s, 1))", transform: "scale(var(--s, 1))" }}
       >
         {/* window bar */}
         <div className="flex h-7 shrink-0 items-center gap-2 border-b border-neutral-800 px-3">
@@ -899,6 +914,7 @@ function LedgerCard({ k }: { k: number }) {
             </span>
           </div>
         )}
+      </div>
       </div>
     </figure>
   );

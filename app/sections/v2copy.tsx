@@ -1,14 +1,14 @@
 // Wording that only /v2 shows; the design is the original homepage. Numbers are the measured ones on /namecard.
 export const v2Copy = {
-  heroTitle: "I ship AI agents to production",
+  heroTitle: "AI Agents in Production",
   heroBody:
-    "Product engineer, 10+ years. I build LLM systems that real shops run every day, and the interfaces people use them through.",
-  hero2Title: "Solid systems. Effortless design.",
+    "AI engineer with 10+ years in product engineering. I\u00a0design, build and operate LLM agents that businesses depend on every day, and the interfaces their teams work in.",
+  hero2Title: "Solid System,\nSeamless Design",
   hero2Body:
-    "Systems that held 100,000 people at once, behind interfaces finished to the standard of Apple's product pages.",
+    "Systems proven at 100,000 concurrent users. Interfaces built to the standard of Apple's product pages.",
   reveal:
-    "Hi, I'm Neil. I build AI agents that do real work, and the interfaces that make them easy to use.",
-  position: "Product Engineer · AI agents in production",
+    "I'm Neil, an AI engineer. I build agents that carry real operational work, and the interfaces that make them simple to use.",
+  position: "AI Engineer · agents in production",
   linkedin: "https://www.linkedin.com/in/varapongtechapanichgul/",
   lede: "I work across the whole product: the model and its tests, the backend and the servers it runs on, and the interface on top.",
   projectsLede:

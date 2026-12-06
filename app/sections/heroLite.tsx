@@ -236,13 +236,13 @@ export default function HeroLite() {
         aria-hidden
         style={{ position: "sticky", top: 0, height: "100vh", width: "100%", display: "block" }}
       />
-      <div className={`absolute inset-0 ${isDesktop ? "" : "bg-neutral-950/55"}`}>
+      <div className={`absolute inset-0 ${isDesktop ? "" : "bg-neutral-950/75"}`}>
         <div className={slide("top-[50vh]", "max-w-[25rem]")} style={centre}>
           <span style={title}>{v2Copy.heroTitle}</span>
           <span>{v2Copy.heroBody}</span>
         </div>
-        <div className={slide("top-[150vh]", "max-w-[30rem]")} style={centre}>
-          <span style={title}>{v2Copy.hero2Title}</span>
+        <div className={slide("top-[150vh]", "max-w-[36rem]")} style={centre}>
+          <span style={{ ...title, whiteSpace: "pre-line" }}>{v2Copy.hero2Title}</span>
           <span className={isDesktop ? "max-w-[24rem]" : ""}>{v2Copy.hero2Body}</span>
         </div>
         <div

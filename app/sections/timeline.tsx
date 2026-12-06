@@ -376,6 +376,39 @@ export function TimelineSection({ v2 }: { v2?: boolean }) {
     //   ),
     // },
   ];
+  // /v2 only: the timeline ends on the AI work. Rocket closed in November 2026.
+  const shown = v2
+    ? [
+        {
+          title: "Dec 2026-Present",
+          position: "Founding AI Engineer",
+          location: "Paro Labs Co., Ltd., Bangkok, Thailand",
+          content: (
+            <div className=" md:text-sm my-4 max-w-prose">
+              <ul className="list-disc pl-6">
+                <li className="my-2">
+                  Work directly with the sellers who use the platform: see their problems first-hand, propose the solution, then build and ship it.
+                </li>
+                <li className="my-2">
+                  Build and operate an LLM customer agent that answers shoppers in 3 to 9 seconds, down from 29, and hands over to staff when it is not sure.
+                </li>
+                <li className="my-2">
+                  Automated tax invoicing end to end: 6,092 invoices a month, 100% matched to their orders, with unclear cases held for a person.
+                </li>
+                <li className="my-2">
+                  Run the platform on on-premise Kubernetes across multiple sites, with a replicated database and CI/CD pipelines.
+                </li>
+                <li className="my-2">
+                  Automated order shipping across three marketplaces: 96% of orders ship with no manual step, up from 64%.
+                </li>
+              </ul>
+            </div>
+          ),
+        },
+        { ...data[0], title: "2023-2026" },
+        ...data.slice(1),
+      ]
+    : data;
 
   const isDesktop = useBreakpoint("sm");
   const header = (
@@ -415,5 +448,5 @@ export function TimelineSection({ v2 }: { v2?: boolean }) {
     </div>
   );
 
-  return <Timeline data={data} header={header} />;
+  return <Timeline data={shown} header={header} />;
 }
