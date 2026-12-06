@@ -9,10 +9,10 @@ export const links = {
 // each row can open to show how it was done
 export const work = [
   {
-    title: "Answering shoppers in 3–9 seconds, where it took 29",
+    title: "Answering customers in 3–9 seconds, where it took 29",
     tag: "AI customer chat",
     detail: [
-      ["The problem", "Shoppers waited about 29 seconds for an answer, and staff typed the same replies all day."],
+      ["The problem", "Customers waited about 29 seconds for an answer, and staff typed the same replies all day."],
       ["What I built", "An LLM agent that reads the shop's product and order data, answers in the marketplace chat, and hands over to staff when it is not sure."],
       ["How I know it works", "Every prompt or model change runs against real customer questions it has never seen, before it goes live. I fine-tuned open models and compared them with a hosted one on the same questions."],
     ],
@@ -37,7 +37,7 @@ export const work = [
   },
   {
     title: "Shipping 96% of orders without a manual step",
-    tag: "Order automation",
+    tag: "Automation",
     detail: [
       ["By hand", "36 of every 100 orders needed a person to arrange the shipping, one at a time, on each of three marketplaces."],
       ["Automated", "Automation picks up new orders, books the courier and prepares the labels in batches. 96% now ship with no manual step, up from 64%."],

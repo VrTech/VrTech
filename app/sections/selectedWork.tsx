@@ -13,7 +13,7 @@ const works = [
   { name: "AI customer agent", metric: "3–9 s", headline: "Replies in 3–9 seconds, down from 29" },
   { name: "Agentic finance", metric: "6,092", headline: "6,092 tax invoices a month, zero mismatches" },
   { name: "Infrastructure", metric: "Multi-sites", headline: "Production Kubernetes, on-premise, highly available across sites" },
-  { name: "Order automation", metric: "96%", headline: "96% of orders shipped untouched, up from 64%" },
+  { name: "Automation", metric: "96%", headline: "96% of orders shipped untouched, up from 64%" },
 ];
 
 const icons = [Bot, ReceiptText, Server, PackageCheck]; // one per work, same order

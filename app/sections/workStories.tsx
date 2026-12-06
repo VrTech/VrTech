@@ -679,8 +679,8 @@ const draws = [
     mesh: icosahedron,
     seed: 7,
     asked: ["Is it in stock?", "Where is my order?", "Does it fit 5 kg?", "Can I get a tax invoice?", "Do you ship today?"],
-    reads: ["Shopper's question", "Product data", "Order data"],
-    sends: ["Reply to the shopper", "Hand over to staff"],
+    reads: ["Customer's question", "Product data", "Order data"],
+    sends: ["Reply to the customer", "Hand over to staff"],
     phoneReads: "Reads the question, product data and order data",
     phoneSends: "Replies, or hands over to staff",
   }),
@@ -690,7 +690,7 @@ const draws = [
 ];
 
 const labels = [
-  "Scattered shopper questions become a network that reads product and order data, then collapse into a chat's typing bubble",
+  "Scattered customer questions become a network that reads product and order data, then collapse into a chat's typing bubble",
   "A low-poly desk buried in invoices, bills and credit notes; the sheets pair up, are checked, and fly into the laptop, leaving the desk clear with the count on its screen",
   "One server inside a dashed on-premise boundary grows into a stack, more stacks rise beside it behind a load balancer, then the stacks land on a globe as three linked sites; one site goes dark, the others carry it, and an operations console forms around the globe",
   "Boxes from three chutes pile into a crooked heap and are carried off one at a time; a conveyor and robot arm straighten them into a line; the arm stamps each box with its order, courier and tracking record, and sets aside the one that needs a person",
