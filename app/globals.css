@@ -75,3 +75,14 @@ html.dark {
     @apply bg-background text-foreground;
   }
 }
+
+/* /v2 finance story: the toast on the laptop's screen pops in, then settles */
+@keyframes v2-toast {
+  from { opacity: 0; transform: translateY(10px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+/* ...and a new invoice row drops into the top of its list */
+@keyframes v2-row {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}

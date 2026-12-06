@@ -4,6 +4,7 @@ import {
   IconBrandLinkedin,
   IconMail,
 } from "@tabler/icons-react";
+import { v2Copy } from "./v2copy";
 
 const Profile = {
   name: "Neil V.",
@@ -16,7 +17,7 @@ const Profile = {
   },
 };
 
-export default function ProfileSection() {
+export default function ProfileSection({ v2 }: { v2?: boolean }) {
   return (
     <CardWithGridEllipsis>
       <div className="md:flex-row flex-col md:flex justify-between w-full px-4">
@@ -26,7 +27,7 @@ export default function ProfileSection() {
       <div>
           <h2 className="text-xl font-bold">{Profile.name}</h2>
           <p className="text-md">{Profile.fullname}</p>
-          <p className="text-md">{Profile.position}</p>
+          <p className="text-md">{v2 ? v2Copy.position : Profile.position}</p>
           <div
             className={cn(
               "rounded-full my-4 w-full h-[1px] bg-gradient-to-r from-transparent dark:from-zinc-800 dark:to-zinc-400 to-zinc-500"
@@ -35,7 +36,7 @@ export default function ProfileSection() {
         </div>
         <div className="flex justify-start gap-2 col-start-2 col-span-2">
         <a
-          href={Profile.social.linkedin}
+          href={v2 ? v2Copy.linkedin : Profile.social.linkedin}
           target="_blank"
           rel="noopener noreferrer"
         >

@@ -35,10 +35,39 @@ import {
   IconBrandUnity,
   IconServerSpark,
   IconBrandAdobe,
+  IconRobot,
+  IconMessageChatbot,
+  IconDatabase,
 } from "@tabler/icons-react";
+import { v2Copy } from "./v2copy";
 
-export function FeaturesSection() {
-  const features = [
+export function FeaturesSection({ v2 }: { v2?: boolean }) {
+  // /v2 leads with AI and infrastructure, in place of Cloud and Core Web
+  const v2Features = [
+    {
+      title: "AI & Agents",
+      description:
+        "LLM agents, retrieval (RAG), test sets for every change, workflow automation, self-hosted models",
+      icon: (
+        <div className="flex gap-2">
+          <IconRobot />
+          <IconMessageChatbot />
+        </div>
+      ),
+    },
+    {
+      title: "Data & Infrastructure",
+      description: "Postgres, Kubernetes, Docker, Amazon Web Services, CI/CD",
+      icon: (
+        <div className="flex gap-2">
+          <IconDatabase />
+          <IconBrandDocker />
+          <IconBrandAws />
+        </div>
+      ),
+    },
+  ];
+  const baseFeatures = [
     {
       title: "Frontend Frameworks",
       description: "NextJs, React, React Native, Redux, Zustand",
@@ -134,7 +163,19 @@ export function FeaturesSection() {
     },
   ];
 
-  const mobileFeatures = [
+  const features = v2
+    ? [
+        ...v2Features,
+        ...baseFeatures.filter(
+          (f) =>
+            !["Cloud Computing & DevOps", "Core Web Technologies"].includes(
+              f.title
+            )
+        ),
+      ]
+    : baseFeatures;
+
+  const baseMobileFeatures = [
     {
       title: "Full-stack Development",
       description:
@@ -162,6 +203,17 @@ export function FeaturesSection() {
     },
   ];
 
+  const mobileFeatures = v2
+    ? [
+        {
+          ...v2Features[0],
+          title: "AI & Infrastructure",
+          description:
+            "LLM agents, RAG, test sets, Postgres, Kubernetes - AI systems built, shipped and run in production",
+        },
+        ...baseMobileFeatures,
+      ]
+    : baseMobileFeatures;
   const isDesktop = useBreakpoint("sm");
 
   return (
@@ -176,9 +228,7 @@ export function FeaturesSection() {
         {!isDesktop && <Separator gradient />}
         {isDesktop && (
           <p className="text-neutral-600 dark:text-neutral-400 max-w-lg">
-            As a principal product engineer & Interaction Design Lead, I bring a
-            diverse skill set to the table, combining my expertise in UI/UX
-            design, frontend and backend development.
+            {v2 ? v2Copy.lede : `As a principal product engineer & Interaction Design Lead, I bring a diverse skill set to the table, combining my expertise in UI/UX design, frontend and backend development.`}
           </p>
         )}
       </div>

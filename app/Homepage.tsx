@@ -9,12 +9,18 @@ import { FeaturesSection } from "./sections/features";
 import { TimelineSection } from "./sections/timeline";
 import { EducationTimelineSection } from "./sections/educationTimeline";
 import ProfileSection from "./sections/profile";
-import R3f from "./sections/r3f";
+import dynamic from "next/dynamic";
 import { DotPatternLinearGradient } from "@/components/ui/dot-pattern";
 import { Dock } from "@/components/ui/dock";
 import DockMenu from "./sections/dockMenu";
+import { v2Copy } from "./sections/v2copy";
 
-export default function HomePage({ theme }: any) {
+// loaded separately, so /v2 never downloads three.js and the homepage never downloads OGL
+const R3f = dynamic(() => import("./sections/r3f"), { ssr: false });
+const HeroLite = dynamic(() => import("./sections/heroLite"), { ssr: false });
+const SelectedWorkSection = dynamic(() => import("./sections/selectedWork").then((m) => m.SelectedWorkSection), { ssr: false });
+
+export default function HomePage({ theme, v2 }: any) {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [ready, setReady] = useState(false);
   const [showAuroraBackground, setShowAuroraBackground] = useState(false);
@@ -46,7 +52,7 @@ export default function HomePage({ theme }: any) {
 
   return (
     <>
-      <R3f />
+      {v2 ? <HeroLite /> : <R3f />}
       <div
         className={`
           fixed w-full h-full z-[-1] transition-opacity duration-700 
@@ -71,17 +77,18 @@ export default function HomePage({ theme }: any) {
       <div className="max-w-7xl mx-auto px-10 py-5">
         {/* <BackgroundBeams /> */}
         <TextRevealByWord
-          text={`Hi there! Principal product engineer & Interaction Design Lead is here.`}
+          text={v2 ? v2Copy.reveal : `Hi there! Principal product engineer & Interaction Design Lead is here.`}
         />
         <DotPatternLinearGradient
           className={` ${showAuroraBackground ? "opacity-0" : "opacit-100"}`}
         />
 
-        <ProjectsSection ref={projectsSectionRef} />
-        <TimelineSection />
-        <FeaturesSection />
+        {v2 && <SelectedWorkSection />}
+        <ProjectsSection ref={projectsSectionRef} v2={v2} />
+        <TimelineSection v2={v2} />
+        <FeaturesSection v2={v2} />
         <EducationTimelineSection />
-        <ProfileSection />
+        <ProfileSection v2={v2} />
         <DockMenu />
       </div>
     </>

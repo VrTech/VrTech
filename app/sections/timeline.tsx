@@ -18,8 +18,9 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { useBreakpoint } from "@/hooks/tailwind";
 import { Separator } from "@/components/ui/separator";
+import { v2Copy } from "./v2copy";
 
-export function TimelineSection() {
+export function TimelineSection({ v2 }: { v2?: boolean }) {
   const data = [
     {
       title: "2024",
@@ -389,9 +390,7 @@ export function TimelineSection() {
         {!isDesktop && <Separator gradient />}
         {isDesktop && (
           <p className="text-neutral-700 dark:text-neutral-300 text-sm md:text-base max-w-sm">
-            From crafting interactive interfaces to leading complex technical
-            projects, my career reflects a continuous exploration of how design
-            thinking can drive transformative technological solutions.
+            {v2 ? v2Copy.timelineLede : `From crafting interactive interfaces to leading complex technical projects, my career reflects a continuous exploration of how design thinking can drive transformative technological solutions.`}
           </p>
         )}
 

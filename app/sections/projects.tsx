@@ -3,7 +3,8 @@ import { Separator } from "@/components/ui/separator";
 import { useBreakpoint } from "@/hooks/tailwind";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { useState, useRef, ReactNode, forwardRef } from "react";
+import { useState, useRef, useEffect, ReactNode, forwardRef } from "react";
+import { v2Copy } from "./v2copy";
 
 type ProjectItem = {
   title?: string;
@@ -35,9 +36,7 @@ export default forwardRef<HTMLDivElement, any>(function ProjectsSection(
         {!isDesktop && <Separator gradient />}
         {isDesktop && (
           <p className="text-neutral-600 dark:text-neutral-400 max-w-lg">
-            As a principal product engineer & Interaction Design Lead, I bring a
-            diverse skill set to the table, combining my expertise in UI/UX
-            design, frontend and backend development.
+            {props.v2 ? v2Copy.projectsLede : `As a principal product engineer & Interaction Design Lead, I bring a diverse skill set to the table, combining my expertise in UI/UX design, frontend and backend development.`}
           </p>
         )}
       </div>
@@ -89,11 +88,23 @@ const Video = ({ src, className }: { src: string; className?: string }) => {
     }
   };
 
+  // download and play only when the video is near the screen (they were ~8 MB on page load)
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    const io = new IntersectionObserver(
+      ([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()),
+      { rootMargin: "300px" }
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <video
       ref={videoRef}
       muted
-      autoPlay
+      preload="none"
       playsInline
       loop
       width="100%"
